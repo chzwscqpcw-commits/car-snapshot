@@ -24,6 +24,258 @@
     "recallNumber": "R/2026/362"
   },
   {
+    "make": "CADILLAC 2",
+    "models": [
+      "LYRIQ"
+    ],
+    "buildDateStart": "2024-10-04",
+    "buildDateEnd": "2025-03-18",
+    "recallDate": "2026-11-23",
+    "defect": "On affected vehicles the description of the rear outboard head restraints in the owner’s manual is inaccurate.  Occupants may not understand how to properly adjust the head restraints increasing the risk of injury in a crash.",
+    "remedy": "Owners will be mailed owner’s manual inserts containing the correct information.",
+    "recallNumber": "R/2026/428"
+  },
+  {
+    "make": "CADILLAC 2",
+    "models": [
+      "LYRIQ"
+    ],
+    "buildDateStart": "2022-07-22",
+    "buildDateEnd": "2023-09-07",
+    "recallDate": "2026-11-23",
+    "defect": "On affected vehicles due to a software error within the Body Control Module (BCM) the tyre pressure warning telltale does not illuminate correctly and fails to conform to applicable regulations.",
+    "remedy": "Install updated software to the Body Control Module (BCM).",
+    "recallNumber": "R/2026/429"
+  },
+  {
+    "make": "CADILLAC 2",
+    "models": [
+      "LYRIQ"
+    ],
+    "buildDateStart": "2023-09-06",
+    "buildDateEnd": "2025-05-07",
+    "recallDate": "2026-11-23",
+    "defect": "Affected vehicles equipped with Headlamp High Beam Auto Control Glare Free RPO UVG fail to conform to applicable regulations as the headlamps may not dim as expected when approaching an oncoming bicycle/motorcycle which could cause glare to the bicycle/motorcycle rider increasing the risk of a crash.",
+    "remedy": "Install updated software to the headlamp control module.",
+    "recallNumber": "R/2026/430"
+  },
+  {
+    "make": "CADILLAC 2",
+    "models": [
+      "LYRIQ"
+    ],
+    "buildDateStart": "2024-10-31",
+    "buildDateEnd": "2025-05-21",
+    "recallDate": "2026-11-23",
+    "defect": "On affected vehicles in certain conditions the forward head lamp illumination pattern is aimed too high when Motorway mode engages while Tourist mode is active which may create a minor disturbance for oncoming traffic.  Additionally the owner manual does not explain in detail how to change between right-hand traffic mode and left-hand traffic mode.",
+    "remedy": "Reprogram the headlamp control module and provide an owner manual insert.",
+    "recallNumber": "R/2026/431"
+  },
+  {
+    "make": "CADILLAC 2",
+    "models": [
+      "OPTIQ"
+    ],
+    "buildDateStart": "2025-06-05",
+    "buildDateEnd": "2026-03-19",
+    "recallDate": "2026-11-23",
+    "defect": "On affected vehicles in certain conditions the forward head lamp illumination pattern is aimed too high when Motorway mode engages while Tourist mode is active which may create a minor disturbance for oncoming traffic.  Additionally the owner manual does not explain in detail how to change between right-hand traffic mode and left-hand traffic mode.",
+    "remedy": "Reprogram the headlamp control module and provide an owner manual insert.",
+    "recallNumber": "R/2026/431"
+  },
+  {
+    "make": "CADILLAC 2",
+    "models": [
+      "VISTIQ"
+    ],
+    "buildDateStart": "2024-08-29",
+    "buildDateEnd": "2026-06-15",
+    "recallDate": "2026-11-23",
+    "defect": "On affected vehicles the third-row seatbacks can be commanded to power fold into the stowed position with a single press-and-release of the control button.  However the seatback stops and does not automatically reverse if it encounters an obstruction meaning smaller occupants could become trapped.",
+    "remedy": "Replacement parts are currently unavailable.  Vehicles in inventory at dealerships MUST have the third-row folding feature disabled.  Owners who wish to do so may opt to have the third-row folding feature disabled.",
+    "recallNumber": "R/2026/432"
+  },
+  {
+    "make": "CHEVROLET",
+    "models": [
+      "CORVETTE"
+    ],
+    "buildDateStart": "2020-01-29",
+    "buildDateEnd": "2024-07-26",
+    "recallDate": "2026-11-23",
+    "defect": "Affected vehicles are equipped with a front-end spoiler that fails to conform to applicable regulations as they have no radius at the bottom edge which creates a potential increase of pedestrian injury in a vehicle-pedestrian collision.",
+    "remedy": "Modify the front-end spoiler to create the required radius.",
+    "recallNumber": "R/2026/239"
+  },
+  {
+    "make": "PORSCHE",
+    "models": [
+      "911"
+    ],
+    "buildDateStart": "2022-02-27",
+    "buildDateEnd": "2026-11-04",
+    "recallDate": "2026-11-23",
+    "defect": "On the vehicles affected there is a possibility that the wiring harness in the steering wheel was not routed in accordance with the specifications during assembly and became pinched between the horn contact plate and the positioning adapter. This may damage the insulation of the wiring harness. This can lead to an electrical short circuit and as a result cause the wires to overheat. In the worst-case scenario this could affect the ignition circuit of the driver’s airbag and lead to its unintended deployment. This may impact control of the vehicle and increase the risk of an accident and injury. For this reason the wiring harness and the horn contact plate in the steering wheel must be replaced on the affected vehicles.",
+    "remedy": "For this reason the wiring harness and the horn contact plate in the steering wheel must be replaced on the affected vehicles.",
+    "recallNumber": "R/2026/444"
+  },
+  {
+    "make": "PORSCHE",
+    "models": [
+      "PANAMERA"
+    ],
+    "buildDateStart": "2022-02-27",
+    "buildDateEnd": "2026-11-04",
+    "recallDate": "2026-11-23",
+    "defect": "On the vehicles affected there is a possibility that the wiring harness in the steering wheel was not routed in accordance with the specifications during assembly and became pinched between the horn contact plate and the positioning adapter. This may damage the insulation of the wiring harness. This can lead to an electrical short circuit and as a result cause the wires to overheat. In the worst-case scenario this could affect the ignition circuit of the driver’s airbag and lead to its unintended deployment. This may impact control of the vehicle and increase the risk of an accident and injury. For this reason the wiring harness and the horn contact plate in the steering wheel must be replaced on the affected vehicles.",
+    "remedy": "For this reason the wiring harness and the horn contact plate in the steering wheel must be replaced on the affected vehicles.",
+    "recallNumber": "R/2026/444"
+  },
+  {
+    "make": "FORD",
+    "models": [
+      "TRANSIT"
+    ],
+    "buildDateStart": "2026-03-24",
+    "buildDateEnd": "2026-09-25",
+    "recallDate": "2026-11-19",
+    "defect": "A number of Transit vehicles have been identified where the low-speed BLIS (Blind Spot Information System) may not be functioning as expected.  Drivers may not receive notification of slow bicycles close to and alongside the vehicle.",
+    "remedy": "A software update is available to resolve this issue. Dealer are to update the vehicle Image Processing ModuleA (IPMA) software to the latest level.",
+    "recallNumber": "R/2026/441"
+  },
+  {
+    "make": "FORD",
+    "models": [
+      "TRANSIT"
+    ],
+    "buildDateStart": "2026-09-30",
+    "buildDateEnd": "2026-10-07",
+    "recallDate": "2026-11-19",
+    "defect": "A number of Transit vehicles have been identified where the low-speed BLIS (Blind Spot Information System) may not be functioning as expected.  Drivers may not receive notification of slow bicycles close to and alongside the vehicle.",
+    "remedy": "A software update is available to resolve this issue. Dealer are to update the vehicle Image Processing ModuleA (IPMA) software to the latest level.",
+    "recallNumber": "R/2026/441"
+  },
+  {
+    "make": "FORD",
+    "models": [
+      "TRANSIT"
+    ],
+    "buildDateStart": "2026-03-10",
+    "buildDateEnd": "2026-04-07",
+    "recallDate": "2026-11-19",
+    "defect": "A number of Transit vehicles have been identified where the low-speed BLIS (Blind Spot Information System) may not be functioning as expected.  Drivers may not receive notification of slow bicycles close to and alongside the vehicle.",
+    "remedy": "A software update is available to resolve this issue. Dealer are to update the vehicle Image Processing ModuleA (IPMA) software to the latest level.",
+    "recallNumber": "R/2026/441"
+  },
+  {
+    "make": "FORD",
+    "models": [
+      "TRANSIT"
+    ],
+    "buildDateStart": "2026-05-15",
+    "buildDateEnd": "2026-09-12",
+    "recallDate": "2026-11-19",
+    "defect": "A number of Transit vehicles have been identified where the low-speed BLIS (Blind Spot Information System) may not be functioning as expected.  Drivers may not receive notification of slow bicycles close to and alongside the vehicle.",
+    "remedy": "A software update is available to resolve this issue. Dealer are to update the vehicle Image Processing ModuleA (IPMA) software to the latest level.",
+    "recallNumber": "R/2026/441"
+  },
+  {
+    "make": "FORD",
+    "models": [
+      "TRANSIT"
+    ],
+    "buildDateStart": "2026-10-10",
+    "buildDateEnd": "2026-10-14",
+    "recallDate": "2026-11-19",
+    "defect": "A number of Transit vehicles have been identified where the low-speed BLIS (Blind Spot Information System) may not be functioning as expected.  Drivers may not receive notification of slow bicycles close to and alongside the vehicle.",
+    "remedy": "A software update is available to resolve this issue. Dealer are to update the vehicle Image Processing ModuleA (IPMA) software to the latest level.",
+    "recallNumber": "R/2026/441"
+  },
+  {
+    "make": "FORD",
+    "models": [
+      "TRANSIT"
+    ],
+    "buildDateStart": "2026-03-09",
+    "buildDateEnd": "2026-09-26",
+    "recallDate": "2026-11-19",
+    "defect": "A number of Transit vehicles have been identified where the low-speed BLIS (Blind Spot Information System) may not be functioning as expected.  Drivers may not receive notification of slow bicycles close to and alongside the vehicle.",
+    "remedy": "A software update is available to resolve this issue. Dealer are to update the vehicle Image Processing ModuleA (IPMA) software to the latest level.",
+    "recallNumber": "R/2026/441"
+  },
+  {
+    "make": "FORD",
+    "models": [
+      "TRANSIT"
+    ],
+    "buildDateStart": "2026-09-30",
+    "buildDateEnd": "2026-10-14",
+    "recallDate": "2026-11-19",
+    "defect": "A number of Transit vehicles have been identified where the low-speed BLIS (Blind Spot Information System) may not be functioning as expected.  Drivers may not receive notification of slow bicycles close to and alongside the vehicle.",
+    "remedy": "A software update is available to resolve this issue. Dealer are to update the vehicle Image Processing ModuleA (IPMA) software to the latest level.",
+    "recallNumber": "R/2026/441"
+  },
+  {
+    "make": "FORD",
+    "models": [
+      "MUSTANG MACH-E"
+    ],
+    "buildDateStart": "2020-10-06",
+    "buildDateEnd": "2020-12-05",
+    "recallDate": "2026-11-19",
+    "defect": "Affected vehicles may experience a loss of audio connection during an initial Public Safety Answering Point after an emergency call has been initiated.",
+    "remedy": "Update the Telematics Control Unit software.",
+    "recallNumber": "R/2026/442"
+  },
+  {
+    "make": "FORD",
+    "models": [
+      "MUSTANG MACH-E"
+    ],
+    "buildDateStart": "2020-12-08",
+    "buildDateEnd": "2026-08-14",
+    "recallDate": "2026-11-19",
+    "defect": "Affected vehicles may experience a loss of audio connection during an initial Public Safety Answering Point after an emergency call has been initiated.",
+    "remedy": "Update the Telematics Control Unit software.",
+    "recallNumber": "R/2026/442"
+  },
+  {
+    "make": "FORD",
+    "models": [
+      "MUSTANG MACH-E"
+    ],
+    "buildDateStart": "2021-06-09",
+    "buildDateEnd": "2021-12-23",
+    "recallDate": "2026-11-19",
+    "defect": "Affected vehicles may experience a loss of audio connection during an initial Public Safety Answering Point after an emergency call has been initiated.",
+    "remedy": "Update the Telematics Control Unit software.",
+    "recallNumber": "R/2026/442"
+  },
+  {
+    "make": "FORD",
+    "models": [
+      "MUSTANG MACH-E"
+    ],
+    "buildDateStart": "2021-11-23",
+    "buildDateEnd": "2022-10-06",
+    "recallDate": "2026-11-19",
+    "defect": "Affected vehicles may experience a loss of audio connection during an initial Public Safety Answering Point after an emergency call has been initiated.",
+    "remedy": "Update the Telematics Control Unit software.",
+    "recallNumber": "R/2026/442"
+  },
+  {
+    "make": "FORD",
+    "models": [
+      "MUSTANG MACH-E"
+    ],
+    "buildDateStart": "2022-05-17",
+    "buildDateEnd": "2022-11-04",
+    "recallDate": "2026-11-19",
+    "defect": "Affected vehicles may experience a loss of audio connection during an initial Public Safety Answering Point after an emergency call has been initiated.",
+    "remedy": "Update the Telematics Control Unit software.",
+    "recallNumber": "R/2026/442"
+  },
+  {
     "make": "BENTLEY",
     "models": [
       "CONTINENTAL GT"
@@ -89,6 +341,42 @@
       "CORVETTE"
     ],
     "buildDateStart": "2022-07-22",
+    "buildDateEnd": "2023-09-14",
+    "recallDate": "2026-11-13",
+    "defect": "On affected vehicles excess fuel spilled into the vehicle fuel-filler pocket during refuelling may leak onto the radiator vaporise and migrate to the engine compartment where the vapours may be exposed to an ignition source increasing the risk of fire.",
+    "remedy": "Install a new bezel with an insert / shield to divert spilled fuel.",
+    "recallNumber": "R/2026/415"
+  },
+  {
+    "make": "CHEVROLET",
+    "models": [
+      "CORVETTE"
+    ],
+    "buildDateStart": "2023-11-29",
+    "buildDateEnd": "2024-09-10",
+    "recallDate": "2026-11-13",
+    "defect": "On affected vehicles excess fuel spilled into the vehicle fuel-filler pocket during refuelling may leak onto the radiator vaporise and migrate to the engine compartment where the vapours may be exposed to an ignition source increasing the risk of fire.",
+    "remedy": "Install a new bezel with an insert / shield to divert spilled fuel.",
+    "recallNumber": "R/2026/415"
+  },
+  {
+    "make": "CHEVROLET",
+    "models": [
+      "CORVETTE"
+    ],
+    "buildDateStart": "2024-10-28",
+    "buildDateEnd": "2025-07-17",
+    "recallDate": "2026-11-13",
+    "defect": "On affected vehicles excess fuel spilled into the vehicle fuel-filler pocket during refuelling may leak onto the radiator vaporise and migrate to the engine compartment where the vapours may be exposed to an ignition source increasing the risk of fire.",
+    "remedy": "Install a new bezel with an insert / shield to divert spilled fuel.",
+    "recallNumber": "R/2026/415"
+  },
+  {
+    "make": "CHEVROLET",
+    "models": [
+      "CORVETTE"
+    ],
+    "buildDateStart": "2024-11-19",
     "buildDateEnd": "2025-05-14",
     "recallDate": "2026-11-13",
     "defect": "On affected vehicles excess fuel spilled into the vehicle fuel-filler pocket during refuelling may leak onto the radiator vaporise and migrate to the engine compartment where the vapours may be exposed to an ignition source increasing the risk of fire.",
@@ -743,6 +1031,30 @@
     "defect": "In CUPRA Born vehicles equipped with high-voltage batteries of a  certain type there is a suspicion that manufacturing problems may  have occurred in certain components of the high-voltage battery on  the part of the supplier.",
     "remedy": "In an initial phase customers whose vehicles are equipped with  high-voltage batteries from the affected batch will receive a recall  letter including warning labels to attach to the charging socket and  the dashboard as well as the instruction to not charge above 80%  (Battery Care Mode) for safety reasons.    Furthermore where technical requirements exist we will limit the  maximum available charging capacity of your vehicle to 80% (Battery  Care Mode) via the system.",
     "recallNumber": "R/2026/396"
+  },
+  {
+    "make": "FIAT",
+    "models": [
+      "SCUDO"
+    ],
+    "buildDateStart": "2022-01-19",
+    "buildDateEnd": "2024-01-23",
+    "recallDate": "2026-10-14",
+    "defect": "Affected vehicles may face a breakage of the bolt on the front wishbone due to corrosion starting from the bushing.  In a worst-case scenario this can lead to unpredictable driving behaviour of the vehicle.",
+    "remedy": "Replace the bolts and bushings on both sides of the front wishbone.",
+    "recallNumber": "R/2026/338"
+  },
+  {
+    "make": "FIAT",
+    "models": [
+      "SCUDO BEV"
+    ],
+    "buildDateStart": "2022-01-23",
+    "buildDateEnd": "2024-01-23",
+    "recallDate": "2026-10-14",
+    "defect": "Affected vehicles may face a breakage of the bolt on the front wishbone due to corrosion starting from the bushing.  In a worst-case scenario this can lead to unpredictable driving behaviour of the vehicle.",
+    "remedy": "Replace the bolts and bushings on both sides of the front wishbone.",
+    "recallNumber": "R/2026/338"
   },
   {
     "make": "IVECO",
@@ -1415,6 +1727,66 @@
     "defect": "For affected vehicles that following breakage of the outer glass pane of the panoramic roof window the remaining inner pane may lose retention and become detached from the vehicle.",
     "remedy": "An enhanced retention bracket system will be installed on affected panoramic roof windows. Customers who are unable to immediately present their vehicle for repair will be provided with instructions for an interim precautionary measure.",
     "recallNumber": "R/2026/313"
+  },
+  {
+    "make": "ABARTH",
+    "models": [
+      "500 BEV"
+    ],
+    "buildDateStart": "2025-11-25",
+    "buildDateEnd": "2026-07-09",
+    "recallDate": "2026-09-30",
+    "defect": "On affected vehicles the Instrument Panel Cluster (IPC) may operate with mismatched software versions due to an incorrectly performed software update process.  This may prevent certain mandatory warning telltales and indications from being displayed correctly on the instrument cluster increasing the risk of an accident or electrical circuit overheating.",
+    "remedy": "Check the functionality of the IPC and Drowsiness camera and update the IPC software if necessary.",
+    "recallNumber": "R/2026/324"
+  },
+  {
+    "make": "ALFA ROMEO",
+    "models": [
+      "TONALE"
+    ],
+    "buildDateStart": "2022-02-15",
+    "buildDateEnd": "2026-02-12",
+    "recallDate": "2026-09-30",
+    "defect": "Affected vehicles equipped with a GSE T4 DOHC 1.5L (160 HP) engine may suffer engine damage caused by bending or breakage of the connecting rods due to misfire. In the worst case this could cause a fire in the vehicle while driving.",
+    "remedy": "Install updated software to Engine Control Module (ECM).",
+    "recallNumber": "R/2026/280"
+  },
+  {
+    "make": "FIAT",
+    "models": [
+      "500 BEV"
+    ],
+    "buildDateStart": "2025-12-04",
+    "buildDateEnd": "2026-07-09",
+    "recallDate": "2026-09-30",
+    "defect": "On affected vehicles the Instrument Panel Cluster (IPC) may operate with mismatched software versions due to an incorrectly performed software update process.  This may prevent certain mandatory warning telltales and indications from being displayed correctly on the instrument cluster increasing the risk of an accident or electrical circuit overheating.",
+    "remedy": "Check the functionality of the IPC and Drowsiness camera and update the IPC software if necessary.",
+    "recallNumber": "R/2026/323"
+  },
+  {
+    "make": "FIAT",
+    "models": [
+      "DUCATO"
+    ],
+    "buildDateStart": "2023-05-12",
+    "buildDateEnd": "2025-11-10",
+    "recallDate": "2026-09-29",
+    "defect": "Affected vehicles are equipped with a smart tachograph which does not comply with regulatory requirements.",
+    "remedy": "Replace the smart tachograph sensor and antenna.  Add a wiring harnesses if necessary.",
+    "recallNumber": "R/2026/255"
+  },
+  {
+    "make": "FIAT",
+    "models": [
+      "DUCATO BEV"
+    ],
+    "buildDateStart": "2023-10-26",
+    "buildDateEnd": "2025-12-03",
+    "recallDate": "2026-09-29",
+    "defect": "Affected vehicles are equipped with a smart tachograph which does not comply with regulatory requirements.",
+    "remedy": "Replace the smart tachograph sensor and antenna.  Add a wiring harnesses if necessary.",
+    "recallNumber": "R/2026/255"
   },
   {
     "make": "FORD",
@@ -2137,6 +2509,18 @@
     "recallNumber": "R/2026/345"
   },
   {
+    "make": "FIAT",
+    "models": [
+      "DUCATO"
+    ],
+    "buildDateStart": "2024-01-23",
+    "buildDateEnd": "2025-12-15",
+    "recallDate": "2026-09-02",
+    "defect": "On affected vehicles the Body Control Module (BCM) is not correctly configured to detect a failure in the turn signal lamps (e.g. bulb burnout).  As a result if a turn indicator bulb fails the BCM does not detect the failure and the warning indicator does not activate.",
+    "remedy": "Update the vehicle configuration and the Secure Gateway Electronic Control Unit if necessary.",
+    "recallNumber": "R/2026/330"
+  },
+  {
     "make": "SKODA",
     "models": [
       "SUPERB"
@@ -2843,6 +3227,43 @@
     "defect": "On affected vehicles the speed limit of 70 mph is not implemented as described in the technical data and stated in the vehicle registration document.",
     "remedy": "Adjust the software in various control units.",
     "recallNumber": "R/2026/320"
+  },
+  {
+    "make": "FIAT",
+    "models": [
+      "GRANDE PANDA BEV"
+    ],
+    "buildDateStart": "2025-04-14",
+    "buildDateEnd": "2026-02-18",
+    "recallDate": "2026-08-14",
+    "defect": "Affected vehicles may experience a condition where the alarm goes off randomly when the vehicle is locked.",
+    "remedy": "Update the Body Control Module software.",
+    "recallNumber": "R/2026/316"
+  },
+  {
+    "make": "FIAT",
+    "models": [
+      "GRANDE PANDA ICE",
+      "MHEV"
+    ],
+    "buildDateStart": "2025-04-14",
+    "buildDateEnd": "2026-02-18",
+    "recallDate": "2026-08-14",
+    "defect": "Affected vehicles may experience a condition where the alarm goes off randomly when the vehicle is locked.",
+    "remedy": "Update the Body Control Module software.",
+    "recallNumber": "R/2026/316"
+  },
+  {
+    "make": "FIAT",
+    "models": [
+      "DOBLO"
+    ],
+    "buildDateStart": "2024-05-16",
+    "buildDateEnd": "2025-11-21",
+    "recallDate": "2026-08-14",
+    "defect": "On affected vehicles the Lane Keep Assist telltale light fails to illuminate if the front camera is blocked meaning no warning light appears in the instrument cluster.",
+    "remedy": "Update the Body Control Module software.",
+    "recallNumber": "R/2026/283"
   },
   {
     "make": "AUDI",
@@ -3961,6 +4382,30 @@
     "recallNumber": "R/2026/259"
   },
   {
+    "make": "FIAT",
+    "models": [
+      "600 MHEV"
+    ],
+    "buildDateStart": "2023-07-12",
+    "buildDateEnd": "2025-12-19",
+    "recallDate": "2026-06-26",
+    "defect": "On affected vehicles due to a production nonconformity there may be contact or a reduced clearance between the fuel Particulate Filter pipe and the pole protection cup of the 48V Belt Starter Generator. Under wet conditions there is a possibility that this insufficient clearance may lead to water infiltration creating an electrical arc which could trigger a thermal event such as overheating. In the worst-case scenario this could result in a risk of fire in the engine compartment.",
+    "remedy": "Replace the pole protection cup of the 48V Belt Starter Generator. In addition check the distance between the fuel Particulate Filter pipe and the pole protection cup of the 48V Belt Starter Generator. If the distance is less than 10 mm re-position the pipe or replace the pipe if damaged.",
+    "recallNumber": "R/2026/112"
+  },
+  {
+    "make": "FIAT",
+    "models": [
+      "GRANDE PANDA MHEV"
+    ],
+    "buildDateStart": "2023-10-17",
+    "buildDateEnd": "2026-02-20",
+    "recallDate": "2026-06-26",
+    "defect": "On affected vehicles due to a production nonconformity there may be contact or a reduced clearance between the fuel Particulate Filter pipe and the pole protection cup of the 48V Belt Starter Generator. Under wet conditions there is a possibility that this insufficient clearance may lead to water infiltration creating an electrical arc which could trigger a thermal event such as overheating. In the worst-case scenario this could result in a risk of fire in the engine compartment.",
+    "remedy": "Replace the pole protection cup of the 48V Belt Starter Generator. In addition check the distance between the fuel Particulate Filter pipe and the pole protection cup of the 48V Belt Starter Generator. If the distance is less than 10 mm re-position the pipe or replace the pipe if damaged.",
+    "recallNumber": "R/2026/112"
+  },
+  {
     "make": "FORD",
     "models": [
       "TRANSIT CUSTOM"
@@ -4309,6 +4754,30 @@
     "recallNumber": "R/2026/240"
   },
   {
+    "make": "FIAT",
+    "models": [
+      "SCUDO"
+    ],
+    "buildDateStart": "2025-10-16",
+    "buildDateEnd": "2026-03-03",
+    "recallDate": "2026-06-15",
+    "defect": "On affected vehicles due to a production nonconformity the water pump may malfunction which may cause a loss of engine power and result in the engine shutting down.",
+    "remedy": "Replace the water pump.",
+    "recallNumber": "R/2026/106"
+  },
+  {
+    "make": "FIAT",
+    "models": [
+      "DOBLO"
+    ],
+    "buildDateStart": "2025-10-16",
+    "buildDateEnd": "2025-02-25",
+    "recallDate": "2026-06-15",
+    "defect": "On affected vehicles due to a production nonconformity the water pump may malfunction which may cause a loss of engine power and result in the engine shutting down.",
+    "remedy": "Replace the water pump.",
+    "recallNumber": "R/2026/106"
+  },
+  {
     "make": "FORD",
     "models": [
       "TOURNEO CUSTOM"
@@ -4577,8 +5046,8 @@
     "models": [
       "E-PACE"
     ],
-    "buildDateStart": "2020-11-09",
-    "buildDateEnd": "2022-03-04",
+    "buildDateStart": "2021-02-03",
+    "buildDateEnd": "2022-03-10",
     "recallDate": "2026-06-12",
     "defect": "Vehicles have experienced thermal overload which may manifest in smoke or fire that may occur underneath the rear of the vehicle where the high voltage traction battery is located. The root cause is not yet known and investigations are continuing. A vehicle thermal overload condition such as fire or smoke can result in increased risk of occupant injury and/or injury to persons outside the vehicle as well as property damage.",
     "remedy": "Vehicles will be inspected by the retailer and as required at-risk battery packs will be replaced.",
@@ -4602,7 +5071,7 @@
       "DISCOVERY SPORT"
     ],
     "buildDateStart": "2020-07-07",
-    "buildDateEnd": "2025-04-08",
+    "buildDateEnd": "2025-05-22",
     "recallDate": "2026-06-12",
     "defect": "Vehicles have experienced thermal overload which may manifest in smoke or fire that may occur underneath the rear of the vehicle where the high voltage traction battery is located. The root cause is not yet known and investigations are continuing. A vehicle thermal overload condition such as fire or smoke can result in increased risk of occupant injury and/or injury to persons outside the vehicle as well as property damage.",
     "remedy": "Vehicles will be inspected by the retailer and as required at-risk battery packs will be replaced.",
@@ -4661,7 +5130,7 @@
     "models": [
       "RANGE ROVER VELAR"
     ],
-    "buildDateStart": "2020-12-14",
+    "buildDateStart": "2020-12-16",
     "buildDateEnd": "2025-08-26",
     "recallDate": "2026-06-12",
     "defect": "Vehicles have experienced thermal overload which may manifest in smoke or fire that may occur underneath the rear of the vehicle where the high voltage traction battery is located. The root cause is not yet known and investigations are continuing. A vehicle thermal overload condition such as fire or smoke can result in increased risk of occupant injury and/or injury to persons outside the vehicle as well as property damage.",
@@ -5923,6 +6392,18 @@
     ],
     "buildDateStart": "2022-03-31",
     "buildDateEnd": "2024-01-31",
+    "recallDate": "2026-04-27",
+    "defect": "On affected vehicles the Certificate of Conformity (CoC) may contain inaccurate CO2 data.  As a result the CoCs state a lower CO2 value than intended.",
+    "remedy": "Dealers will exchange CoC papers and help owners update their vehicle’s registration documentation.  Ford will reimburse any underpaid purchase tax due as a result of the vehicle’s re-registration.",
+    "recallNumber": "R/2026/178"
+  },
+  {
+    "make": "FORD",
+    "models": [
+      "TRANSIT"
+    ],
+    "buildDateStart": "2023-08-02",
+    "buildDateEnd": "2023-08-24",
     "recallDate": "2026-04-27",
     "defect": "On affected vehicles the Certificate of Conformity (CoC) may contain inaccurate CO2 data.  As a result the CoCs state a lower CO2 value than intended.",
     "remedy": "Dealers will exchange CoC papers and help owners update their vehicle’s registration documentation.  Ford will reimburse any underpaid purchase tax due as a result of the vehicle’s re-registration.",
