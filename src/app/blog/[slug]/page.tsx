@@ -317,7 +317,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           ) : null;
 
           // Insurance posts also get the insurance card, further down — after
-          // the section that tells the reader to get quotes. It is not a
+          // the section named in INSURANCE_CARD_AFTER. It is not a
           // second reg-box: the box above is our own tool, the card is the
           // partner's, and an MOT / history / warranty post never shows it
           // (showsInsuranceCard checks that).

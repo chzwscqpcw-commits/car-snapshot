@@ -92,12 +92,26 @@ async function main(): Promise<void> {
     const section = real.slice(real.indexOf(`id="${anchor}"`), at ?? 0);
     check(`${slug}: it follows exactly that section`, section.length > 0 && !/<h2\b/.test(section), true);
   }
-  // The article the reader is told to get quotes in: the card follows the sentence about quotes.
+  // The groups guide: the card sits in the first half, after "What the bands look like in
+  // practice" and before "Cheapest cars to insure" — never back at the foot of "How to check ...".
   const groups = posts.find((p) => p.slug === "car-insurance-groups-explained")!;
+  check("groups guide: the card follows 'What the bands look like in practice'", INSURANCE_CARD_AFTER["car-insurance-groups-explained"], slugify("What the bands look like in practice"));
+  const groupsHtml = h2Html(groups.content);
+  const groupsAt = insuranceCardIndex(groupsHtml, "car-insurance-groups-explained") ?? -1;
+  const headingAt = (title: string) => groupsHtml.indexOf(`<h2 id="${slugify(title)}">`);
+  check("groups guide: the card lands just before 'Cheapest cars to insure: groups 1–5'", groupsAt, headingAt("Cheapest cars to insure: groups 1–5"));
+  const words = (t: string) => t.split(/\s+/).filter(Boolean).length;
+  const whereWords = words(groups.content.slice(0, groups.content.indexOf("## Cheapest cars to insure"))) / words(groups.content);
+  check("groups guide: well inside the first half of the text (it was at 78%)", whereWords > 0.15 && whereWords < 0.5, true);
+  // The mid-article reg box goes before the second <h2> (page.tsx, splitAtSecondH2): the card must be after it.
+  const secondH2 = [...groupsHtml.matchAll(/<h2\b/g)][1]?.index ?? -1;
+  check("groups guide: the card is below the mid-article reg box", secondH2 >= 0 && groupsAt > secondH2, true);
+  check("groups guide: and it is the same card in the other guide's place (that one has not moved)", INSURANCE_CARD_AFTER["why-car-insurance-so-expensive-2026"], "the-biggest-lever-shop-around");
+  // The 'How to check' steps end on the real quote, as the section's intro says ("then a real quote").
   const sectionStart = groups.content.indexOf("## How to check a car's insurance group before you buy");
   const sectionEnd = groups.content.indexOf("## Tips for cutting the premium");
   const lastItem = groups.content.slice(sectionStart, sectionEnd).trim().split("\n").pop() ?? "";
-  check("groups guide: the section ends on the sentence about getting quotes", /^5\. \*\*Get a real quote\.\*\*.*to see how sensitive the price is\.$/.test(lastItem), true);
+  check("groups guide: the steps end on getting a real quote", /^5\. \*\*Get a real quote\.\*\*.*to see how sensitive the price is\.$/.test(lastItem), true);
 
   console.log("\nThe card is the approved one:");
   const markup = (context: string, post?: string) =>
