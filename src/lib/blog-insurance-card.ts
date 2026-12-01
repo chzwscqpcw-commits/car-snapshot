@@ -15,9 +15,16 @@ import { hasInsuranceIntent, hasMotKeywords, hasVehicleHistoryIntent, hasWarrant
  */
 export const BLOG_INSURANCE_CONTEXT = "blog-insurance-inline" as const;
 
-/** slug -> id of the `<h2>` whose section the card follows. */
+/**
+ * slug -> id of the `<h2>` whose section the card follows.
+ *
+ * The groups guide's card follows "What the bands look like in practice" (about
+ * a quarter of the way down), just below the mid-article reg box that opens that
+ * section; it used to follow the "How to check ..." section, at about 78%,
+ * where about one reader in five arrived. The other guide is unchanged.
+ */
 export const INSURANCE_CARD_AFTER: Record<string, string> = {
-  "car-insurance-groups-explained": "how-to-check-a-cars-insurance-group-before-you-buy",
+  "car-insurance-groups-explained": "what-the-bands-look-like-in-practice",
   "why-car-insurance-so-expensive-2026": "the-biggest-lever-shop-around",
 };
 

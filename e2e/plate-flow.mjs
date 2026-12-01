@@ -275,11 +275,11 @@ await check("blog MOT box (no reg)", async (page) => {
 });
 
 // 5c. The insurance card inside the insurance articles: one card, after the
-//     section that tells the reader to get quotes, recorded as seen with its
+//     section named for each post, recorded as seen with its
 //     own context and the article, linking through /go with the same context.
 //     An MOT post that mentions insurance shows none.
 for (const [post, anchor] of [
-  ["car-insurance-groups-explained", "how-to-check-a-cars-insurance-group-before-you-buy"],
+  ["car-insurance-groups-explained", "what-the-bands-look-like-in-practice"],
   ["why-car-insurance-so-expensive-2026", "the-biggest-lever-shop-around"],
 ]) {
   await check(`blog insurance card (${post})`, async (page) => {
@@ -303,6 +303,18 @@ for (const [post, anchor] of [
       return { after, beforeNext, heading: card.querySelector("h3")?.textContent };
     }, anchor);
     report(`blog insurance card (${post}): follows its section`, !!placed && placed.after && placed.beforeNext, JSON.stringify(placed));
+    if (post === "car-insurance-groups-explained") {
+      // Moved up on 2 Dec 2026: below the mid-article reg box, above "Cheapest cars to insure".
+      const order = await page.evaluate(() => {
+        const card = document.querySelector("[data-blog-insurance-card]");
+        const box = document.getElementById("check-vehicle"); // the mid-article reg box (ConversionWidget)
+        const cheapest = [...document.querySelectorAll(".blog-content h2")].find((h) => h.textContent.startsWith("Cheapest cars to insure"));
+        if (!card || !box || !cheapest) return { card: !!card, box: !!box, cheapest: !!cheapest };
+        const follows = (a, b) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+        return { afterBox: follows(box, card), beforeCheapest: follows(card, cheapest) };
+      });
+      report(`blog insurance card (${post}): after the reg box, before "Cheapest cars to insure"`, order.afterBox === true && order.beforeCheapest === true, JSON.stringify(order));
+    }
     report(`blog insurance card (${post}): the approved generic heading`, placed?.heading === "Compare car insurance quotes", String(placed?.heading));
     const href = await page.$eval("[data-insurance-card] a[href^='/go/']", (a) => a.getAttribute("href"));
     report(`blog insurance card (${post}): links through /go with its context and the article`, href === `/go/rvu-car?ctx=blog-insurance-inline&from=${post}`, String(href));
