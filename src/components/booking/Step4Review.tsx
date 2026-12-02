@@ -11,8 +11,7 @@ import {
   bmgClickref,
   bmgRouteFor,
   classifyPostcode,
-  flexibilityLabel,
-  formatPriceRange,
+  priceLabel,
   priceRangeFor,
   resolveRegion,
   savingSentence,
@@ -20,7 +19,6 @@ import {
   serviceLabel,
   serviceMeta,
   type BmgRoute,
-  type FlexibilityChip,
   type ServiceType,
   type VehicleCategory,
 } from "@/lib/booking";
@@ -31,8 +29,6 @@ interface Props {
   service: ServiceType;
   category: VehicleCategory;
   postcode: string;
-  date: string;
-  flexibility: FlexibilityChip;
   /** Which CTA (or alert) sent the visitor here — see bmgClickref. */
   source?: string;
   onEdit: () => void;
@@ -118,21 +114,12 @@ function buildBmgHandoffUrl(
   return `https://www.awin1.com/cread.php?awinmid=68338&awinaffid=2729598${clickrefParam}&ued=${encoded}`;
 }
 
-function formatDateFriendly(iso: string): string {
-  if (!iso) return "";
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
-}
-
 export default function Step4Review({
   vrm,
   vehicleLabel,
   service,
   category,
   postcode,
-  date,
-  flexibility,
   source,
   onEdit,
 }: Props) {
@@ -151,11 +138,6 @@ export default function Step4Review({
   function handleHandoffClick() {
     trackPartnerClick("bookMyGarage", clickref);
   }
-
-  const timingLine =
-    flexibility === "browsing"
-      ? "Just browsing"
-      : `${flexibilityLabel(flexibility)} · ${formatDateFriendly(date)}`;
 
   return (
     <div className="space-y-3 sm:space-y-5 pb-24 sm:pb-0">
@@ -186,7 +168,7 @@ export default function Step4Review({
 
         <hr className="border-slate-800" />
 
-        {/* Mobile-compact rows: service+price on one line, location+timing on next */}
+        {/* Mobile-compact rows: service+price on one line, location on next */}
         <div className="sm:hidden space-y-2">
           <div className="flex items-baseline justify-between gap-2">
             <div className="min-w-0">
@@ -194,18 +176,12 @@ export default function Step4Review({
               <p className="text-sm text-white font-medium truncate">{serviceLabel(service)}</p>
             </div>
             <p className="text-sm text-emerald-300 font-mono font-semibold tabular-nums whitespace-nowrap shrink-0">
-              {formatPriceRange(price)}
+              {priceLabel(service, price)}
             </p>
           </div>
-          <div className="flex items-baseline justify-between gap-2">
-            <div className="min-w-0">
-              <p className="text-[10px] uppercase font-semibold tracking-wider text-slate-500">Location</p>
-              <p className="text-sm text-white font-mono truncate">{shownPostcode || "Not specified"}</p>
-            </div>
-            <div className="min-w-0 text-right">
-              <p className="text-[10px] uppercase font-semibold tracking-wider text-slate-500">Timing</p>
-              <p className="text-sm text-white truncate">{timingLine}</p>
-            </div>
+          <div className="min-w-0">
+            <p className="text-[10px] uppercase font-semibold tracking-wider text-slate-500">Location</p>
+            <p className="text-sm text-white font-mono truncate">{shownPostcode || "Not specified"}</p>
           </div>
         </div>
 
@@ -217,19 +193,15 @@ export default function Step4Review({
             <p className="mt-0.5 text-xs text-slate-400">{meta.summary}</p>
           </div>
           <div>
-            <p className="text-[10px] uppercase font-semibold tracking-wider text-slate-500">Estimated price</p>
+            <p className="text-[10px] uppercase font-semibold tracking-wider text-slate-500">{service === "mot" ? "Maximum fee" : "Estimated price"}</p>
             <p className="mt-0.5 text-emerald-300 font-mono font-semibold tabular-nums">
-              {formatPriceRange(price)}
+              {priceLabel(service, price)}
             </p>
-            <p className="mt-0.5 text-xs text-slate-500">{region.label} · ~{meta.durationMins} min</p>
+            <p className="mt-0.5 text-xs text-slate-500">{service === "mot" ? "Set by law" : region.label} · ~{meta.durationMins} min</p>
           </div>
-          <div>
+          <div className="col-span-2">
             <p className="text-[10px] uppercase font-semibold tracking-wider text-slate-500">Location</p>
             <p className="mt-0.5 text-white font-mono">{shownPostcode || "Not specified"}</p>
-          </div>
-          <div>
-            <p className="text-[10px] uppercase font-semibold tracking-wider text-slate-500">Timing</p>
-            <p className="mt-0.5 text-white">{timingLine}</p>
           </div>
         </div>
       </div>

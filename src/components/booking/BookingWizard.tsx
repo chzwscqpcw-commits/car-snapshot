@@ -9,7 +9,6 @@ import Step4Review from "./Step4Review";
 import {
   categoriseVehicle,
   resolveRegion,
-  type FlexibilityChip,
   type ServiceType,
   type VehicleBasics,
   type VehicleCategory,
@@ -26,8 +25,6 @@ interface State {
   vehicle: LookupVehicle | null;
   service: ServiceType | null;
   postcode: string;
-  date: string;
-  flexibility: FlexibilityChip;
 }
 
 const STORAGE_KEY = "fpc_booking_v1";
@@ -142,8 +139,6 @@ export default function BookingWizard({
       vehicle: null,
       service: initialService,
       postcode: urlPostcode ?? "",
-      date: "",
-      flexibility: "within_week",
     };
   });
 
@@ -176,8 +171,6 @@ export default function BookingWizard({
       // A postcode from the URL is what the sharer sent; it outranks
       // whatever this browser happened to type last week.
       postcode: urlPostcode ? s.postcode : (stored.postcode ?? s.postcode),
-      date: stored.date ?? s.date,
-      flexibility: stored.flexibility ?? s.flexibility,
       step: (stored.step as Step) ?? s.step,
     }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -342,6 +335,7 @@ export default function BookingWizard({
         {state.step === 1 && (
           <Step1Vehicle
             initialVrm={state.vrm}
+            service={state.service}
             onConfirm={(vrm, vehicle) => {
               setState((s) => ({ ...s, vrm, vehicle }));
               advance(2, { vrm, vehicle }, "booking_step_complete");
@@ -368,28 +362,14 @@ export default function BookingWizard({
         {state.step === 3 && state.service && (
           <Step3Location
             initialPostcode={state.postcode}
-            initialDate={state.date}
-            initialFlexibility={state.flexibility}
+            vrm={state.vrm}
             service={state.service}
             category={category}
             onBack={() => {
               trackEvent("booking_step_back", { from_step: 3, to_step: 2 });
               goTo(2);
             }}
-            onContinue={(postcode, date, flexibility) =>
-              advance(
-                4,
-                { postcode, date, flexibility },
-                "booking_step_complete",
-              )
-            }
-            onSkipPostcode={(date, flexibility) =>
-              advance(
-                4,
-                { postcode: "", date, flexibility },
-                "booking_step_complete",
-              )
-            }
+            onContinue={(postcode) => advance(4, { postcode }, "booking_step_complete")}
           />
         )}
 
@@ -400,8 +380,6 @@ export default function BookingWizard({
             service={state.service}
             category={category}
             postcode={state.postcode}
-            date={state.date}
-            flexibility={state.flexibility}
             source={source}
             onEdit={() => {
               trackEvent("booking_step_back", { from_step: 4, to_step: 3 });

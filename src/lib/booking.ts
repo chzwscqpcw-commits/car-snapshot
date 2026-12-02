@@ -23,8 +23,6 @@ export type VehicleCategory =
   | "ev_medium"
   | "ev_premium";
 
-export type FlexibilityChip = "asap" | "within_week" | "within_two_weeks" | "browsing";
-
 export interface VehicleBasics {
   make?: string;
   model?: string;
@@ -416,6 +414,15 @@ export function formatPriceRange(p: PriceRange): string {
   return `£${p.min}–£${p.max}`;
 }
 
+/**
+ * The price as the wizard states it. The MOT shows its legal maximum only:
+ * that is the one MOT figure with a source (GOV.UK), so no typical floor is
+ * claimed.
+ */
+export function priceLabel(service: ServiceType, range: PriceRange): string {
+  return service === "mot" ? `Up to ${formatSaving(range.max)}` : formatPriceRange(range);
+}
+
 // ── The saving ───────────────────────────────────────────────────────────────
 
 export interface SavingsInfo {
@@ -467,33 +474,13 @@ export function formatSaving(amount: number): string {
  * One sentence naming the saving, phrased for the job in hand.
  *
  * The MOT gets its own wording because its ceiling is a legal maximum, not a
- * market high — saying "the legal maximum is £54.85 and garages start at £35"
- * is both more useful and more trustworthy than treating the cap as though it
- * were just an expensive garage.
+ * market high, and it names no floor or saving (see priceLabel).
  */
 export function savingSentence(info: SavingsInfo): string {
-  const spread = formatSaving(info.spread);
   if (info.isLegalCap) {
-    return `The legal maximum is ${formatSaving(info.max)} — garages routinely charge from ${formatSaving(
-      info.min,
-    )}. Comparing is worth up to ${spread}.`;
+    return `The legal maximum is ${formatSaving(info.max)}. Many garages charge less.`;
   }
-  return `${spread} between the cheapest and dearest typical quote for this job. Comparing is the only way to find out which you're being offered.`;
-}
-
-// ── Utility: human-readable flexibility ──────────────────────────────────────
-
-export function flexibilityLabel(f: FlexibilityChip): string {
-  switch (f) {
-    case "asap":
-      return "ASAP";
-    case "within_week":
-      return "Within a week";
-    case "within_two_weeks":
-      return "Within 2 weeks";
-    case "browsing":
-      return "Just browsing";
-  }
+  return `${formatSaving(info.spread)} between the cheapest and dearest typical quote for this job. Comparing is the only way to find out which you're being offered.`;
 }
 
 // ── Utility: format service-type for human display ───────────────────────────

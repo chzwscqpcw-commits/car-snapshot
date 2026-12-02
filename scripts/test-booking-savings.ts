@@ -12,6 +12,8 @@
 
 import {
   formatSaving,
+  priceLabel,
+  priceRangeFor,
   resolveRegion,
   savingSentence,
   savingsFor,
@@ -41,8 +43,12 @@ console.log("\nMOT — the ceiling is a legal cap, not a market high:");
   check("spread is £19.85", mot.spread === 19.85, `got ${mot.spread}`);
   check("flagged as a legal cap", mot.isLegalCap);
   check(
-    "sentence names the cap and the floor",
-    savingSentence(mot).includes("£54.85") && savingSentence(mot).includes("£35"),
+    "price shown is the legal maximum only",
+    priceLabel("mot", priceRangeFor("mot", MEDIUM_PETROL, UK)) === "Up to £54.85",
+  );
+  check(
+    "sentence names the cap and no floor or saving",
+    savingSentence(mot) === "The legal maximum is £54.85. Many garages charge less.",
     savingSentence(mot),
   );
 }

@@ -4,7 +4,7 @@ import { ImageResponse } from "next/og";
 import { OGBrandFrame, ogSize } from "@/lib/og-image";
 import {
   estimateGarageDensity,
-  formatPriceRange,
+  priceLabel,
   priceRangeFor,
   resolveRegion,
   serviceLabel,
@@ -117,14 +117,14 @@ export async function GET(req: Request) {
               {serviceLabel(service).toUpperCase()} · {region.label.toUpperCase()}
             </div>
             <div style={{ display: "flex", fontSize: 72, fontWeight: 700, color: "#6ee7b7", marginTop: 12, letterSpacing: "-0.02em" }}>
-              {formatPriceRange(price)}
+              {priceLabel(service, price)}
             </div>
             <div style={{ display: "flex", fontSize: 30, color: "#f1f5f9", marginTop: 18 }}>
               near {outcode} · {garages.label} partner garages within 10 miles
             </div>
             <div style={{ display: "flex", fontSize: 24, color: "#94a3b8", marginTop: 14 }}>
               {isMot
-                ? "The legal maximum is £54.85 — many garages charge less"
+                ? "The legal maximum. Many garages charge less."
                 : "Typical range for this area. Compare live quotes free."}
             </div>
           </div>

@@ -155,15 +155,11 @@ export default function MotActionBanner({
 
   const showBmg = urgency === "expired" || urgency === "due-soon";
 
-  // The due-now moment is a booking with the price on it. Until 31 Oct 2026
-  // the button said "Compare MOT prices" and named no figure; the wizard then
-  // opened on the price. Saying it here first (the typical floor and the
-  // legal cap — the MOT is regulated, so this is honest without a postcode)
-  // is the same fix that lifted Step 3 in September, moved one tap earlier.
-  const band = motPriceBand();
-  const priceFrom = formatSaving(band.min);
-  const priceCap = formatSaving(band.max);
-  const bmgLabel = urgency === "expired" ? `Book an MOT now · from ${priceFrom}` : `Book an MOT from ${priceFrom}`;
+  // The due-now moment is a booking with the price on it. Only the legal
+  // maximum is stated: it is the one MOT price with a source (GOV.UK), the
+  // same wording the wizard opens on.
+  const priceCap = formatSaving(motPriceBand().max);
+  const bmgLabel = urgency === "expired" ? "Book an MOT now" : "Book an MOT";
 
   // Route to the internal /booking wizard rather than directly to BMG so we can
   // qualify intent (postcode, flexibility, recommended service) and surface our
@@ -222,10 +218,9 @@ export default function MotActionBanner({
             <ChevronRight className="h-3.5 w-3.5" />
           </a>
           <p className="text-xs leading-snug text-slate-400">
-            Local garages charge{" "}
-            <span className="font-semibold tabular-nums text-slate-200">{priceFrom}–{priceCap}</span>{" "}
-            for the same DVSA test — the cap is the law, the floor is who you pick.
-            Compare and book in two taps.
+            The legal maximum is{" "}
+            <span className="font-semibold tabular-nums text-slate-200">{priceCap}</span>. Many
+            garages charge less for the same DVSA test. Compare and book in two taps.
           </p>
         </div>
       )}

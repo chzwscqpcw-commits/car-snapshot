@@ -5,6 +5,7 @@ import { Share2, Check } from "lucide-react";
 import {
   classifyPostcode,
   estimateGarageDensity,
+  priceLabel,
   priceRangeFor,
   resolveRegion,
   serviceLabel,
@@ -271,10 +272,10 @@ export default function CoverageRing({ postcode, service, category }: Props) {
           <div className="flex min-w-0 flex-1 flex-col gap-2 sm:gap-3">
             <div>
               <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-                Typical near {pc.normalised}
+                {service === "mot" ? "Legal maximum" : `Typical near ${pc.normalised}`}
               </p>
               <p className="font-mono text-xl font-bold tabular-nums text-emerald-300 sm:text-2xl">
-                {money(min)} – {money(max)}
+                {service === "mot" ? priceLabel(service, local) : `${money(min)} – ${money(max)}`}
               </p>
               {/* Neutral wording on purpose. A regional multiplier SCALES the
                   range — in the South-East and London it raises it — so the

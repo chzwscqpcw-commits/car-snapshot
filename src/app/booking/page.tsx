@@ -6,7 +6,7 @@ const FAQ_ITEMS: FaqItem[] = [
   {
     question: "How does the booking flow work?",
     answer:
-      "Four quick steps on Free Plate Check: confirm your vehicle, pick a service, share your postcode and timing, then hand off to BookMyGarage for live garage prices. We pre-fill everything we can, so the BMG side is just choosing the garage and confirming.",
+      "Four quick steps on Free Plate Check: confirm your vehicle, pick a service, add your postcode, then hand off to BookMyGarage for live garage prices. We pre-fill everything we can, so the BMG side is just choosing the garage and confirming.",
   },
   {
     question: "Why not just go to BookMyGarage directly?",
