@@ -2,7 +2,7 @@
 
 import { ShieldCheck, Wrench, Settings, Search, Sparkles, ChevronRight } from "lucide-react";
 import {
-  formatPriceRange,
+  priceLabel,
   priceRangeFor,
   serviceMeta,
   type RecommendationContext,
@@ -121,13 +121,13 @@ export default function Step2ServiceType({
                     <p
                       className={`sm:hidden text-sm font-mono tabular-nums shrink-0 ${isRecommended ? "text-cyan-300" : "text-emerald-300"}`}
                     >
-                      {formatPriceRange(price)}
+                      {priceLabel(card.id, price)}
                     </p>
                   </div>
                   <p className="hidden sm:block text-xs text-slate-400 mt-0.5">{card.oneLiner}</p>
                   <p className="hidden sm:block mt-2 text-sm font-mono tabular-nums">
                     <span className={isRecommended ? "text-cyan-300" : "text-emerald-300"}>
-                      {formatPriceRange(price)}
+                      {priceLabel(card.id, price)}
                     </span>
                     <span className="text-slate-600 ml-2">· ~{meta.durationMins} min</span>
                   </p>

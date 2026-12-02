@@ -7,7 +7,7 @@ import CoverageRing from "./CoverageRing";
 import {
   classifyPostcode,
   estimateGarageDensity,
-  formatPriceRange,
+  priceLabel,
   priceRangeFor,
   resolveRegion,
   savingSentence,
@@ -82,10 +82,11 @@ export default function Step3Location({
     <div className="space-y-5">
       <div>
         <h2 className="text-xl sm:text-2xl font-bold text-white">
-          Your estimated {servicePhrase(service)} price
+          {service === "mot" ? "What an MOT costs" : `Your estimated ${servicePhrase(service)} price`}
         </h2>
         <p className="mt-1 text-sm text-slate-400">
-          Here&apos;s the typical range. Add your postcode to take it to garages near you.
+          {service === "mot" ? "The fee is capped by law." : "Here\u2019s the typical range."} Add your
+          postcode to take it to garages near you.
         </p>
       </div>
 
@@ -104,10 +105,14 @@ export default function Step3Location({
       */}
       <div className="rounded-xl border border-emerald-800/40 bg-gradient-to-br from-emerald-950/30 to-slate-900/40 p-4">
         <p className="text-xs uppercase font-semibold tracking-wider text-slate-400">
-          {postcodeValid ? `Typical near ${postcode}` : "Typical UK price"}
+          {service === "mot"
+            ? "Legal maximum"
+            : postcodeValid
+              ? `Typical near ${postcode}`
+              : "Typical UK price"}
         </p>
         <p className="mt-1 font-mono text-2xl font-bold text-emerald-300 tabular-nums">
-          {formatPriceRange(livePrice)}
+          {priceLabel(service, livePrice)}
         </p>
         <p className="mt-1 text-xs text-slate-400">
           {postcodeValid ? (
@@ -115,7 +120,7 @@ export default function Step3Location({
               {region.label} &middot; ~{garages.label} BookMyGarage partner garages near you
             </>
           ) : (
-            <>UK average</>
+            <>{service === "mot" ? "Cars and small vans (Class 4)" : "UK average"}</>
           )}
         </p>
 

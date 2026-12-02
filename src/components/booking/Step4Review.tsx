@@ -11,7 +11,7 @@ import {
   bmgClickref,
   bmgRouteFor,
   classifyPostcode,
-  formatPriceRange,
+  priceLabel,
   priceRangeFor,
   resolveRegion,
   savingSentence,
@@ -176,7 +176,7 @@ export default function Step4Review({
               <p className="text-sm text-white font-medium truncate">{serviceLabel(service)}</p>
             </div>
             <p className="text-sm text-emerald-300 font-mono font-semibold tabular-nums whitespace-nowrap shrink-0">
-              {formatPriceRange(price)}
+              {priceLabel(service, price)}
             </p>
           </div>
           <div className="min-w-0">
@@ -193,11 +193,11 @@ export default function Step4Review({
             <p className="mt-0.5 text-xs text-slate-400">{meta.summary}</p>
           </div>
           <div>
-            <p className="text-[10px] uppercase font-semibold tracking-wider text-slate-500">Estimated price</p>
+            <p className="text-[10px] uppercase font-semibold tracking-wider text-slate-500">{service === "mot" ? "Maximum fee" : "Estimated price"}</p>
             <p className="mt-0.5 text-emerald-300 font-mono font-semibold tabular-nums">
-              {formatPriceRange(price)}
+              {priceLabel(service, price)}
             </p>
-            <p className="mt-0.5 text-xs text-slate-500">{region.label} · ~{meta.durationMins} min</p>
+            <p className="mt-0.5 text-xs text-slate-500">{service === "mot" ? "Set by law" : region.label} · ~{meta.durationMins} min</p>
           </div>
           <div className="col-span-2">
             <p className="text-[10px] uppercase font-semibold tracking-wider text-slate-500">Location</p>

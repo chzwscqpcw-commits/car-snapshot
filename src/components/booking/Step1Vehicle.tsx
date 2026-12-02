@@ -83,7 +83,7 @@ export default function Step1Vehicle({ initialVrm, service, onConfirm }: Props) 
         <p className="mt-1 text-sm text-slate-400">
           Enter the registration — we&apos;ll pull the make, model and MOT history from DVLA,
           then show{" "}
-          {service === "mot" ? "what an MOT typically costs." : "what a service costs for that exact car."}
+          {service === "mot" ? "the most an MOT can cost." : "what a service costs for that exact car."}
         </p>
       </div>
 
