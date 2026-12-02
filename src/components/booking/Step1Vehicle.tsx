@@ -2,11 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { ArrowRight, Loader2, Search } from "lucide-react";
+import type { ServiceType } from "@/lib/booking";
 import type { LookupVehicle } from "@/components/tools/shared";
 import { lookupErrorMessage } from "@/lib/lookup-errors";
 
 interface Props {
   initialVrm: string;
+  /** Set when a link already chose the job (?type=). */
+  service: ServiceType | null;
   onConfirm: (vrm: string, vehicle: LookupVehicle | null) => void;
 }
 
@@ -14,7 +17,7 @@ function cleanReg(raw: string): string {
   return raw.replace(/[^A-Z0-9]/gi, "").toUpperCase();
 }
 
-export default function Step1Vehicle({ initialVrm, onConfirm }: Props) {
+export default function Step1Vehicle({ initialVrm, service, onConfirm }: Props) {
   const [vrm, setVrm] = useState(initialVrm || "");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -79,7 +82,8 @@ export default function Step1Vehicle({ initialVrm, onConfirm }: Props) {
         <h2 className="text-xl sm:text-2xl font-bold text-white">Which vehicle?</h2>
         <p className="mt-1 text-sm text-slate-400">
           Enter the registration — we&apos;ll pull the make, model and MOT history from DVLA,
-          then show what a service costs for that exact car.
+          then show{" "}
+          {service === "mot" ? "what an MOT typically costs." : "what a service costs for that exact car."}
         </p>
       </div>
 

@@ -23,8 +23,6 @@ export type VehicleCategory =
   | "ev_medium"
   | "ev_premium";
 
-export type FlexibilityChip = "asap" | "within_week" | "within_two_weeks" | "browsing";
-
 export interface VehicleBasics {
   make?: string;
   model?: string;
@@ -479,21 +477,6 @@ export function savingSentence(info: SavingsInfo): string {
     )}. Comparing is worth up to ${spread}.`;
   }
   return `${spread} between the cheapest and dearest typical quote for this job. Comparing is the only way to find out which you're being offered.`;
-}
-
-// ── Utility: human-readable flexibility ──────────────────────────────────────
-
-export function flexibilityLabel(f: FlexibilityChip): string {
-  switch (f) {
-    case "asap":
-      return "ASAP";
-    case "within_week":
-      return "Within a week";
-    case "within_two_weeks":
-      return "Within 2 weeks";
-    case "browsing":
-      return "Just browsing";
-  }
 }
 
 // ── Utility: format service-type for human display ───────────────────────────
