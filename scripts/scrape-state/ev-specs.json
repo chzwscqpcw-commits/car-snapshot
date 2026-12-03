@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-25T14:10:30.627Z",
+  "updatedAt": "2026-12-03T04:24:19.048Z",
   "urls": {
     "https://ev-database.org/car/3715/Polestar-4-SUV-Dual-Motor": "2026-09-02T09:27:06.690Z",
     "https://ev-database.org/car/3714/Polestar-4-SUV-Rear-Motor": "2026-09-02T09:27:06.690Z",
@@ -822,7 +822,50 @@
     "https://ev-database.org/car/2188/Tesla-Model-3-Performance": "2026-11-25T14:10:30.619Z",
     "https://ev-database.org/car/2189/KGM-Torres-EVX": "2026-11-25T14:10:30.619Z",
     "https://ev-database.org/car/2186/Tesla-Model-Y-Long-Range-RWD": "2026-11-25T14:10:30.619Z",
-    "https://ev-database.org/car/2187/Maserati-GranCabrio-Folgore": "2026-11-25T14:10:30.619Z"
+    "https://ev-database.org/car/2187/Maserati-GranCabrio-Folgore": "2026-11-25T14:10:30.619Z",
+    "https://ev-database.org/car/2185/Alfa-Romeo-Junior-Elettrica-54-kWh-Veloce": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2184/Alfa-Romeo-Junior-Elettrica-54-kWh": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2182/XPENG-G6-RWD-Long-Range": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2183/XPENG-G6-AWD-Performance": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2181/XPENG-G6-RWD-Standard-Range": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2169/Ford-Explorer-Extended-Range-AWD": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2168/Ford-Explorer-Extended-Range-RWD": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2167/Ford-Explorer-Standard-Range-RWD": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2165/Toyota-Proace-City-Verso-L1-50-kWh": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2164/Peugeot-e-Rifter-XL-50-kWh": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2166/Toyota-Proace-City-Verso-L2-50-kWh": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2163/Peugeot-e-Rifter-M-50-kWh": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2162/Opel-Combo-Electric-XL-50-kWh": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2161/Opel-Combo-Electric-50-kWh": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2160/Citroen-e-Berlingo-XL-50-kWh": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2159/Citroen-e-Berlingo-M-50-kWh": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2158/Volkswagen-ID7-Tourer-GTX": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2157/Volkswagen-ID-Buzz-LWB-GTX-": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2156/Volkswagen-ID-Buzz-NWB-GTX": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2155/Mercedes-Benz-EQS-350": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2154/Volkswagen-ID-Buzz-LWB-Pro": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2153/Volkswagen-ID3-GTX-Performance": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2152/Volkswagen-ID3-GTX": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2151/Peugeot-e-5008-97-kWh-Long-Range": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2150/Peugeot-e-5008-73-kWh-Dual-Motor": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2149/Peugeot-e-5008-73-kWh": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2147/Audi-SQ6-SUV-e-tron": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2146/Audi-Q6-SUV-e-tron-quattro": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2145/Porsche-Taycan-Turbo-GT-Weissach": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2144/Porsche-Taycan-Turbo-GT": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2143/Lotus-Emeya-R": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2142/Lotus-Emeya-S": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2141/Lotus-Emeya": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2140/Mercedes-Benz-eVito-Tourer-Long-90-kWh": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2139/Mercedes-Benz-eVito-Tourer-Extra-Long-60-kWh": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2138/Mercedes-Benz-eVito-Tourer-Long-60-kWh": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2137/Volvo-EC40-Twin-Motor": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2136/Volvo-EX40-Twin-Motor": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2134/Renault-5-E-Tech-40kWh-120hp": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2135/Renault-5-E-Tech-52kWh-150hp": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2133/Renault-5-E-Tech-40kWh-95hp": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2131/Mercedes-Benz-EQV-300-Long": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/2130/Mercedes-Benz-EQV-250-Extra-Long": "2026-12-03T04:24:19.037Z"
   },
   "records": {
     "TESLA|MODEL 3": {
@@ -12246,6 +12289,412 @@
         "chargeFast": "37 min (120 kW DC)",
         "chargeSlow": "7h45m (11 kW AC)",
         "motorKw": 152,
+        "driveType": "FWD"
+      }
+    },
+    "ALFA ROMEO|JUNIOR ELETTRICA 54 KWH VELOCE": {
+      "rank": 2185,
+      "scrapedAt": "2026-12-03T04:24:19.038Z",
+      "record": {
+        "make": "ALFA ROMEO",
+        "model": "JUNIOR ELETTRICA 54 KWH VELOCE",
+        "batteryKwh": 50.8,
+        "rangeWltp": 183,
+        "chargeFast": "28 min (107 kW DC)",
+        "chargeSlow": "5h30m (11 kW AC)",
+        "motorKw": 207,
+        "driveType": "FWD"
+      }
+    },
+    "ALFA ROMEO|JUNIOR ELETTRICA 54 KWH": {
+      "rank": 2184,
+      "scrapedAt": "2026-12-03T04:24:19.038Z",
+      "record": {
+        "make": "ALFA ROMEO",
+        "model": "JUNIOR ELETTRICA 54 KWH",
+        "batteryKwh": 50.8,
+        "rangeWltp": 199,
+        "chargeFast": "28 min (107 kW DC)",
+        "chargeSlow": "5h30m (11 kW AC)",
+        "motorKw": 115,
+        "driveType": "FWD"
+      }
+    },
+    "TOYOTA|PROACE CITY VERSO L1 50 KWH": {
+      "rank": 2165,
+      "scrapedAt": "2026-12-03T04:24:19.038Z",
+      "record": {
+        "make": "TOYOTA",
+        "model": "PROACE CITY VERSO L1 50 KWH",
+        "batteryKwh": 50,
+        "rangeWltp": 143,
+        "chargeFast": "28 min (100 kW DC)",
+        "chargeSlow": "5h30m (11 kW AC)",
+        "motorKw": 100,
+        "driveType": "FWD"
+      }
+    },
+    "PEUGEOT|E RIFTER XL 50 KWH": {
+      "rank": 2164,
+      "scrapedAt": "2026-12-03T04:24:19.038Z",
+      "record": {
+        "make": "PEUGEOT",
+        "model": "E RIFTER XL 50 KWH",
+        "batteryKwh": 50,
+        "rangeWltp": 140,
+        "chargeFast": "28 min (100 kW DC)",
+        "chargeSlow": "8 hours (7.4 kW AC)",
+        "motorKw": 100,
+        "driveType": "FWD"
+      }
+    },
+    "TOYOTA|PROACE CITY VERSO L2 50 KWH": {
+      "rank": 2166,
+      "scrapedAt": "2026-12-03T04:24:19.038Z",
+      "record": {
+        "make": "TOYOTA",
+        "model": "PROACE CITY VERSO L2 50 KWH",
+        "batteryKwh": 50,
+        "rangeWltp": 140,
+        "chargeFast": "28 min (100 kW DC)",
+        "chargeSlow": "5h30m (11 kW AC)",
+        "motorKw": 100,
+        "driveType": "FWD"
+      }
+    },
+    "PEUGEOT|E RIFTER M 50 KWH": {
+      "rank": 2163,
+      "scrapedAt": "2026-12-03T04:24:19.038Z",
+      "record": {
+        "make": "PEUGEOT",
+        "model": "E RIFTER M 50 KWH",
+        "batteryKwh": 50,
+        "rangeWltp": 143,
+        "chargeFast": "28 min (100 kW DC)",
+        "chargeSlow": "8 hours (7.4 kW AC)",
+        "motorKw": 100,
+        "driveType": "FWD"
+      }
+    },
+    "OPEL|COMBO ELECTRIC XL 50 KWH": {
+      "rank": 2162,
+      "scrapedAt": "2026-12-03T04:24:19.038Z",
+      "record": {
+        "make": "OPEL",
+        "model": "COMBO ELECTRIC XL 50 KWH",
+        "batteryKwh": 50,
+        "rangeWltp": 140,
+        "chargeFast": "28 min (100 kW DC)",
+        "chargeSlow": "8 hours (7.4 kW AC)",
+        "motorKw": 100,
+        "driveType": "FWD"
+      }
+    },
+    "OPEL|COMBO ELECTRIC 50 KWH": {
+      "rank": 2161,
+      "scrapedAt": "2026-12-03T04:24:19.038Z",
+      "record": {
+        "make": "OPEL",
+        "model": "COMBO ELECTRIC 50 KWH",
+        "batteryKwh": 50,
+        "rangeWltp": 143,
+        "chargeFast": "28 min (100 kW DC)",
+        "chargeSlow": "8 hours (7.4 kW AC)",
+        "motorKw": 100,
+        "driveType": "FWD"
+      }
+    },
+    "CITROEN|E BERLINGO XL 50 KWH": {
+      "rank": 2160,
+      "scrapedAt": "2026-12-03T04:24:19.038Z",
+      "record": {
+        "make": "CITROEN",
+        "model": "E BERLINGO XL 50 KWH",
+        "batteryKwh": 50,
+        "rangeWltp": 140,
+        "chargeFast": "28 min (100 kW DC)",
+        "chargeSlow": "8 hours (7.4 kW AC)",
+        "motorKw": 100,
+        "driveType": "FWD"
+      }
+    },
+    "CITROEN|E BERLINGO M 50 KWH": {
+      "rank": 2159,
+      "scrapedAt": "2026-12-03T04:24:19.038Z",
+      "record": {
+        "make": "CITROEN",
+        "model": "E BERLINGO M 50 KWH",
+        "batteryKwh": 50,
+        "rangeWltp": 143,
+        "chargeFast": "28 min (100 kW DC)",
+        "chargeSlow": "8 hours (7.4 kW AC)",
+        "motorKw": 100,
+        "driveType": "FWD"
+      }
+    },
+    "VOLKSWAGEN|ID BUZZ LWB GTX ": {
+      "rank": 2157,
+      "scrapedAt": "2026-12-03T04:24:19.038Z",
+      "record": {
+        "make": "VOLKSWAGEN",
+        "model": "ID BUZZ LWB GTX ",
+        "batteryKwh": 86,
+        "rangeWltp": 236,
+        "chargeFast": "27 min (200 kW DC)",
+        "chargeSlow": "9h15m (11 kW AC)",
+        "motorKw": 250,
+        "driveType": "AWD"
+      }
+    },
+    "MERCEDES-BENZ|EQS 350": {
+      "rank": 2155,
+      "scrapedAt": "2026-12-03T04:24:19.038Z",
+      "record": {
+        "make": "MERCEDES-BENZ",
+        "model": "EQS 350",
+        "batteryKwh": 96,
+        "rangeWltp": 354,
+        "chargeFast": "33 min (170 kW DC)",
+        "chargeSlow": "10h30m (11 kW AC)",
+        "motorKw": 215,
+        "driveType": "RWD"
+      }
+    },
+    "VOLKSWAGEN|ID3 GTX PERFORMANCE": {
+      "rank": 2153,
+      "scrapedAt": "2026-12-03T04:24:19.038Z",
+      "record": {
+        "make": "VOLKSWAGEN",
+        "model": "ID3 GTX PERFORMANCE",
+        "batteryKwh": 79,
+        "rangeWltp": 289,
+        "chargeFast": "27 min (185 kW DC)",
+        "chargeSlow": "8h30m (11 kW AC)",
+        "motorKw": 240,
+        "driveType": "RWD"
+      }
+    },
+    "VOLKSWAGEN|ID3 GTX": {
+      "rank": 2152,
+      "scrapedAt": "2026-12-03T04:24:19.038Z",
+      "record": {
+        "make": "VOLKSWAGEN",
+        "model": "ID3 GTX",
+        "batteryKwh": 79,
+        "rangeWltp": 292,
+        "chargeFast": "27 min (185 kW DC)",
+        "chargeSlow": "8h30m (11 kW AC)",
+        "motorKw": 210,
+        "driveType": "RWD"
+      }
+    },
+    "PEUGEOT|E 5008 97 KWH LONG RANGE": {
+      "rank": 2151,
+      "scrapedAt": "2026-12-03T04:24:19.038Z",
+      "record": {
+        "make": "PEUGEOT",
+        "model": "E 5008 97 KWH LONG RANGE",
+        "batteryKwh": 96.9,
+        "rangeWltp": 301,
+        "chargeFast": "32 min (160 kW DC)",
+        "chargeSlow": "10h30m (11 kW AC)",
+        "motorKw": 170,
+        "driveType": "FWD"
+      }
+    },
+    "PEUGEOT|E 5008 73 KWH DUAL MOTOR": {
+      "rank": 2150,
+      "scrapedAt": "2026-12-03T04:24:19.038Z",
+      "record": {
+        "make": "PEUGEOT",
+        "model": "E 5008 73 KWH DUAL MOTOR",
+        "batteryKwh": 73,
+        "rangeWltp": 224,
+        "chargeFast": "36 min (160 kW DC)",
+        "chargeSlow": "8 hours (11 kW AC)",
+        "motorKw": 240,
+        "driveType": "AWD"
+      }
+    },
+    "PEUGEOT|E 5008 73 KWH": {
+      "rank": 2149,
+      "scrapedAt": "2026-12-03T04:24:19.038Z",
+      "record": {
+        "make": "PEUGEOT",
+        "model": "E 5008 73 KWH",
+        "batteryKwh": 73,
+        "rangeWltp": 230,
+        "chargeFast": "36 min (160 kW DC)",
+        "chargeSlow": "8 hours (11 kW AC)",
+        "motorKw": 157,
+        "driveType": "FWD"
+      }
+    },
+    "AUDI|SQ6 SUV E TRON": {
+      "rank": 2147,
+      "scrapedAt": "2026-12-03T04:24:19.038Z",
+      "record": {
+        "make": "AUDI",
+        "model": "SQ6 SUV E TRON",
+        "batteryKwh": 94.9,
+        "rangeWltp": 292,
+        "chargeFast": "23 min (269 kW DC)",
+        "chargeSlow": "10h15m (11 kW AC)",
+        "motorKw": 380,
+        "driveType": "AWD"
+      }
+    },
+    "PORSCHE|TAYCAN TURBO GT WEISSACH": {
+      "rank": 2145,
+      "scrapedAt": "2026-12-03T04:24:19.038Z",
+      "record": {
+        "make": "PORSCHE",
+        "model": "TAYCAN TURBO GT WEISSACH",
+        "batteryKwh": 97,
+        "rangeWltp": 295,
+        "chargeFast": "16 min (322 kW DC)",
+        "chargeSlow": "10h30m (11 kW AC)",
+        "motorKw": 760,
+        "driveType": "AWD"
+      }
+    },
+    "PORSCHE|TAYCAN TURBO GT": {
+      "rank": 2144,
+      "scrapedAt": "2026-12-03T04:24:19.038Z",
+      "record": {
+        "make": "PORSCHE",
+        "model": "TAYCAN TURBO GT",
+        "batteryKwh": 97,
+        "rangeWltp": 295,
+        "chargeFast": "16 min (322 kW DC)",
+        "chargeSlow": "10h30m (11 kW AC)",
+        "motorKw": 760,
+        "driveType": "AWD"
+      }
+    },
+    "LOTUS|EMEYA R": {
+      "rank": 2143,
+      "scrapedAt": "2026-12-03T04:24:19.038Z",
+      "record": {
+        "make": "LOTUS",
+        "model": "EMEYA R",
+        "batteryKwh": 98.9,
+        "rangeWltp": 289,
+        "chargeFast": "13 min (403 kW DC)",
+        "chargeSlow": "5h30m (22 kW AC)",
+        "motorKw": 675,
+        "driveType": "AWD"
+      }
+    },
+    "LOTUS|EMEYA S": {
+      "rank": 2142,
+      "scrapedAt": "2026-12-03T04:24:19.038Z",
+      "record": {
+        "make": "LOTUS",
+        "model": "EMEYA S",
+        "batteryKwh": 98.9,
+        "rangeWltp": 323,
+        "chargeFast": "13 min (403 kW DC)",
+        "chargeSlow": "5h30m (22 kW AC)",
+        "motorKw": 450,
+        "driveType": "AWD"
+      }
+    },
+    "LOTUS|EMEYA": {
+      "rank": 2141,
+      "scrapedAt": "2026-12-03T04:24:19.038Z",
+      "record": {
+        "make": "LOTUS",
+        "model": "EMEYA",
+        "batteryKwh": 98.9,
+        "rangeWltp": 323,
+        "chargeFast": "13 min (403 kW DC)",
+        "chargeSlow": "5h30m (22 kW AC)",
+        "motorKw": 450,
+        "driveType": "AWD"
+      }
+    },
+    "MERCEDES-BENZ|EVITO TOURER LONG 90 KWH": {
+      "rank": 2140,
+      "scrapedAt": "2026-12-03T04:24:19.038Z",
+      "record": {
+        "make": "MERCEDES-BENZ",
+        "model": "EVITO TOURER LONG 90 KWH",
+        "batteryKwh": 90,
+        "rangeWltp": 202,
+        "chargeFast": "41 min (110 kW DC)",
+        "chargeSlow": "9h45m (11 kW AC)",
+        "motorKw": 150,
+        "driveType": "FWD"
+      }
+    },
+    "MERCEDES-BENZ|EVITO TOURER EXTRA LONG 60 KWH": {
+      "rank": 2139,
+      "scrapedAt": "2026-12-03T04:24:19.038Z",
+      "record": {
+        "make": "MERCEDES-BENZ",
+        "model": "EVITO TOURER EXTRA LONG 60 KWH",
+        "batteryKwh": 60,
+        "rangeWltp": 137,
+        "chargeFast": "44 min (80 kW DC)",
+        "chargeSlow": "6h30m (11 kW AC)",
+        "motorKw": 150,
+        "driveType": "FWD"
+      }
+    },
+    "MERCEDES-BENZ|EVITO TOURER LONG 60 KWH": {
+      "rank": 2138,
+      "scrapedAt": "2026-12-03T04:24:19.038Z",
+      "record": {
+        "make": "MERCEDES-BENZ",
+        "model": "EVITO TOURER LONG 60 KWH",
+        "batteryKwh": 60,
+        "rangeWltp": 137,
+        "chargeFast": "44 min (80 kW DC)",
+        "chargeSlow": "6h30m (11 kW AC)",
+        "motorKw": 150,
+        "driveType": "FWD"
+      }
+    },
+    "RENAULT|5 E TECH 40KWH 95HP": {
+      "rank": 2133,
+      "scrapedAt": "2026-12-03T04:24:19.038Z",
+      "record": {
+        "make": "RENAULT",
+        "model": "5 E TECH 40KWH 95HP",
+        "batteryKwh": 40,
+        "rangeWltp": 162,
+        "chargeFast": "",
+        "chargeSlow": "4h30m (11 kW AC)",
+        "motorKw": 70,
+        "driveType": "FWD"
+      }
+    },
+    "MERCEDES-BENZ|EQV 300 LONG": {
+      "rank": 2131,
+      "scrapedAt": "2026-12-03T04:24:19.038Z",
+      "record": {
+        "make": "MERCEDES-BENZ",
+        "model": "EQV 300 LONG",
+        "batteryKwh": 90,
+        "rangeWltp": 199,
+        "chargeFast": "41 min (110 kW DC)",
+        "chargeSlow": "9h45m (11 kW AC)",
+        "motorKw": 150,
+        "driveType": "FWD"
+      }
+    },
+    "MERCEDES-BENZ|EQV 250 EXTRA LONG": {
+      "rank": 2130,
+      "scrapedAt": "2026-12-03T04:24:19.038Z",
+      "record": {
+        "make": "MERCEDES-BENZ",
+        "model": "EQV 250 EXTRA LONG",
+        "batteryKwh": 60,
+        "rangeWltp": 134,
+        "chargeFast": "44 min (80 kW DC)",
+        "chargeSlow": "6h30m (11 kW AC)",
+        "motorKw": 150,
         "driveType": "FWD"
       }
     }
