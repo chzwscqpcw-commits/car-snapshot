@@ -1,5 +1,65 @@
 [
   {
+    "make": "CADILLAC 2",
+    "models": [
+      "ESCALADE ESV"
+    ],
+    "buildDateStart": "2022-01-31",
+    "buildDateEnd": "2022-02-15",
+    "recallDate": "2026-12-02",
+    "defect": "On affected vehicles the ambient light sensors may produce a lower saturation voltage than sensors built with the original circuit.  This causes the body control module (BCM) to set the day/night status to “unknown” and trigger diagnostic trouble code B108E – Ambient Light Sensor Signal.",
+    "remedy": "Reprogram the BCM with an updated calibration.",
+    "recallNumber": "R/2026/413"
+  },
+  {
+    "make": "MITSUBISHI",
+    "models": [
+      "OUTLANDER"
+    ],
+    "buildDateStart": "2025-01-01",
+    "buildDateEnd": "2026-10-01",
+    "recallDate": "2026-12-01",
+    "defect": "Mitsubishi Motors is launching a recall campaign for certain Mitsubishi Outlander PHEV vehicles due to defective In-Vehicle Infotainment (IVI) control programming in the smartphone-linked navigation system. The issue causes display abnormalities such as screen freeze black screen vertical screenrolling and other related display defects during system operation",
+    "remedy": "Authorised dealers will reprogram the IVI software using a USB memory stick.",
+    "recallNumber": "R/2026/385"
+  },
+  {
+    "make": "CADILLAC 2",
+    "models": [
+      "LYRIQ"
+    ],
+    "buildDateStart": "2022-08-24",
+    "buildDateEnd": "2025-01-28",
+    "recallDate": "2026-11-27",
+    "defect": "Affected vehicles emit harmonic emissions that could exceed electromagnetic compatibility (EMC) requirements and fail to conform to applicable regulations.",
+    "remedy": "Replace the drive motor power distribution control model.",
+    "recallNumber": "R/2026/426"
+  },
+  {
+    "make": "CADILLAC 2",
+    "models": [
+      "VISTIQ"
+    ],
+    "buildDateStart": "2025-05-14",
+    "buildDateEnd": "2025-11-19",
+    "recallDate": "2026-11-27",
+    "defect": "Affected vehicles emit harmonic emissions that could exceed electromagnetic compatibility (EMC) requirements and fail to conform to applicable regulations.",
+    "remedy": "Replace the drive motor power distribution control model.",
+    "recallNumber": "R/2026/426"
+  },
+  {
+    "make": "CADILLAC 2",
+    "models": [
+      "OPTIQ"
+    ],
+    "buildDateStart": "2025-07-18",
+    "buildDateEnd": "2025-11-11",
+    "recallDate": "2026-11-27",
+    "defect": "Affected vehicles emit harmonic emissions that could exceed electromagnetic compatibility (EMC) requirements and fail to conform to applicable regulations.",
+    "remedy": "Replace the drive motor power distribution control model.",
+    "recallNumber": "R/2026/426"
+  },
+  {
     "make": "SEAT",
     "models": [
       "ATECA"
@@ -336,6 +396,78 @@
     "recallNumber": "R/2026/433"
   },
   {
+    "make": "MERCEDES-BENZ",
+    "models": [
+      "EQA"
+    ],
+    "buildDateStart": "2021-09-22",
+    "buildDateEnd": "2025-07-30",
+    "recallDate": "2026-11-16",
+    "defect": "Mercedes-Benz AG has determined that on certain EQA and EQB (243 platform)  vehicles a risk of fire of the high-voltage battery (EB330) cannot be ruled out.",
+    "remedy": "As a remedy Mercedes-Benz AG via its Mercedes-Benz service partners will  replace the high-voltage battery on the affected vehicles. Until this remedy  becomes available customers are asked to charge their vehicle's battery only to a  maximum of 80% and to park their vehicle outside.",
+    "recallNumber": "R/2026/055"
+  },
+  {
+    "make": "MERCEDES-BENZ",
+    "models": [
+      "EQB"
+    ],
+    "buildDateStart": "2023-09-07",
+    "buildDateEnd": "2023-10-26",
+    "recallDate": "2026-11-16",
+    "defect": "Mercedes-Benz AG has determined that on certain EQA and EQB (243 platform)  vehicles a risk of fire of the high-voltage battery (EB330) cannot be ruled out.",
+    "remedy": "As a remedy Mercedes-Benz AG via its Mercedes-Benz service partners will  replace the high-voltage battery on the affected vehicles. Until this remedy  becomes available customers are asked to charge their vehicle's battery only to a  maximum of 80% and to park their vehicle outside.",
+    "recallNumber": "R/2026/055"
+  },
+  {
+    "make": "AION",
+    "models": [
+      "AION UT"
+    ],
+    "buildDateStart": "2026-03-17",
+    "buildDateEnd": "2026-03-24",
+    "recallDate": "2026-11-13",
+    "defect": "On affected vehicles the Lane Keep Assistance does not operate as intended and maintain the vehicle within its intended lane.",
+    "remedy": "A remedy is under investigation and not yet available.  Owners of affected vehicles should immediately cease using their vehicle.",
+    "recallNumber": "R/2026/440"
+  },
+  {
+    "make": "AION",
+    "models": [
+      "AION UT"
+    ],
+    "buildDateStart": "2026-03-17",
+    "buildDateEnd": "2026-10-14",
+    "recallDate": "2026-11-13",
+    "defect": "On affected vehicles the Lane Keep Assistance does not operate as intended and maintain the vehicle within its intended lane.",
+    "remedy": "A remedy is under investigation and not yet available.  Owners of affected vehicles should immediately cease using their vehicle.",
+    "recallNumber": "R/2026/440"
+  },
+  {
+    "make": "AION",
+    "models": [
+      "AION UT"
+    ],
+    "buildDateStart": "2026-03-17",
+    "buildDateEnd": "2026-03-24",
+    "recallDate": "2026-11-13",
+    "defect": "On affected vehicles the Automatic Emergency Braking does not operate as intended and in certain circumstances applies the brakes where it would be otherwise safe to proceed.",
+    "remedy": "A remedy is under investigation and not yet available.  Owners of affected vehicles should immediately cease using their vehicle.",
+    "recallNumber": "R/2026/446"
+  },
+  {
+    "make": "AION",
+    "models": [
+      "AION UT"
+    ],
+    "buildDateStart": "2026-03-17",
+    "buildDateEnd": "2026-10-14",
+    "recallDate": "2026-11-13",
+    "defect": "On affected vehicles the Automatic Emergency Braking does not operate as intended and in certain circumstances applies the brakes where it would be otherwise safe to proceed.",
+    "remedy": "A remedy is under investigation and not yet available.  Owners of affected vehicles should immediately cease using their vehicle.",
+    "recallNumber": "R/2026/446"
+  },
+  {
     "make": "CHEVROLET",
     "models": [
       "CORVETTE"
@@ -384,6 +516,18 @@
     "recallNumber": "R/2026/415"
   },
   {
+    "make": "CHEVROLET",
+    "models": [
+      "CORVETTE"
+    ],
+    "buildDateStart": "2022-01-03",
+    "buildDateEnd": "2022-05-10",
+    "recallDate": "2026-11-11",
+    "defect": "On affected vehicles the ambient light sensors may produce a lower saturation voltage than sensors built with the original circuit.  This causes the body control module (BCM) to set the day/night status to “unknown” and trigger diagnostic trouble code B108E – Ambient Light Sensor Signal.",
+    "remedy": "Reprogram the BCM with an updated calibration.",
+    "recallNumber": "R/2026/238"
+  },
+  {
     "make": "BMW",
     "models": [
       "7 SERIES SALOON"
@@ -430,6 +574,54 @@
     "defect": "For certain vehicles the thermally activated pressure relief device may have an internal concern which may result in hydrogen discharging from the hydrogen tank. Until the vehicle is rectified please park the vehicle in a well ventilated area.",
     "remedy": "To rectify this issue the thermally activated pressure relief device will be replaced.",
     "recallNumber": "R/2026/367"
+  },
+  {
+    "make": "LEXUS",
+    "models": [
+      "NX350H"
+    ],
+    "buildDateStart": "2021-04-15",
+    "buildDateEnd": "2024-03-21",
+    "recallDate": "2026-11-09",
+    "defect": "For certain vehicles equipped with a 7-inch display combination meter at vehicle start-up an error may occur in the initialization process that can cause certain areas of the display to become blank. The required indicators for engine oil pressure engine coolant temperature and electrical charge may not be displayed.",
+    "remedy": "The combination meter will be reprogrammed.",
+    "recallNumber": "R/2026/405"
+  },
+  {
+    "make": "LEXUS",
+    "models": [
+      "NX450H+"
+    ],
+    "buildDateStart": "2021-04-15",
+    "buildDateEnd": "2024-03-21",
+    "recallDate": "2026-11-09",
+    "defect": "For certain vehicles equipped with a 7-inch display combination meter at vehicle start-up an error may occur in the initialization process that can cause certain areas of the display to become blank. The required indicators for engine oil pressure engine coolant temperature and electrical charge may not be displayed.",
+    "remedy": "The combination meter will be reprogrammed.",
+    "recallNumber": "R/2026/405"
+  },
+  {
+    "make": "MERCEDES-BENZ",
+    "models": [
+      "S-CLASS"
+    ],
+    "buildDateStart": "2020-07-06",
+    "buildDateEnd": "2024-11-28",
+    "recallDate": "2026-11-09",
+    "defect": "Mercedes-Benz AG has determined that on certain S-Class (223 platform)  vehicles the brake hoses on the front axle might develop a leak over the vehicle  lifetime.",
+    "remedy": "As a remedy Mercedes-Benz AG via its Mercedes-Benz service partners will   replace the brake hoses on the front axle on the affected vehicles.",
+    "recallNumber": "R/2026/381"
+  },
+  {
+    "make": "MERCEDES-BENZ",
+    "models": [
+      "MAYBACH"
+    ],
+    "buildDateStart": "2021-02-25",
+    "buildDateEnd": "2024-11-21",
+    "recallDate": "2026-11-09",
+    "defect": "Mercedes-Benz AG has determined that on certain S-Class (223 platform)  vehicles the brake hoses on the front axle might develop a leak over the vehicle  lifetime.",
+    "remedy": "As a remedy Mercedes-Benz AG via its Mercedes-Benz service partners will   replace the brake hoses on the front axle on the affected vehicles.",
+    "recallNumber": "R/2026/381"
   },
   {
     "make": "FORD",
@@ -708,6 +900,42 @@
     "recallNumber": "R/2026/406"
   },
   {
+    "make": "CNH INDUSTRIAL ITALIA S.P.A.",
+    "models": [
+      "CASE IH FARMALL 90-120"
+    ],
+    "buildDateStart": "2021-09-01",
+    "buildDateEnd": "2026-03-31",
+    "recallDate": "2026-10-28",
+    "defect": "Automatic pickup hitch drawbar supporting bolts may come loose and fail resulting in the drawbar frames crack. This then may result in an unstable connection between the tractor and trailer.",
+    "remedy": "Inspect the drawbar frame and rework the tractor with the new mounting bolts spring washers applying the thread locker and tightening the bolts to the specified torque value.",
+    "recallNumber": "R/2026/418"
+  },
+  {
+    "make": "CNH INDUSTRIAL ITALIA S.P.A.",
+    "models": [
+      "CASE IH VESTRUM 100-130"
+    ],
+    "buildDateStart": "2021-01-01",
+    "buildDateEnd": "2025-04-30",
+    "recallDate": "2026-10-28",
+    "defect": "Automatic pickup hitch drawbar supporting bolts may come loose and fail resulting in the drawbar frames crack. This then may result in an unstable connection between the tractor and trailer.",
+    "remedy": "Inspect the drawbar frame and rework the tractor with the new mounting bolts spring washers applying the thread locker and tightening the bolts to the specified torque value.",
+    "recallNumber": "R/2026/418"
+  },
+  {
+    "make": "CNH INDUSTRIAL ITALIA S.P.A.",
+    "models": [
+      "NEW HOLLAND T5.80 - T5.140"
+    ],
+    "buildDateStart": "2021-01-01",
+    "buildDateEnd": "2026-04-30",
+    "recallDate": "2026-10-28",
+    "defect": "Automatic pickup hitch drawbar supporting bolts may come loose and fail resulting in the drawbar frames crack. This then may result in an unstable connection between the tractor and trailer.",
+    "remedy": "Inspect the drawbar frame and rework the tractor with the new mounting bolts spring washers applying the thread locker and tightening the bolts to the specified torque value.",
+    "recallNumber": "R/2026/419"
+  },
+  {
     "make": "FORD",
     "models": [
       "MUSTANG MACH-E"
@@ -730,6 +958,42 @@
     "defect": "Affected vehicles computers that have had a replacement battery control module fitted can overestimate the state of health of the high-voltage battery.  This means the dashboard could display around 10% battery charge when the battery is in fact nearly empty.",
     "remedy": "The software for the remedy is not currently available.  Once available Ford will notify affected vehicle owners so they can contact their dealer to schedule an appointment.",
     "recallNumber": "R/2026/411"
+  },
+  {
+    "make": "TOYOTA",
+    "models": [
+      "RAV4 PHEV"
+    ],
+    "buildDateStart": "2025-08-05",
+    "buildDateEnd": "2026-09-05",
+    "recallDate": "2026-10-27",
+    "defect": "For certain vehicles that are plug-in-hybrid which include a  motor generator ECU (MG-ECU).  The MG-ECU may not complete the motor initialization process correctly in some  cases resulting in the motor control mode used for higher speeds being  unavailable.",
+    "remedy": "Reprogram the motor generator ECU (MG ECU).",
+    "recallNumber": "R/2026/383"
+  },
+  {
+    "make": "CADILLAC 2",
+    "models": [
+      "ESCALADE"
+    ],
+    "buildDateStart": "2014-07-15",
+    "buildDateEnd": "2020-02-27",
+    "recallDate": "2026-10-21",
+    "defect": "Affected vehicles fail to conform to ECE R55 coupling point height.  These vehicles have a hitch ball height that exceeds the regulation limit.",
+    "remedy": "Place a new trailer hitch ball package in the vehicle.",
+    "recallNumber": "R/2026/368"
+  },
+  {
+    "make": "CADILLAC 2",
+    "models": [
+      "ESCALADE ESV"
+    ],
+    "buildDateStart": "2014-12-16",
+    "buildDateEnd": "2020-02-26",
+    "recallDate": "2026-10-21",
+    "defect": "Affected vehicles fail to conform to ECE R55 coupling point height.  These vehicles have a hitch ball height that exceeds the regulation limit.",
+    "remedy": "Place a new trailer hitch ball package in the vehicle.",
+    "recallNumber": "R/2026/368"
   },
   {
     "make": "CADILLAC 2",
@@ -983,6 +1247,114 @@
     "defect": "STOP DRIVE RECALL DO NOT USE THE VEHICLE UNTIL FURTHER NOTICE TO PREVENT A POSSIBLE HAZARD. The wheel mounting with central screw connection may not meet the required specifications which can lead to damage and breakage of the central lock bolt. The wheel mounting can loosen which can result in a loss of the wheel and a loss of control over the vehicle.",
     "remedy": "The central screw connections must be checked and replaced if necessary.",
     "recallNumber": "R/2026/395"
+  },
+  {
+    "make": "CNH INDUSTRIAL ITALIA S.P.A.",
+    "models": [
+      "CASE IH VESTRUM 110-130"
+    ],
+    "buildDateStart": "2026-04-08",
+    "buildDateEnd": "2026-05-06",
+    "recallDate": "2026-10-16",
+    "defect": "As part of CNH Industrial’s quality-monitoring program we have identified a potential defect that may affect the safe operation of the steering and single line hydraulic trailer braking circuit of the tractor. The defect is related to the hydraulic fitting of the Tractor which can lead to a potential hardening of steering and failure of single line hydraulic trailer brake.",
+    "remedy": "To address this issue we will replace the affected component with a new one of ensured quality.",
+    "recallNumber": "R/2026/424"
+  },
+  {
+    "make": "CNH INDUSTRIAL ITALIA S.P.A.",
+    "models": [
+      "CASE IH MAXXUM 125-150"
+    ],
+    "buildDateStart": "2026-04-07",
+    "buildDateEnd": "2026-06-12",
+    "recallDate": "2026-10-16",
+    "defect": "As part of CNH Industrial’s quality-monitoring program we have identified a potential defect that may affect the safe operation of the steering and single line hydraulic trailer braking circuit of the tractor. The defect is related to the hydraulic fitting of the Tractor which can lead to a potential hardening of steering and failure of single line hydraulic trailer brake.",
+    "remedy": "To address this issue we will replace the affected component with a new one of ensured quality.",
+    "recallNumber": "R/2026/424"
+  },
+  {
+    "make": "CNH INDUSTRIAL ITALIA S.P.A.",
+    "models": [
+      "CASE IH PUMA 150-175"
+    ],
+    "buildDateStart": "2026-03-05",
+    "buildDateEnd": "2026-05-13",
+    "recallDate": "2026-10-16",
+    "defect": "As part of CNH Industrial’s quality-monitoring program we have identified a potential defect that may affect the safe operation of the steering and single line hydraulic trailer braking circuit of the tractor. The defect is related to the hydraulic fitting of the Tractor which can lead to a potential hardening of steering and failure of single line hydraulic trailer brake.",
+    "remedy": "To address this issue we will replace the affected component with a new one of ensured quality.",
+    "recallNumber": "R/2026/424"
+  },
+  {
+    "make": "CNH INDUSTRIAL ITALIA S.P.A.",
+    "models": [
+      "CASE IH PUMA 185 - 260"
+    ],
+    "buildDateStart": "2026-03-05",
+    "buildDateEnd": "2026-05-18",
+    "recallDate": "2026-10-16",
+    "defect": "As part of CNH Industrial’s quality-monitoring program we have identified a potential defect that may affect the safe operation of the steering and single line hydraulic trailer braking circuit of the tractor. The defect is related to the hydraulic fitting of the Tractor which can lead to a potential hardening of steering and failure of single line hydraulic trailer brake.",
+    "remedy": "To address this issue we will replace the affected component with a new one of ensured quality.",
+    "recallNumber": "R/2026/424"
+  },
+  {
+    "make": "CNH INDUSTRIAL ITALIA S.P.A.",
+    "models": [
+      "NEW HOLLAND T5.110-T5.140"
+    ],
+    "buildDateStart": "2026-03-05",
+    "buildDateEnd": "2026-05-12",
+    "recallDate": "2026-10-16",
+    "defect": "As part of CNH Industrial’s quality-monitoring program we have identified a potential defect that may affect the safe operation of the steering and single line hydraulic trailer braking circuit of the tractor. The defect is related to the hydraulic fitting of the Tractor which can lead to a potential hardening of steering and failure of single line hydraulic trailer brake.",
+    "remedy": "To address this issue we will replace the affected component with a new one of ensured quality.",
+    "recallNumber": "R/2026/445"
+  },
+  {
+    "make": "CNH INDUSTRIAL ITALIA S.P.A.",
+    "models": [
+      "NEW HOLLAND T6.155-T6.180"
+    ],
+    "buildDateStart": "2026-03-18",
+    "buildDateEnd": "2026-06-11",
+    "recallDate": "2026-10-16",
+    "defect": "As part of CNH Industrial’s quality-monitoring program we have identified a potential defect that may affect the safe operation of the steering and single line hydraulic trailer braking circuit of the tractor. The defect is related to the hydraulic fitting of the Tractor which can lead to a potential hardening of steering and failure of single line hydraulic trailer brake.",
+    "remedy": "To address this issue we will replace the affected component with a new one of ensured quality.",
+    "recallNumber": "R/2026/445"
+  },
+  {
+    "make": "CNH INDUSTRIAL ITALIA S.P.A.",
+    "models": [
+      "NEW HOLLAND T7.210-T7.225"
+    ],
+    "buildDateStart": "2026-03-17",
+    "buildDateEnd": "2026-06-09",
+    "recallDate": "2026-10-16",
+    "defect": "As part of CNH Industrial’s quality-monitoring program we have identified a potential defect that may affect the safe operation of the steering and single line hydraulic trailer braking circuit of the tractor. The defect is related to the hydraulic fitting of the Tractor which can lead to a potential hardening of steering and failure of single line hydraulic trailer brake.",
+    "remedy": "To address this issue we will replace the affected component with a new one of ensured quality.",
+    "recallNumber": "R/2026/445"
+  },
+  {
+    "make": "CNH INDUSTRIAL ITALIA S.P.A.",
+    "models": [
+      "NEW HOLLAND T7.230-T7.245"
+    ],
+    "buildDateStart": "2026-04-13",
+    "buildDateEnd": "2026-06-02",
+    "recallDate": "2026-10-16",
+    "defect": "As part of CNH Industrial’s quality-monitoring program we have identified a potential defect that may affect the safe operation of the steering and single line hydraulic trailer braking circuit of the tractor. The defect is related to the hydraulic fitting of the Tractor which can lead to a potential hardening of steering and failure of single line hydraulic trailer brake.",
+    "remedy": "To address this issue we will replace the affected component with a new one of ensured quality.",
+    "recallNumber": "R/2026/445"
+  },
+  {
+    "make": "CNH INDUSTRIAL ITALIA S.P.A.",
+    "models": [
+      "NEW HOLLAND T7.230-T7.300"
+    ],
+    "buildDateStart": "2026-03-05",
+    "buildDateEnd": "2026-05-19",
+    "recallDate": "2026-10-16",
+    "defect": "As part of CNH Industrial’s quality-monitoring program we have identified a potential defect that may affect the safe operation of the steering and single line hydraulic trailer braking circuit of the tractor. The defect is related to the hydraulic fitting of the Tractor which can lead to a potential hardening of steering and failure of single line hydraulic trailer brake.",
+    "remedy": "To address this issue we will replace the affected component with a new one of ensured quality.",
+    "recallNumber": "R/2026/445"
   },
   {
     "make": "CITROEN",
@@ -1895,6 +2267,42 @@
     "defect": "Affected vehicles have been identified where the Traffic Sign Recognition and Driver Alert System are being turned on or off without the expected notification to the driver.",
     "remedy": "Update the vehicles configuration and Software.",
     "recallNumber": "R/2026/366"
+  },
+  {
+    "make": "HONDA",
+    "models": [
+      "JAZZ E:HEV"
+    ],
+    "buildDateStart": "2023-12-15",
+    "buildDateEnd": "2023-12-15",
+    "recallDate": "2026-09-28",
+    "defect": "Affected vehicles have been fitted with a trailer hitch where the incorrect D-value (maximum pulling force a trailer hitch can safely handle while towing) was printed on the type approval sticker of the Trailer hitch (3.78kN instead of 3.79kN). Vehicles with trailer hitches that have an incorrect type sticker are non-compliant and might fail technical inspection.",
+    "remedy": "Inspect and remove the incorrect type approval sticker from the trailer hitch and apply the correct sticker.",
+    "recallNumber": "R/2026/350"
+  },
+  {
+    "make": "HONDA",
+    "models": [
+      "JAZZ E:HEV"
+    ],
+    "buildDateStart": "2024-02-28",
+    "buildDateEnd": "2024-02-28",
+    "recallDate": "2026-09-28",
+    "defect": "Affected vehicles have been fitted with a trailer hitch where the incorrect D-value (maximum pulling force a trailer hitch can safely handle while towing) was printed on the type approval sticker of the Trailer hitch (3.78kN instead of 3.79kN). Vehicles with trailer hitches that have an incorrect type sticker are non-compliant and might fail technical inspection.",
+    "remedy": "Inspect and remove the incorrect type approval sticker from the trailer hitch and apply the correct sticker.",
+    "recallNumber": "R/2026/350"
+  },
+  {
+    "make": "HONDA",
+    "models": [
+      "JAZZ E:HEV"
+    ],
+    "buildDateStart": "2025-12-10",
+    "buildDateEnd": "2026-01-23",
+    "recallDate": "2026-09-28",
+    "defect": "Affected vehicles have been fitted with a trailer hitch where the incorrect D-value (maximum pulling force a trailer hitch can safely handle while towing) was printed on the type approval sticker of the Trailer hitch (3.78kN instead of 3.79kN). Vehicles with trailer hitches that have an incorrect type sticker are non-compliant and might fail technical inspection.",
+    "remedy": "Inspect and remove the incorrect type approval sticker from the trailer hitch and apply the correct sticker.",
+    "recallNumber": "R/2026/350"
   },
   {
     "make": "FORD",
@@ -37574,8 +37982,8 @@
     "buildDateStart": "2016-04-13",
     "buildDateEnd": "2017-12-09",
     "recallDate": "2023-09-11",
-    "defect": "In vehicles produced in a specific period with airbags from manufacturer Takata in the event of an accident with airbag activation the driver airbag gas generator housing may explode.�",
-    "remedy": "Inspect the driver�s airbag and replace it if necessary.�",
+    "defect": "In vehicles produced in a specific period with airbags from manufacturer Takata in the event of an accident with airbag activation the driver airbag gas generator housing may explode.",
+    "remedy": "Inspect the drivers airbag and replace it if necessary.",
     "recallNumber": "R/2023/273"
   },
   {
@@ -37586,8 +37994,8 @@
     "buildDateStart": "2015-03-10",
     "buildDateEnd": "2017-06-07",
     "recallDate": "2023-09-11",
-    "defect": "In vehicles produced in a specific period with airbags from manufacturer Takata in the event of an accident with airbag activation the driver airbag gas generator housing may explode.�",
-    "remedy": "Inspect the driver�s airbag and replace it if necessary.�",
+    "defect": "In vehicles produced in a specific period with airbags from manufacturer Takata in the event of an accident with airbag activation the driver airbag gas generator housing may explode.",
+    "remedy": "Inspect the drivers airbag and replace it if necessary.",
     "recallNumber": "R/2023/273"
   },
   {
@@ -37598,8 +38006,8 @@
     "buildDateStart": "2015-03-03",
     "buildDateEnd": "2017-09-06",
     "recallDate": "2023-09-11",
-    "defect": "In vehicles produced in a specific period with airbags from manufacturer Takata in the event of an accident with airbag activation the driver airbag gas generator housing may explode.�",
-    "remedy": "Inspect the driver�s airbag and replace it if necessary.�",
+    "defect": "In vehicles produced in a specific period with airbags from manufacturer Takata in the event of an accident with airbag activation the driver airbag gas generator housing may explode.",
+    "remedy": "Inspect the drivers airbag and replace it if necessary.",
     "recallNumber": "R/2023/273"
   },
   {
@@ -37610,8 +38018,8 @@
     "buildDateStart": "2013-11-04",
     "buildDateEnd": "2017-06-09",
     "recallDate": "2023-09-11",
-    "defect": "In vehicles produced in a specific period with airbags from manufacturer Takata in the event of an accident with airbag activation the driver airbag gas generator housing may explode.�",
-    "remedy": "Inspect the driver�s airbag and replace it if necessary.�",
+    "defect": "In vehicles produced in a specific period with airbags from manufacturer Takata in the event of an accident with airbag activation the driver airbag gas generator housing may explode.",
+    "remedy": "Inspect the drivers airbag and replace it if necessary.",
     "recallNumber": "R/2023/273"
   },
   {
@@ -37622,8 +38030,20 @@
     "buildDateStart": "2012-03-19",
     "buildDateEnd": "2017-04-18",
     "recallDate": "2023-09-11",
-    "defect": "In vehicles produced in a specific period with airbags from manufacturer Takata in the event of an accident with airbag activation the driver airbag gas generator housing may explode.�",
-    "remedy": "Inspect the driver�s airbag and replace it if necessary.�",
+    "defect": "In vehicles produced in a specific period with airbags from manufacturer Takata in the event of an accident with airbag activation the driver airbag gas generator housing may explode.",
+    "remedy": "Inspect the drivers airbag and replace it if necessary.",
+    "recallNumber": "R/2023/273"
+  },
+  {
+    "make": "SEAT",
+    "models": [
+      "IBIZA"
+    ],
+    "buildDateStart": "2015-06-25",
+    "buildDateEnd": "2017-07-10",
+    "recallDate": "2023-09-11",
+    "defect": "In vehicles produced in a specific period with airbags from manufacturer Takata in the event of an accident with airbag activation the driver airbag gas generator housing may explode.",
+    "remedy": "Inspect the drivers airbag and replace it if necessary.",
     "recallNumber": "R/2023/273"
   },
   {
