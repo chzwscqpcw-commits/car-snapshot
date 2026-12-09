@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T04:24:19.048Z",
+  "updatedAt": "2026-12-09T18:40:43.312Z",
   "urls": {
     "https://ev-database.org/car/3715/Polestar-4-SUV-Dual-Motor": "2026-09-02T09:27:06.690Z",
     "https://ev-database.org/car/3714/Polestar-4-SUV-Rear-Motor": "2026-09-02T09:27:06.690Z",
@@ -865,7 +865,101 @@
     "https://ev-database.org/car/2135/Renault-5-E-Tech-52kWh-150hp": "2026-12-03T04:24:19.037Z",
     "https://ev-database.org/car/2133/Renault-5-E-Tech-40kWh-95hp": "2026-12-03T04:24:19.037Z",
     "https://ev-database.org/car/2131/Mercedes-Benz-EQV-300-Long": "2026-12-03T04:24:19.037Z",
-    "https://ev-database.org/car/2130/Mercedes-Benz-EQV-250-Extra-Long": "2026-12-03T04:24:19.037Z"
+    "https://ev-database.org/car/2130/Mercedes-Benz-EQV-250-Extra-Long": "2026-12-03T04:24:19.037Z",
+    "https://ev-database.org/car/3910/Rolls-Royce-Spectre-Black-Badge-Series-II": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/3911/Mercedes-Benz-C-AMG-53-4MATIC": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/3906/Zeekr-7X-Long-Range-RWD": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/3907/Zeekr-7X-Privilege-AWD": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/3905/Zeekr-7X-Core-RWD": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/3901/Leapmotor-B03-530-kWh": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/3900/Leapmotor-B03-398-kWh": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2991/Rolls-Royce-Spectre-Black-Badge": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2129/Mercedes-Benz-EQV-250-Long": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2128/CUPRA-Born-VZ": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2126/Dacia-Spring-Electric-45": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2127/Dacia-Spring-Electric-65": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2125/Volvo-EC40-Twin-Motor-Performance": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2124/Volvo-EC40-Single-Motor-ER": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2123/Volvo-EC40-Single-Motor": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2122/Volvo-EX40-Twin-Motor-Performance": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2121/Volvo-EX40-Single-Motor-ER": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2119/Volkswagen-ID7-Tourer-Pro-S": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2120/Volvo-EX40-Single-Motor": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2118/Volkswagen-ID7-Tourer-Pro": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2117/Lancia-Ypsilon": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2116/Lucid-Air-Pure-RWD": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2115/BMW-i5-M60-xDrive-Touring": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2113/Porsche-Taycan-Turbo-S-Cross-Turismo": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2114/BMW-i5-eDrive40-Touring": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2111/Porsche-Taycan-4S-Cross-Turismo": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2112/Porsche-Taycan-Turbo-Cross-Turismo": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2110/Porsche-Taycan-4-Cross-Turismo": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2109/Porsche-Taycan-Turbo-S-Sport-Turismo": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2108/Porsche-Taycan-Turbo-Sport-Turismo": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2107/Porsche-Taycan-4S-Plus-Sport-Turismo": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2106/Porsche-Taycan-4S-Sport-Turismo": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2105/Porsche-Taycan-Plus-Sport-Turismo": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2104/Porsche-Taycan-Sport-Turismo": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2103/Porsche-Taycan-Turbo-S": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2102/Porsche-Taycan-Turbo": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2101/Porsche-Taycan-4S-Plus": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2100/Porsche-Taycan-4S": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2099/Porsche-Taycan-Plus": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2098/Porsche-Taycan": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2097/BMW-iX2-eDrive20": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2096/BMW-i5-xDrive40-Sedan": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2095/BYD-TANG-Flagship": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2093/GWM-ORA-03-GT": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2092/GWM-ORA-03-63-kWh": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2094/BYD-SEAL-U-718-kWh-Comfort": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2091/GWM-ORA-03-48-kWh": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2090/Mercedes-Benz-EQS-SUV-580-4MATIC": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2089/Mercedes-Benz-EQS-SUV-500-4MATIC": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2088/Mercedes-Benz-EQS-SUV-450-4MATIC": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2087/Mercedes-Benz-EQS-SUV-450plus": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2086/Mercedes-Benz-EQS-SUV-Maybach-680": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2085/Porsche-Macan-Turbo-Electric": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2084/Porsche-Macan-4-Electric": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2083/Porsche-Macan-Electric": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2069/Renault-Scenic-E-Tech-EV87-220hp": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2068/Renault-Scenic-E-Tech-EV60-170hp": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2067/BYD-SEAL-U-87-kWh-Design": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2054/Smart-3-Premium": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2066/Lotus-Eletre-S": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2052/Smart-3-Pro": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2053/Smart-1-Premium": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2050/Hongqi-E-HS9-120-kWh": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2051/Opel-Mokka-e-54-kWh": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2049/Voyah-Free-106-kWh": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2047/Mercedes-Benz-EQE-SUV-350-4MATIC": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2046/Mercedes-Benz-EQE-SUV-350plus": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2048/Mercedes-Benz-EQE-SUV-500-4MATIC": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2045/Mercedes-Benz-EQE-SUV-300": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2044/Hyundai-IONIQ-5-N": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2043/Renault-Kangoo-Grand-E-Tech-Electric": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2042/Nissan-Townstar-EV-Passenger": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2041/Smart-1-Pro": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2040/BMW-iX2-xDrive30": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2039/Citroen-e-C3-Standard-Range-44-kWh": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2038/Ford-Mustang-Mach-E-GT": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2036/Ford-Mustang-Mach-E-SR-AWD": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2037/Ford-Mustang-Mach-E-ER-AWD": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2035/Ford-Mustang-Mach-E-ER-RWD": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2034/Ford-Mustang-Mach-E-SR-RWD": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2031/Volkswagen-ID5-Pro": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2033/Volkswagen-ID5-GTX": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2030/Volkswagen-ID4-GTX": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2029/Volkswagen-ID4-Pro-4MOTION": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2028/Volkswagen-ID4-Pro": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2027/Volkswagen-ID4-Pure": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2026/Skoda-Enyaq-Coupe-RS": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2025/Skoda-Enyaq-Coupe-85x": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2023/Skoda-Enyaq-Coupe-60": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2024/Skoda-Enyaq-Coupe-85": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2022/Skoda-Enyaq-RS": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2021/Skoda-Enyaq-85x": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2020/Skoda-Enyaq-85": "2026-12-09T18:40:43.303Z",
+    "https://ev-database.org/car/2019/Skoda-Enyaq-60": "2026-12-09T18:40:43.303Z"
   },
   "records": {
     "TESLA|MODEL 3": {
@@ -1471,15 +1565,15 @@
       }
     },
     "PORSCHE|TAYCAN": {
-      "rank": -1,
-      "scrapedAt": "1970-01-01T00:00:00.000Z",
+      "rank": 2098,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
       "record": {
         "make": "PORSCHE",
         "model": "TAYCAN",
-        "batteryKwh": 93,
-        "rangeWltp": 354,
-        "chargeFast": "22 min (5-80%)",
-        "chargeSlow": "10h (0-100%)",
+        "batteryKwh": 82.3,
+        "rangeWltp": 308,
+        "chargeFast": "19 min (270 kW DC)",
+        "chargeSlow": "9 hours (11 kW AC)",
         "motorKw": 300,
         "driveType": "RWD"
       }
@@ -10333,44 +10427,44 @@
       }
     },
     "ZEEKR|7X PRIVILEGE AWD": {
-      "rank": 3083,
-      "scrapedAt": "2026-11-18T12:56:57.906Z",
+      "rank": 3907,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
       "record": {
         "make": "ZEEKR",
         "model": "7X PRIVILEGE AWD",
-        "batteryKwh": 97,
-        "rangeWltp": 304,
-        "chargeFast": "16 min (480 kW DC)",
+        "batteryKwh": 95,
+        "rangeWltp": 298,
+        "chargeFast": "16 min (420 kW DC)",
         "chargeSlow": "5h15m (22 kW AC)",
-        "motorKw": 475,
+        "motorKw": 500,
         "driveType": "AWD"
       }
     },
     "ZEEKR|7X LONG RANGE RWD": {
-      "rank": 3082,
-      "scrapedAt": "2026-11-18T12:56:57.906Z",
+      "rank": 3906,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
       "record": {
         "make": "ZEEKR",
         "model": "7X LONG RANGE RWD",
-        "batteryKwh": 97,
-        "rangeWltp": 314,
-        "chargeFast": "16 min (480 kW DC)",
+        "batteryKwh": 95,
+        "rangeWltp": 308,
+        "chargeFast": "16 min (420 kW DC)",
         "chargeSlow": "5h15m (22 kW AC)",
-        "motorKw": 310,
+        "motorKw": 335,
         "driveType": "RWD"
       }
     },
     "ZEEKR|7X CORE RWD": {
-      "rank": 3081,
-      "scrapedAt": "2026-11-18T12:56:57.906Z",
+      "rank": 3905,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
       "record": {
         "make": "ZEEKR",
         "model": "7X CORE RWD",
         "batteryKwh": 73,
         "rangeWltp": 239,
-        "chargeFast": "13 min (480 kW DC)",
+        "chargeFast": "11 min (450 kW DC)",
         "chargeSlow": "4 hours (22 kW AC)",
-        "motorKw": 310,
+        "motorKw": 335,
         "driveType": "RWD"
       }
     },
@@ -12695,6 +12789,664 @@
         "chargeFast": "44 min (80 kW DC)",
         "chargeSlow": "6h30m (11 kW AC)",
         "motorKw": 150,
+        "driveType": "FWD"
+      }
+    },
+    "ROLLS ROYCE|SPECTRE BLACK BADGE SERIES II": {
+      "rank": 3910,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "ROLLS ROYCE",
+        "model": "SPECTRE BLACK BADGE SERIES II",
+        "batteryKwh": 112.4,
+        "rangeWltp": 320,
+        "chargeFast": "29 min (195 kW DC)",
+        "chargeSlow": "6 hours (22 kW AC)",
+        "motorKw": 500,
+        "driveType": "AWD"
+      }
+    },
+    "MERCEDES-BENZ|C AMG 53 4MATIC": {
+      "rank": 3911,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "MERCEDES-BENZ",
+        "model": "C AMG 53 4MATIC",
+        "batteryKwh": 94,
+        "rangeWltp": 329,
+        "chargeFast": "22 min (330 kW DC)",
+        "chargeSlow": "10h15m (11 kW AC)",
+        "motorKw": 500,
+        "driveType": "AWD"
+      }
+    },
+    "LEAPMOTOR|B03 530 KWH": {
+      "rank": 3901,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "LEAPMOTOR",
+        "model": "B03 530 KWH",
+        "batteryKwh": 52,
+        "rangeWltp": 196,
+        "chargeFast": "22 min (133 kW DC)",
+        "chargeSlow": "5h45m (11 kW AC)",
+        "motorKw": 145,
+        "driveType": "FWD"
+      }
+    },
+    "LEAPMOTOR|B03 398 KWH": {
+      "rank": 3900,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "LEAPMOTOR",
+        "model": "B03 398 KWH",
+        "batteryKwh": 39,
+        "rangeWltp": 149,
+        "chargeFast": "22 min (100 kW DC)",
+        "chargeSlow": "4h15m (11 kW AC)",
+        "motorKw": 130,
+        "driveType": "FWD"
+      }
+    },
+    "ROLLS ROYCE|SPECTRE BLACK BADGE": {
+      "rank": 2991,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "ROLLS ROYCE",
+        "model": "SPECTRE BLACK BADGE",
+        "batteryKwh": 102,
+        "rangeWltp": 295,
+        "chargeFast": "36 min (195 kW DC)",
+        "chargeSlow": "5h30m (22 kW AC)",
+        "motorKw": 485,
+        "driveType": "AWD"
+      }
+    },
+    "MERCEDES-BENZ|EQV 250 LONG": {
+      "rank": 2129,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "MERCEDES-BENZ",
+        "model": "EQV 250 LONG",
+        "batteryKwh": 60,
+        "rangeWltp": 134,
+        "chargeFast": "44 min (80 kW DC)",
+        "chargeSlow": "6h30m (11 kW AC)",
+        "motorKw": 150,
+        "driveType": "FWD"
+      }
+    },
+    "DACIA|SPRING ELECTRIC 45": {
+      "rank": 2126,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "DACIA",
+        "model": "SPRING ELECTRIC 45",
+        "batteryKwh": 25,
+        "rangeWltp": 103,
+        "chargeFast": "38 min (34 kW DC)",
+        "chargeSlow": "4h30m (6.6 kW AC)",
+        "motorKw": 33,
+        "driveType": "FWD"
+      }
+    },
+    "DACIA|SPRING ELECTRIC 65": {
+      "rank": 2127,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "DACIA",
+        "model": "SPRING ELECTRIC 65",
+        "batteryKwh": 25,
+        "rangeWltp": 99,
+        "chargeFast": "38 min (34 kW DC)",
+        "chargeSlow": "4h30m (6.6 kW AC)",
+        "motorKw": 48,
+        "driveType": "FWD"
+      }
+    },
+    "LANCIA|YPSILON": {
+      "rank": 2117,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "LANCIA",
+        "model": "YPSILON",
+        "batteryKwh": 48.1,
+        "rangeWltp": 193,
+        "chargeFast": "28 min (100 kW DC)",
+        "chargeSlow": "5h15m (11 kW AC)",
+        "motorKw": 115,
+        "driveType": "FWD"
+      }
+    },
+    "PORSCHE|TAYCAN TURBO S CROSS TURISMO": {
+      "rank": 2113,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "PORSCHE",
+        "model": "TAYCAN TURBO S CROSS TURISMO",
+        "batteryKwh": 97,
+        "rangeWltp": 301,
+        "chargeFast": "16 min (322 kW DC)",
+        "chargeSlow": "10h30m (11 kW AC)",
+        "motorKw": 700,
+        "driveType": "AWD"
+      }
+    },
+    "PORSCHE|TAYCAN 4S CROSS TURISMO": {
+      "rank": 2111,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "PORSCHE",
+        "model": "TAYCAN 4S CROSS TURISMO",
+        "batteryKwh": 97,
+        "rangeWltp": 317,
+        "chargeFast": "16 min (322 kW DC)",
+        "chargeSlow": "10h30m (11 kW AC)",
+        "motorKw": 440,
+        "driveType": "AWD"
+      }
+    },
+    "PORSCHE|TAYCAN TURBO CROSS TURISMO": {
+      "rank": 2112,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "PORSCHE",
+        "model": "TAYCAN TURBO CROSS TURISMO",
+        "batteryKwh": 97,
+        "rangeWltp": 308,
+        "chargeFast": "16 min (322 kW DC)",
+        "chargeSlow": "10h30m (11 kW AC)",
+        "motorKw": 650,
+        "driveType": "AWD"
+      }
+    },
+    "PORSCHE|TAYCAN 4 CROSS TURISMO": {
+      "rank": 2110,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "PORSCHE",
+        "model": "TAYCAN 4 CROSS TURISMO",
+        "batteryKwh": 97,
+        "rangeWltp": 317,
+        "chargeFast": "16 min (322 kW DC)",
+        "chargeSlow": "10h30m (11 kW AC)",
+        "motorKw": 320,
+        "driveType": "AWD"
+      }
+    },
+    "PORSCHE|TAYCAN TURBO S SPORT TURISMO": {
+      "rank": 2109,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "PORSCHE",
+        "model": "TAYCAN TURBO S SPORT TURISMO",
+        "batteryKwh": 97,
+        "rangeWltp": 314,
+        "chargeFast": "16 min (322 kW DC)",
+        "chargeSlow": "10h30m (11 kW AC)",
+        "motorKw": 700,
+        "driveType": "AWD"
+      }
+    },
+    "PORSCHE|TAYCAN TURBO SPORT TURISMO": {
+      "rank": 2108,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "PORSCHE",
+        "model": "TAYCAN TURBO SPORT TURISMO",
+        "batteryKwh": 97,
+        "rangeWltp": 314,
+        "chargeFast": "16 min (322 kW DC)",
+        "chargeSlow": "10h30m (11 kW AC)",
+        "motorKw": 650,
+        "driveType": "AWD"
+      }
+    },
+    "PORSCHE|TAYCAN 4S PLUS SPORT TURISMO": {
+      "rank": 2107,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "PORSCHE",
+        "model": "TAYCAN 4S PLUS SPORT TURISMO",
+        "batteryKwh": 97,
+        "rangeWltp": 317,
+        "chargeFast": "16 min (322 kW DC)",
+        "chargeSlow": "10h30m (11 kW AC)",
+        "motorKw": 440,
+        "driveType": "AWD"
+      }
+    },
+    "PORSCHE|TAYCAN 4S SPORT TURISMO": {
+      "rank": 2106,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "PORSCHE",
+        "model": "TAYCAN 4S SPORT TURISMO",
+        "batteryKwh": 82.3,
+        "rangeWltp": 273,
+        "chargeFast": "19 min (270 kW DC)",
+        "chargeSlow": "9 hours (11 kW AC)",
+        "motorKw": 400,
+        "driveType": "AWD"
+      }
+    },
+    "PORSCHE|TAYCAN PLUS SPORT TURISMO": {
+      "rank": 2105,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "PORSCHE",
+        "model": "TAYCAN PLUS SPORT TURISMO",
+        "batteryKwh": 97,
+        "rangeWltp": 329,
+        "chargeFast": "16 min (322 kW DC)",
+        "chargeSlow": "10h30m (11 kW AC)",
+        "motorKw": 320,
+        "driveType": "RWD"
+      }
+    },
+    "PORSCHE|TAYCAN SPORT TURISMO": {
+      "rank": 2104,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "PORSCHE",
+        "model": "TAYCAN SPORT TURISMO",
+        "batteryKwh": 82.3,
+        "rangeWltp": 286,
+        "chargeFast": "19 min (270 kW DC)",
+        "chargeSlow": "9 hours (11 kW AC)",
+        "motorKw": 300,
+        "driveType": "RWD"
+      }
+    },
+    "PORSCHE|TAYCAN TURBO S": {
+      "rank": 2103,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "PORSCHE",
+        "model": "TAYCAN TURBO S",
+        "batteryKwh": 97,
+        "rangeWltp": 326,
+        "chargeFast": "16 min (322 kW DC)",
+        "chargeSlow": "10h30m (11 kW AC)",
+        "motorKw": 700,
+        "driveType": "AWD"
+      }
+    },
+    "PORSCHE|TAYCAN TURBO": {
+      "rank": 2102,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "PORSCHE",
+        "model": "TAYCAN TURBO",
+        "batteryKwh": 97,
+        "rangeWltp": 332,
+        "chargeFast": "16 min (322 kW DC)",
+        "chargeSlow": "10h30m (11 kW AC)",
+        "motorKw": 650,
+        "driveType": "AWD"
+      }
+    },
+    "PORSCHE|TAYCAN 4S PLUS": {
+      "rank": 2101,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "PORSCHE",
+        "model": "TAYCAN 4S PLUS",
+        "batteryKwh": 97,
+        "rangeWltp": 351,
+        "chargeFast": "16 min (322 kW DC)",
+        "chargeSlow": "10h30m (11 kW AC)",
+        "motorKw": 440,
+        "driveType": "AWD"
+      }
+    },
+    "PORSCHE|TAYCAN 4S": {
+      "rank": 2100,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "PORSCHE",
+        "model": "TAYCAN 4S",
+        "batteryKwh": 82.3,
+        "rangeWltp": 304,
+        "chargeFast": "19 min (270 kW DC)",
+        "chargeSlow": "9 hours (11 kW AC)",
+        "motorKw": 400,
+        "driveType": "AWD"
+      }
+    },
+    "PORSCHE|TAYCAN PLUS": {
+      "rank": 2099,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "PORSCHE",
+        "model": "TAYCAN PLUS",
+        "batteryKwh": 97,
+        "rangeWltp": 357,
+        "chargeFast": "16 min (322 kW DC)",
+        "chargeSlow": "10h30m (11 kW AC)",
+        "motorKw": 320,
+        "driveType": "RWD"
+      }
+    },
+    "BYD|TANG FLAGSHIP": {
+      "rank": 2095,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "BYD",
+        "model": "TANG FLAGSHIP",
+        "batteryKwh": 108.8,
+        "rangeWltp": 286,
+        "chargeFast": "48 min (170 kW DC)",
+        "chargeSlow": "11h45m (11 kW AC)",
+        "motorKw": 380,
+        "driveType": "AWD"
+      }
+    },
+    "GWM|ORA 03 GT": {
+      "rank": 2093,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "GWM",
+        "model": "ORA 03 GT",
+        "batteryKwh": 59.3,
+        "rangeWltp": 202,
+        "chargeFast": "49 min (69 kW DC)",
+        "chargeSlow": "6h30m (11 kW AC)",
+        "motorKw": 126,
+        "driveType": "FWD"
+      }
+    },
+    "GWM|ORA 03 63 KWH": {
+      "rank": 2092,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "GWM",
+        "model": "ORA 03 63 KWH",
+        "batteryKwh": 59.3,
+        "rangeWltp": 211,
+        "chargeFast": "49 min (69 kW DC)",
+        "chargeSlow": "6h30m (11 kW AC)",
+        "motorKw": 126,
+        "driveType": "FWD"
+      }
+    },
+    "BYD|SEAL U 718 KWH COMFORT": {
+      "rank": 2094,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "BYD",
+        "model": "SEAL U 718 KWH COMFORT",
+        "batteryKwh": 71.8,
+        "rangeWltp": 224,
+        "chargeFast": "44 min (115 kW DC)",
+        "chargeSlow": "7h45m (11 kW AC)",
+        "motorKw": 160,
+        "driveType": "FWD"
+      }
+    },
+    "GWM|ORA 03 48 KWH": {
+      "rank": 2091,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "GWM",
+        "model": "ORA 03 48 KWH",
+        "batteryKwh": 45.4,
+        "rangeWltp": 162,
+        "chargeFast": "45 min (64 kW DC)",
+        "chargeSlow": "5 hours (11 kW AC)",
+        "motorKw": 126,
+        "driveType": "FWD"
+      }
+    },
+    "MERCEDES-BENZ|EQS SUV 580 4MATIC": {
+      "rank": 2090,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "MERCEDES-BENZ",
+        "model": "EQS SUV 580 4MATIC",
+        "batteryKwh": 118,
+        "rangeWltp": 329,
+        "chargeFast": "33 min (200 kW DC)",
+        "chargeSlow": "12h45m (11 kW AC)",
+        "motorKw": 400,
+        "driveType": "AWD"
+      }
+    },
+    "MERCEDES-BENZ|EQS SUV 500 4MATIC": {
+      "rank": 2089,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "MERCEDES-BENZ",
+        "model": "EQS SUV 500 4MATIC",
+        "batteryKwh": 118,
+        "rangeWltp": 329,
+        "chargeFast": "33 min (200 kW DC)",
+        "chargeSlow": "12h45m (11 kW AC)",
+        "motorKw": 330,
+        "driveType": "AWD"
+      }
+    },
+    "MERCEDES-BENZ|EQS SUV 450 4MATIC": {
+      "rank": 2088,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "MERCEDES-BENZ",
+        "model": "EQS SUV 450 4MATIC",
+        "batteryKwh": 118,
+        "rangeWltp": 329,
+        "chargeFast": "33 min (200 kW DC)",
+        "chargeSlow": "12h45m (11 kW AC)",
+        "motorKw": 265,
+        "driveType": "AWD"
+      }
+    },
+    "MERCEDES-BENZ|EQS SUV 450PLUS": {
+      "rank": 2087,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "MERCEDES-BENZ",
+        "model": "EQS SUV 450PLUS",
+        "batteryKwh": 118,
+        "rangeWltp": 336,
+        "chargeFast": "33 min (200 kW DC)",
+        "chargeSlow": "12h45m (11 kW AC)",
+        "motorKw": 265,
+        "driveType": "RWD"
+      }
+    },
+    "MERCEDES-BENZ|EQS SUV MAYBACH 680": {
+      "rank": 2086,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "MERCEDES-BENZ",
+        "model": "EQS SUV MAYBACH 680",
+        "batteryKwh": 118,
+        "rangeWltp": 304,
+        "chargeFast": "33 min (200 kW DC)",
+        "chargeSlow": "6h30m (22 kW AC)",
+        "motorKw": 484,
+        "driveType": "AWD"
+      }
+    },
+    "BYD|SEAL U 87 KWH DESIGN": {
+      "rank": 2067,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "BYD",
+        "model": "SEAL U 87 KWH DESIGN",
+        "batteryKwh": 87,
+        "rangeWltp": 264,
+        "chargeFast": "45 min (140 kW DC)",
+        "chargeSlow": "9h30m (11 kW AC)",
+        "motorKw": 160,
+        "driveType": "FWD"
+      }
+    },
+    "SMART|3 PREMIUM": {
+      "rank": 2054,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "SMART",
+        "model": "3 PREMIUM",
+        "batteryKwh": 62,
+        "rangeWltp": 221,
+        "chargeFast": "30 min (150 kW DC)",
+        "chargeSlow": "3h30m (22 kW AC)",
+        "motorKw": 200,
+        "driveType": "RWD"
+      }
+    },
+    "LOTUS|ELETRE S": {
+      "rank": 2066,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "LOTUS",
+        "model": "ELETRE S",
+        "batteryKwh": 109,
+        "rangeWltp": 298,
+        "chargeFast": "20 min (367 kW DC)",
+        "chargeSlow": "6 hours (22 kW AC)",
+        "motorKw": 450,
+        "driveType": "AWD"
+      }
+    },
+    "SMART|3 PRO": {
+      "rank": 2052,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "SMART",
+        "model": "3 PRO",
+        "batteryKwh": 47,
+        "rangeWltp": 165,
+        "chargeFast": "30 min (130 kW DC)",
+        "chargeSlow": "7h30m (7.4 kW AC)",
+        "motorKw": 200,
+        "driveType": "RWD"
+      }
+    },
+    "SMART|1 PREMIUM": {
+      "rank": 2053,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "SMART",
+        "model": "1 PREMIUM",
+        "batteryKwh": 62,
+        "rangeWltp": 208,
+        "chargeFast": "30 min (150 kW DC)",
+        "chargeSlow": "3h30m (22 kW AC)",
+        "motorKw": 200,
+        "driveType": "RWD"
+      }
+    },
+    "HONGQI|E HS9 120 KWH": {
+      "rank": 2050,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "HONGQI",
+        "model": "E HS9 120 KWH",
+        "batteryKwh": 112,
+        "rangeWltp": 286,
+        "chargeFast": "45 min (130 kW DC)",
+        "chargeSlow": "12 hours (11 kW AC)",
+        "motorKw": 405,
+        "driveType": "AWD"
+      }
+    },
+    "OPEL|MOKKA E 54 KWH": {
+      "rank": 2051,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "OPEL",
+        "model": "MOKKA E 54 KWH",
+        "batteryKwh": 50.8,
+        "rangeWltp": 180,
+        "chargeFast": "28 min (107 kW DC)",
+        "chargeSlow": "8h15m (7.4 kW AC)",
+        "motorKw": 115,
+        "driveType": "FWD"
+      }
+    },
+    "VOYAH|FREE 106 KWH": {
+      "rank": 2049,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "VOYAH",
+        "model": "FREE 106 KWH",
+        "batteryKwh": 100,
+        "rangeWltp": 298,
+        "chargeFast": "55 min (100 kW DC)",
+        "chargeSlow": "10h45m (11 kW AC)",
+        "motorKw": 360,
+        "driveType": "AWD"
+      }
+    },
+    "HYUNDAI|IONIQ 5 N": {
+      "rank": 2044,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "HYUNDAI",
+        "model": "IONIQ 5 N",
+        "batteryKwh": 80,
+        "rangeWltp": 239,
+        "chargeFast": "18 min (263 kW DC)",
+        "chargeSlow": "8h45m (11 kW AC)",
+        "motorKw": 478,
+        "driveType": "AWD"
+      }
+    },
+    "RENAULT|KANGOO GRAND E TECH ELECTRIC": {
+      "rank": 2043,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "RENAULT",
+        "model": "KANGOO GRAND E TECH ELECTRIC",
+        "batteryKwh": 45,
+        "rangeWltp": 137,
+        "chargeFast": "40 min (80 kW DC)",
+        "chargeSlow": "2h30m (22 kW AC)",
+        "motorKw": 90,
+        "driveType": "FWD"
+      }
+    },
+    "NISSAN|TOWNSTAR EV PASSENGER": {
+      "rank": 2042,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "NISSAN",
+        "model": "TOWNSTAR EV PASSENGER",
+        "batteryKwh": 45,
+        "rangeWltp": 140,
+        "chargeFast": "40 min (80 kW DC)",
+        "chargeSlow": "2h30m (22 kW AC)",
+        "motorKw": 90,
+        "driveType": "FWD"
+      }
+    },
+    "SMART|1 PRO": {
+      "rank": 2041,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "SMART",
+        "model": "1 PRO",
+        "batteryKwh": 47,
+        "rangeWltp": 155,
+        "chargeFast": "30 min (130 kW DC)",
+        "chargeSlow": "7h30m (7.4 kW AC)",
+        "motorKw": 200,
+        "driveType": "RWD"
+      }
+    },
+    "CITROEN|E C3 STANDARD RANGE 44 KWH": {
+      "rank": 2039,
+      "scrapedAt": "2026-12-09T18:40:43.303Z",
+      "record": {
+        "make": "CITROEN",
+        "model": "E C3 STANDARD RANGE 44 KWH",
+        "batteryKwh": 43.8,
+        "rangeWltp": 158,
+        "chargeFast": "31 min (97 kW DC)",
+        "chargeSlow": "7 hours (7.4 kW AC)",
+        "motorKw": 83,
         "driveType": "FWD"
       }
     }
