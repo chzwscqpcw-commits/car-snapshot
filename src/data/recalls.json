@@ -1,5 +1,29 @@
 [
   {
+    "make": "FORD",
+    "models": [
+      "TOURNEO CUSTOM"
+    ],
+    "buildDateStart": "2025-12-19",
+    "buildDateEnd": "2025-12-20",
+    "recallDate": "2026-12-08",
+    "defect": "Affected vehicles may have an incomplete seam weld on the fuel tank which could allow diesel fuel to leak from the rear of the tank. Depending on the vehicle specification any leaked fuel may be visible on the ground or may collect on the underbody aerodynamic shield. In the event of a collision forces acting on the fuel tank could place additional stress on the incomplete weld and increase the risk of fuel leakage.",
+    "remedy": "Replace the fuel tank.",
+    "recallNumber": "R/2026/455"
+  },
+  {
+    "make": "FORD",
+    "models": [
+      "TRANSIT CUSTOM"
+    ],
+    "buildDateStart": "2025-12-16",
+    "buildDateEnd": "2026-01-20",
+    "recallDate": "2026-12-08",
+    "defect": "Affected vehicles may have an incomplete seam weld on the fuel tank which could allow diesel fuel to leak from the rear of the tank. Depending on the vehicle specification any leaked fuel may be visible on the ground or may collect on the underbody aerodynamic shield. In the event of a collision forces acting on the fuel tank could place additional stress on the incomplete weld and increase the risk of fuel leakage.",
+    "remedy": "Replace the fuel tank.",
+    "recallNumber": "R/2026/455"
+  },
+  {
     "make": "CADILLAC 2",
     "models": [
       "ESCALADE ESV"
@@ -82,6 +106,18 @@
     "defect": "SEAT S.A. has identified that in vehicles manufactured during a specific  production period there is a possibility that moisture ingress may cause  corrosion of a steering mounting bolt. If this corrosion progresses the  steering attachment may become compromised. This could ultimately lead  to a loss of steering control and increase the risk of an accident.",
     "remedy": "In affected vehicles this steering mounting bolt will be replaced with a bolt  featuring enhanced corrosion resistance. If you notice unusual metallic rattling noises coming from the front axle area or any irregularities while steering you must not continue driving the vehicle.  Park the vehicle safely and contact an authorised SEAT Service Partner  immediately.",
     "recallNumber": "R/2026/362"
+  },
+  {
+    "make": "AUDI",
+    "models": [
+      "Q4 E-TRON"
+    ],
+    "buildDateStart": "2023-11-30",
+    "buildDateEnd": "2025-06-26",
+    "recallDate": "2026-11-23",
+    "defect": "For some Q4 e-tron vehicles with high-voltage batteries that were produced  by a specific supplier there is a requirement to carry out checks to ensure  that the components in the battery meet our high-quality standards.     When the battery is charged above 80% overheating may occur posing a  fire risk. This could result in serious or life-threatening injuries to people  inside and outside the vehicle as well as significant property damage.   Version: 3.0 (Jan 2025)  Please schedule an appointment with your Audi Centre as soon as possible  so that your vehicle’s high-voltage battery can be inspected.    The work will take approximately one hour. We ask for your understanding if  it takes slightly longer due to scheduling issues.    Until your vehicle has been inspected and repaired you must not charge your  vehicle above 80%.",
+    "remedy": "For your safety we have temporarily limited your vehicle’s maximum  available charging capacity to 80%. This has been done remotely where  possible and if it is not set then you must do this yourself via your app or the  vehicle’s infotainment centre. Please note it is good practice in all cases to  activate Battery Care Mode in which charging is restricted to 80%.   Provided that this is done you may continue to use the vehicle as usual.    At your appointment your Audi Centre will inspect the condition and  functionality of the high-voltage battery. Following a short analysis they  will inform you of the results of the inspection and what they mean for the  continued use of your vehicle.    We are working on a software solution that will allow early detection and  notification of potential irregularities in the battery modules in the future.     We will inform you separately and in a timely manner about the date and the  exact procedure for the software update.     If necessary your vehicle’s battery modules will also be replaced as part of  this process. All work will of course be performed free of charge for you.     Once all necessary work is complete the vehicle’s original parameters  regarding charging capacity – and thus range – will be restored.     In the unlikely event of a vehicle fire you must immediately stop your  vehicle park it outdoors turn off the ignition and exit the vehicle.",
+    "recallNumber": "R/2026/452"
   },
   {
     "make": "CADILLAC 2",
@@ -401,7 +437,7 @@
       "EQA"
     ],
     "buildDateStart": "2021-09-22",
-    "buildDateEnd": "2025-07-30",
+    "buildDateEnd": "2025-11-06",
     "recallDate": "2026-11-16",
     "defect": "Mercedes-Benz AG has determined that on certain EQA and EQB (243 platform)  vehicles a risk of fire of the high-voltage battery (EB330) cannot be ruled out.",
     "remedy": "As a remedy Mercedes-Benz AG via its Mercedes-Benz service partners will  replace the high-voltage battery on the affected vehicles. Until this remedy  becomes available customers are asked to charge their vehicle's battery only to a  maximum of 80% and to park their vehicle outside.",
@@ -2735,6 +2771,30 @@
     "defect": "On affected vehicles in the event of a curtain airbag deployment the curtain airbag may not deploy fully as intended increasing the risk of injury to the occupants.",
     "remedy": "Remove and replace the B-Pillar trim.",
     "recallNumber": "R/2026/352"
+  },
+  {
+    "make": "TEMSA",
+    "models": [
+      "HD12 RHD"
+    ],
+    "buildDateStart": "2022-08-25",
+    "buildDateEnd": "2025-07-28",
+    "recallDate": "2026-09-16",
+    "defect": "TEMSA has been determined that a thermal event can be occurred in the LED of the step lamp located on the front door steps.",
+    "remedy": "Technical service bulletin will be submitted; a fuse has been added to provide protection against potential short-circuit currents and to automatically disconnect the power supply.",
+    "recallNumber": "R/2026/353"
+  },
+  {
+    "make": "TEMSA",
+    "models": [
+      "HD13 RHD"
+    ],
+    "buildDateStart": "2022-12-20",
+    "buildDateEnd": "2025-05-29",
+    "recallDate": "2026-09-16",
+    "defect": "TEMSA has been determined that a thermal event can be occurred in the LED of the step lamp located on the front door steps.",
+    "remedy": "Technical service bulletin will be submitted; a fuse has been added to provide protection against potential short-circuit currents and to automatically disconnect the power supply.",
+    "recallNumber": "R/2026/353"
   },
   {
     "make": "HYUNDAI",
