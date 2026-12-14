@@ -42,6 +42,7 @@ import {
   getMakeRetentionMultiplier,
 } from "../src/lib/valuation";
 import { modelFamily } from "../src/lib/model-family";
+import { pullByDateWindows } from "./lib/date-windows";
 
 const ROOT = path.resolve(__dirname, "..");
 const OUT = path.join(ROOT, "src", "data", "model-price-calibration.json");
@@ -92,39 +93,39 @@ function median(xs: number[]): number {
 async function main(): Promise<void> {
   const daysArg = process.argv.find((a) => a.startsWith("--days="));
   const days = daysArg ? Number(daysArg.split("=")[1]) : 120;
-  const since = new Date(Date.now() - days * 86_400_000).toISOString();
+  const now = Date.now();
 
   const env = readEnv();
   const sb = createClient(env.NEXT_PUBLIC_SUPABASE_URL, env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
 
-  // Cursor on created_at, not .range(): offset paging over this table hits
-  // the statement timeout past ~80k rows.
+  // Read in date windows: see scripts/lib/date-windows.ts.
+  const rows = await pullByDateWindows<{ metadata: unknown; created_at: string }>(
+    ({ from, includeFrom, to, limit }) => {
+      const q = sb
+        .from("site_events")
+        .select("metadata,created_at")
+        .eq("event_type", "valuation_result")
+        .not("metadata->>ebayMedian", "is", null)
+        .lt("created_at", to)
+        .order("created_at")
+        .limit(limit);
+      return includeFrom ? q.gte("created_at", from) : q.gt("created_at", from);
+    },
+    { fromMs: now - days * 86_400_000, toMs: now },
+  );
+
+  // Oldest first, so the latest observation per make/model/year wins: the
+  // market moves.
   const latest = new Map<string, Obs>();
-  let cursor = since;
-  let events = 0;
-  for (;;) {
-    const { data, error } = await sb
-      .from("site_events")
-      .select("metadata,created_at")
-      .eq("event_type", "valuation_result")
-      .not("metadata->>ebayMedian", "is", null)
-      .gt("created_at", cursor)
-      .order("created_at")
-      .limit(1000);
-    if (error) throw new Error(`site_events: ${error.message}`);
-    for (const r of data) {
-      const m = r.metadata as Partial<Obs> & { internal?: boolean; modelFromVisitor?: boolean };
-      if (m.internal || !m.make || !m.model || !m.year) continue;
-      // During an MOT outage the visitor names the model themselves (see
-      // MotOutageNotice). A wrong pick must not teach the calibration.
-      if (m.modelFromVisitor) continue;
-      // Latest observation per make/model/year: the market moves.
-      latest.set(`${m.make}|${m.model}|${m.year}`, m as Obs);
-    }
-    events += data.length;
-    if (data.length < 1000) break;
-    cursor = data[data.length - 1].created_at as string;
+  for (const r of rows) {
+    const m = r.metadata as Partial<Obs> & { internal?: boolean; modelFromVisitor?: boolean };
+    if (m.internal || !m.make || !m.model || !m.year) continue;
+    // During an MOT outage the visitor names the model themselves (see
+    // MotOutageNotice). A wrong pick must not teach the calibration.
+    if (m.modelFromVisitor) continue;
+    latest.set(`${m.make}|${m.model}|${m.year}`, m as Obs);
   }
+  const events = rows.length;
 
   const families = new Map<string, { implied: number[]; ages: Set<number> }>();
   for (const o of latest.values()) {
