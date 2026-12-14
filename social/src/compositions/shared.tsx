@@ -6,6 +6,7 @@ import { Bars, type BarDatum } from "../brand/charts";
 import { Caption, Hook } from "../brand/Text";
 import { SAFE, T } from "../brand/theme";
 import type { Common, RankRow } from "../props";
+import { barRowHeight } from "./layout";
 
 /**
  * Where the beats land, in frames at 30 fps. The hook's spring starts before
@@ -64,9 +65,10 @@ export const RankedBars: React.FC<{
   colour?: (row: RankRow, i: number) => string | undefined;
   top?: number;
   rankFrom?: number;
-}> = ({ rows, marker, max, colour, top = 700, rankFrom = 1 }) => {
-  const available = SAFE.bottom - 130 - top;
-  const rowHeight = Math.min(118, Math.floor(available / rows.length));
+  /** Space kept free below the bars; 0 where the clip has no outro line. */
+  reserve?: number;
+}> = ({ rows, marker, max, colour, top = 700, rankFrom = 1, reserve }) => {
+  const rowHeight = barRowHeight(rows.length, top, reserve);
   const data: BarDatum[] = rows.map((r, i) => ({ label: r.label, value: r.value, display: r.display, sub: r.sub, color: colour?.(r, i) }));
   return <Bars data={data} top={top} startFrame={BEAT.data} marker={marker} max={max} rowHeight={rowHeight} rankFrom={rankFrom} />;
 };

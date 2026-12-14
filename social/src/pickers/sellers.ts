@@ -205,16 +205,22 @@ export function pickUsedPriceTrend(_occurrence: number, weekIndex: number, music
   const peak = series[peakIdx];
   const vs2019 = Math.round(latest.index - 100);
   const vsPeak = Math.round(((latest.index - peak.index) / peak.index) * 100);
+  // The index is entered by hand and can be well behind the week a clip is
+  // posted, so every line of this clip says when its figures are from and
+  // none speaks of the market in the present tense.
+  const asOf = latest.quarter.replace(/^Q(\d) /, (_, q) => `${["early", "mid", "mid", "late"][Number(q) - 1]} `);
+  const since2019 = `${Math.abs(vs2019)}% ${vs2019 >= 0 ? "above" : "below"} 2019`;
+  const fromPeak = `${Math.abs(vsPeak)}% below the ${peak.quarter} peak`;
   const SRC = "Used-car price index (AutoTrader / cap hpi), 2019 = 100";
   return {
     composition: "UsedPriceTrend",
-    title: "Used car prices: where they are now",
-    caption: `Used car prices in one line. Against 2019, they are ${vs2019 >= 0 ? "up" : "down"} ${Math.abs(vs2019)}% (${usedPricesUpdated}). Against the ${peak.quarter} peak, ${Math.abs(vsPeak)}% lower. If you are selling, the market has been drifting down for ${series.length - 1 - peakIdx} quarters. A free valuation shows where your car sits today.`,
+    title: `Used car prices up to ${asOf}`,
+    caption: `Used car prices in one line, up to ${asOf}. By then they were ${since2019} and ${fromPeak}. The figures stop at ${latest.quarter}, so they are not today's prices. A free valuation shows what your car is worth now.`,
     tags: ["usedcars", "carprices", "sellingmycar"],
     source: SRC,
     sourceDate: usedPricesUpdated,
     props: {
-      hook: ["Used car prices: ", { em: `${vsPeak}%` }, " from the peak"],
+      hook: [`Used cars, ${asOf}: `, { em: `${Math.abs(vsPeak)}% off` }, " the peak"],
       eyebrow: EYEBROW.sellers,
       source: `Source: ${SRC} · ${usedPricesUpdated}`,
       cta: CTA.sellers,
@@ -226,7 +232,7 @@ export function pickUsedPriceTrend(_occurrence: number, weekIndex: number, music
         { index: peakIdx, text: series[peakIdx].label ?? "Peak" },
       ],
       intro: `The used-car price index, ${series[0].quarter} to ${latest.quarter} (2019 = 100).`,
-      outro: `Still ${vs2019}% above 2019, but ${Math.abs(vsPeak)}% below the ${peak.quarter} peak.`,
+      outro: `In ${asOf}: ${since2019}, ${fromPeak}.`,
     },
   };
 }
