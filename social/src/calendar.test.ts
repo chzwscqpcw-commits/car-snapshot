@@ -21,16 +21,29 @@ import { WORTH_AFTER_MODELS, curveFalls, pickWorthAfter, worthAfterSubjects } fr
 HOW_MANY_LEFT_MODELS.forEach((_, i) => pickHowManyLeft(i, 0, false));
 FAIL_SUBJECTS.forEach((_, i) => pickFailReasons(i, 0, false));
 WORTH_AFTER_MODELS.forEach((_, i) => pickWorthAfter(i, 0, false));
-// A worth-after clip never shows an older car worth more than a younger one
-// (Corsa, Clio, Juke, Leon and Sandero did in Nov 2026; they are skipped).
+// A worth-after clip never shows an older car worth more than a younger one.
+// The rule is tested on made-up curves, because which real families rise
+// changes with the data.
+const curve = (...values: number[]) => ({ newPrice: 20000, points: values.map((value) => ({ value })) });
+assert.ok(curveFalls(curve(15000, 9000, 7000, 5000)));
+assert.ok(!curveFalls(curve(15000, 7000, 9000, 5000)), "a five-year-old worth more than a three-year-old");
+assert.ok(!curveFalls(curve(21000, 9000, 7000, 5000)), "a one-year-old worth more than new");
+assert.ok(!curveFalls(curve(15000, 9000, 9000, 5000)), "a flat step");
+const fakes: Record<string, ReturnType<typeof curve> | null> = {
+  falls: curve(15000, 9000),
+  rises: curve(9000, 15000),
+  unpriced: null,
+  "falls-too": curve(12000, 8000),
+};
+assert.deepEqual(worthAfterSubjects(Object.keys(fakes), (k) => fakes[k]), ["falls", "falls-too"], "rising and unpriced families are dropped, the order kept");
+// And on today's data: every subject a clip can be made from falls.
 const subjects = worthAfterSubjects();
-assert.ok(subjects.length >= 25 && subjects.length < WORTH_AFTER_MODELS.length, "the subject list keeps most families and drops the rising ones");
-assert.ok(!subjects.includes("VAUXHALL|CORSA"), "a family whose curve rises is not a subject");
+assert.ok(subjects.length >= 25, "the subject list keeps most families");
 for (let i = 0; i < subjects.length; i++) {
   const { newPrice, points } = pickWorthAfter(i, 0, false).props;
   assert.ok(curveFalls({ newPrice, points }), `worth-after #${i}: the curve must fall with age`);
 }
-assert.ok(subjects.indexOf("FORD|FIESTA") === 1 && subjects.indexOf("VOLKSWAGEN|GOLF") === 0, "the families already posted keep their places");
+assert.deepEqual(WORTH_AFTER_MODELS.slice(0, 3), ["VOLKSWAGEN|GOLF", "FORD|FIESTA", "NISSAN|QASHQAI"], "the families already posted keep their places");
 
 // ISO week arithmetic
 assert.equal(weekLabel(isoWeekOf(new Date("2026-11-01T12:00:00Z"))), "2026-W44");

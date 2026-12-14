@@ -113,9 +113,15 @@ export function pickValueTable(occurrence: number, weekIndex: number, music: boo
   };
 }
 
-/** Popular families, each with a list price, for the "worth after" clip. */
+/**
+ * Popular families, each with a list price, for the "worth after" clip.
+ * The order is the order they are posted in. A family that starts or stops
+ * rising moves everything after it, so keep the ones already posted at the
+ * front: the Corsa sits after the Qashqai because it was skipped when the
+ * first batches were rendered.
+ */
 export const WORTH_AFTER_MODELS: readonly string[] = [
-  "VOLKSWAGEN|GOLF", "FORD|FIESTA", "VAUXHALL|CORSA", "NISSAN|QASHQAI", "BMW|3 SERIES", "FORD|FOCUS",
+  "VOLKSWAGEN|GOLF", "FORD|FIESTA", "NISSAN|QASHQAI", "VAUXHALL|CORSA", "BMW|3 SERIES", "FORD|FOCUS",
   "AUDI|A3", "TOYOTA|YARIS", "VOLKSWAGEN|POLO", "MERCEDES-BENZ|C CLASS", "KIA|SPORTAGE", "FORD|PUMA",
   "BMW|1 SERIES", "MERCEDES-BENZ|A CLASS", "VOLKSWAGEN|TIGUAN", "FORD|KUGA", "HYUNDAI|TUCSON",
   "SKODA|OCTAVIA", "PEUGEOT|208", "RENAULT|CLIO", "VOLVO|XC40", "TOYOTA|COROLLA", "HONDA|CIVIC",
@@ -139,19 +145,22 @@ function worthAfterCurve(key: string) {
 }
 
 /**
- * A curve that falls with age, from the new price down. Five families (Corsa,
- * Clio, Juke, Leon, Sandero in Nov 2026) come out with a five-year-old car
- * worth more than a three-year-old one, because their calibrated start price
- * sits well below the list price; a clip must not show that.
+ * A curve that falls with age, from the new price down. Some families come
+ * out with an older car worth more than a younger one, when their calibrated
+ * start price and their list price disagree; a clip must not show that.
+ * Which families do changes with the data.
  */
 export function curveFalls(c: { newPrice: number; points: Array<{ value: number }> }): boolean {
   return [c.newPrice, ...c.points.map((p) => p.value)].every((v, i, a) => i === 0 || v < a[i - 1]);
 }
 
 /** WORTH_AFTER_MODELS without the families whose curve does not fall, in the same order. */
-export function worthAfterSubjects(): string[] {
-  return WORTH_AFTER_MODELS.filter((key) => {
-    const c = worthAfterCurve(key);
+export function worthAfterSubjects(
+  models: readonly string[] = WORTH_AFTER_MODELS,
+  curveOf: (key: string) => { newPrice: number; points: Array<{ value: number }> } | null = worthAfterCurve,
+): string[] {
+  return models.filter((key) => {
+    const c = curveOf(key);
     return c !== null && curveFalls(c);
   });
 }
