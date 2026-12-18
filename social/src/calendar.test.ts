@@ -11,11 +11,12 @@ import { batchWeeks, isBatchStart, isoWeekOf, isoWeekMonday, nextWeek as next, p
 import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { captionsFile } from "./captions";
+import { MIN_ROW_HEIGHT, SPOTLIGHT_BARS, barRowHeight } from "./compositions/layout";
 import { outBase } from "./outdir";
 import { buildWeek } from "./plan";
 import { HOW_MANY_LEFT_MODELS, pickHowManyLeft } from "./pickers/brand";
-import { FAIL_SUBJECTS, pickFailReasons } from "./pickers/mot";
-import { WORTH_AFTER_MODELS, curveFalls, pickWorthAfter, worthAfterSubjects } from "./pickers/sellers";
+import { FAIL_SUBJECTS, pickFailReasons, pickPassByArea } from "./pickers/mot";
+import { WORTH_AFTER_MODELS, curveFalls, pickUsedPriceTrend, pickWorthAfter, worthAfterSubjects } from "./pickers/sellers";
 
 // Every curated subject exists in the data it is read from (the pickers throw otherwise).
 HOW_MANY_LEFT_MODELS.forEach((_, i) => pickHowManyLeft(i, 0, false));
@@ -44,6 +45,20 @@ for (let i = 0; i < subjects.length; i++) {
   assert.ok(curveFalls({ newPrice, points }), `worth-after #${i}: the curve must fall with age`);
 }
 assert.deepEqual(WORTH_AFTER_MODELS.slice(0, 3), ["VOLKSWAGEN|GOLF", "FORD|FIESTA", "NISSAN|QASHQAI"], "the families already posted keep their places");
+
+// The price index can be a long way behind, so the clip dates itself
+// everywhere and never describes the market as it is now.
+const trend = pickUsedPriceTrend(0, 0, false);
+const asOfYear = trend.sourceDate.slice(-4);
+for (const text of [trend.title, trend.caption, trend.props.hook.map((h) => (typeof h === "string" ? h : h.em)).join(""), trend.props.outro]) {
+  assert.ok(text.includes(asOfYear), `used-price-trend: undated: ${text}`);
+  assert.ok(!/drifting|where they are now|still |has been/i.test(text), `used-price-trend: reads as current: ${text}`);
+}
+
+// Rows of bars must have room. The town clip has the least, under its big number.
+const town = pickPassByArea(2, 0, false).props;
+assert.ok(town.spotlight, "occurrence 2 is a town");
+assert.ok(barRowHeight(town.rows.length, SPOTLIGHT_BARS.top, SPOTLIGHT_BARS.reserve) >= MIN_ROW_HEIGHT, "town clip: rows would overlap");
 
 // ISO week arithmetic
 assert.equal(weekLabel(isoWeekOf(new Date("2026-11-01T12:00:00Z"))), "2026-W44");
@@ -136,6 +151,13 @@ for (let i = 0; i < 60; i++) {
     if (t === "season-due") seasonWeeks++;
   }
   prev = topics;
+  for (const c of build.clips) {
+    const props = c.picked.props as { rows?: unknown[]; spotlight?: unknown };
+    // Ranked-bar clips at the default position (numbered lists and tiles are taller than a row).
+    if (["Theft", "Colours", "ValueTable", "PassByModel"].includes(c.picked.composition) && props.rows) {
+      assert.ok(barRowHeight(props.rows.length, 700) >= MIN_ROW_HEIGHT, `${c.id}: ${props.rows.length} rows would overlap`);
+    }
+  }
   const captions = captionsFile(build);
   for (const c of captions.clips) {
     const text = `${c.title} ${c.headline} ${c.caption}`;
