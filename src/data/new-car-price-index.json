@@ -4,13 +4,13 @@
   "dataset": "MM23",
   "sourceUrl": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7e8/mm23/data",
   "licence": "Open Government Licence v3.0 (Crown copyright)",
-  "fetchedAt": "2026-12-13",
+  "fetchedAt": "2026-12-20",
   "minYear": 1996,
   "maxYear": 2026,
   "partialYears": {
     "2026": {
-      "months": 10,
-      "value": 140.9
+      "months": 11,
+      "value": 141
     }
   },
   "byYear": {
@@ -44,6 +44,6 @@
     "2023": 132.6,
     "2024": 135.6,
     "2025": 139.5,
-    "2026": 140.9
+    "2026": 141
   }
 }
