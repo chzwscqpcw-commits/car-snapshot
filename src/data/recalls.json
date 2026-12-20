@@ -1,5 +1,150 @@
 [
   {
+    "make": "FRANKIA-GP GMBH",
+    "models": [
+      "F-LINE 2-ACHSER"
+    ],
+    "buildDateStart": "2024-09-01",
+    "buildDateEnd": "2026-12-14",
+    "recallDate": "2026-12-16",
+    "defect": "Due to a possible malfunction in the battery charger by AL-KO electricity from the connected battery can flow back into the charger. This can lead to overheating of the device and subsequently a fire. This risk explicitly exists even if the charger is disconnected from external 220v power supply.",
+    "remedy": "Affected vehicles will be recalled to an authorized FRANKIA dealer or workshop. An electronic protection module (Output Protection BC122) supplied by AL-KO Vehicle Technology Electronics Srl will be installed on the BC122 battery charger free of charge to eliminate the risk of fire. Until the repair is carried out owners are instructed to immediately stop using the BC122 charger open the red or grey cover and remove the fuse as disconnecting from the mains supply alone does not remove the fire risk.",
+    "recallNumber": "R/2026/469"
+  },
+  {
+    "make": "FRANKIA-GP GMBH",
+    "models": [
+      "F-LINE",
+      "TITAN 3-ACHSER"
+    ],
+    "buildDateStart": "2024-09-01",
+    "buildDateEnd": "2026-12-14",
+    "recallDate": "2026-12-16",
+    "defect": "Due to a possible malfunction in the battery charger by AL-KO electricity from the connected battery can flow back into the charger. This can lead to overheating of the device and subsequently a fire. This risk explicitly exists even if the charger is disconnected from external 220v power supply.",
+    "remedy": "Affected vehicles will be recalled to an authorized FRANKIA dealer or workshop. An electronic protection module (Output Protection BC122) supplied by AL-KO Vehicle Technology Electronics Srl will be installed on the BC122 battery charger free of charge to eliminate the risk of fire. Until the repair is carried out owners are instructed to immediately stop using the BC122 charger open the red or grey cover and remove the fuse as disconnecting from the mains supply alone does not remove the fire risk.",
+    "recallNumber": "R/2026/469"
+  },
+  {
+    "make": "FRANKIA-GP GMBH",
+    "models": [
+      "NOW"
+    ],
+    "buildDateStart": "2024-09-01",
+    "buildDateEnd": "2026-12-14",
+    "recallDate": "2026-12-16",
+    "defect": "Due to a possible malfunction in the battery charger by AL-KO electricity from the connected battery can flow back into the charger. This can lead to overheating of the device and subsequently a fire. This risk explicitly exists even if the charger is disconnected from external 220v power supply.",
+    "remedy": "Affected vehicles will be recalled to an authorized FRANKIA dealer or workshop. An electronic protection module (Output Protection BC122) supplied by AL-KO Vehicle Technology Electronics Srl will be installed on the BC122 battery charger free of charge to eliminate the risk of fire. Until the repair is carried out owners are instructed to immediately stop using the BC122 charger open the red or grey cover and remove the fuse as disconnecting from the mains supply alone does not remove the fire risk.",
+    "recallNumber": "R/2026/469"
+  },
+  {
+    "make": "FRANKIA-GP GMBH",
+    "models": [
+      "NEO"
+    ],
+    "buildDateStart": "2024-09-01",
+    "buildDateEnd": "2026-12-14",
+    "recallDate": "2026-12-16",
+    "defect": "Due to a possible malfunction in the battery charger by AL-KO electricity from the connected battery can flow back into the charger. This can lead to overheating of the device and subsequently a fire. This risk explicitly exists even if the charger is disconnected from external 220v power supply.",
+    "remedy": "Affected vehicles will be recalled to an authorized FRANKIA dealer or workshop. An electronic protection module (Output Protection BC122) supplied by AL-KO Vehicle Technology Electronics Srl will be installed on the BC122 battery charger free of charge to eliminate the risk of fire. Until the repair is carried out owners are instructed to immediately stop using the BC122 charger open the red or grey cover and remove the fuse as disconnecting from the mains supply alone does not remove the fire risk.",
+    "recallNumber": "R/2026/469"
+  },
+  {
+    "make": "FRANKIA-GP GMBH",
+    "models": [
+      "PLATIN FRÜHER M-LINE"
+    ],
+    "buildDateStart": "2024-09-01",
+    "buildDateEnd": "2026-12-14",
+    "recallDate": "2026-12-16",
+    "defect": "Due to a possible malfunction in the battery charger by AL-KO electricity from the connected battery can flow back into the charger. This can lead to overheating of the device and subsequently a fire. This risk explicitly exists even if the charger is disconnected from external 220v power supply.",
+    "remedy": "Affected vehicles will be recalled to an authorized FRANKIA dealer or workshop. An electronic protection module (Output Protection BC122) supplied by AL-KO Vehicle Technology Electronics Srl will be installed on the BC122 battery charger free of charge to eliminate the risk of fire. Until the repair is carried out owners are instructed to immediately stop using the BC122 charger open the red or grey cover and remove the fuse as disconnecting from the mains supply alone does not remove the fire risk.",
+    "recallNumber": "R/2026/469"
+  },
+  {
+    "make": "FRANKIA-GP GMBH",
+    "models": [
+      "MERCEDES YUCON 4X2"
+    ],
+    "buildDateStart": "2024-09-01",
+    "buildDateEnd": "2026-12-14",
+    "recallDate": "2026-12-16",
+    "defect": "Due to a possible malfunction in the battery charger by AL-KO electricity from the connected battery can flow back into the charger. This can lead to overheating of the device and subsequently a fire. This risk explicitly exists even if the charger is disconnected from external 220v power supply.",
+    "remedy": "Affected vehicles will be recalled to an authorized FRANKIA dealer or workshop. An electronic protection module (Output Protection BC122) supplied by AL-KO Vehicle Technology Electronics Srl will be installed on the BC122 battery charger free of charge to eliminate the risk of fire. Until the repair is carried out owners are instructed to immediately stop using the BC122 charger open the red or grey cover and remove the fuse as disconnecting from the mains supply alone does not remove the fire risk.",
+    "recallNumber": "R/2026/469"
+  },
+  {
+    "make": "FRANKIA-GP GMBH",
+    "models": [
+      "MERCEDES YUCON 4X4"
+    ],
+    "buildDateStart": "2024-09-01",
+    "buildDateEnd": "2026-12-14",
+    "recallDate": "2026-12-16",
+    "defect": "Due to a possible malfunction in the battery charger by AL-KO electricity from the connected battery can flow back into the charger. This can lead to overheating of the device and subsequently a fire. This risk explicitly exists even if the charger is disconnected from external 220v power supply.",
+    "remedy": "Affected vehicles will be recalled to an authorized FRANKIA dealer or workshop. An electronic protection module (Output Protection BC122) supplied by AL-KO Vehicle Technology Electronics Srl will be installed on the BC122 battery charger free of charge to eliminate the risk of fire. Until the repair is carried out owners are instructed to immediately stop using the BC122 charger open the red or grey cover and remove the fuse as disconnecting from the mains supply alone does not remove the fire risk.",
+    "recallNumber": "R/2026/469"
+  },
+  {
+    "make": "FRANKIA-GP GMBH",
+    "models": [
+      "MERCEDES NOCTRA"
+    ],
+    "buildDateStart": "2026-09-01",
+    "buildDateEnd": "2026-12-14",
+    "recallDate": "2026-12-16",
+    "defect": "Due to a possible malfunction in the battery charger by AL-KO electricity from the connected battery can flow back into the charger. This can lead to overheating of the device and subsequently a fire. This risk explicitly exists even if the charger is disconnected from external 220v power supply.",
+    "remedy": "Affected vehicles will be recalled to an authorized FRANKIA dealer or workshop. An electronic protection module (Output Protection BC122) supplied by AL-KO Vehicle Technology Electronics Srl will be installed on the BC122 battery charger free of charge to eliminate the risk of fire. Until the repair is carried out owners are instructed to immediately stop using the BC122 charger open the red or grey cover and remove the fuse as disconnecting from the mains supply alone does not remove the fire risk.",
+    "recallNumber": "R/2026/469"
+  },
+  {
+    "make": "NISSAN",
+    "models": [
+      "INTERSTAR XDD"
+    ],
+    "buildDateStart": "2024-12-02",
+    "buildDateEnd": "2026-08-25",
+    "recallDate": "2026-12-16",
+    "defect": "For affected vehicles the Tachograph may be out of specification. In this condition fluctuations in the readings may make it impossible to initialise the Tachograph and may also cause the recorded odometer and speed readings to differ from the actual values.",
+    "remedy": "Inspect and where necessary replace the Pulse Generator / Vehicle Speed Sensor with a countermeasure part.",
+    "recallNumber": "R/2026/470"
+  },
+  {
+    "make": "NISSAN",
+    "models": [
+      "INTERSTAR XDE"
+    ],
+    "buildDateStart": "2024-12-02",
+    "buildDateEnd": "2026-08-25",
+    "recallDate": "2026-12-16",
+    "defect": "For affected vehicles the Tachograph may be out of specification. In this condition fluctuations in the readings may make it impossible to initialise the Tachograph and may also cause the recorded odometer and speed readings to differ from the actual values.",
+    "remedy": "Inspect and where necessary replace the Pulse Generator / Vehicle Speed Sensor with a countermeasure part.",
+    "recallNumber": "R/2026/470"
+  },
+  {
+    "make": "CADILLAC 2",
+    "models": [
+      "LYRIQ"
+    ],
+    "buildDateStart": "2025-04-30",
+    "buildDateEnd": "2025-06-20",
+    "recallDate": "2026-12-14",
+    "defect": "Affected vehicles equipped with Driver Attention Assist RPO ULM fail to conform to applicable regulations. These vehicles may suppress Advanced Driver Distraction Warning alerts/notifications when a high level of drowsiness is detected at the same time.  However the driver is being warned of the drowsy state by a DIC message and audio/haptic alerts and if the driver’s eyes are closed the system does function as intended.",
+    "remedy": "Install modified software to BCM.",
+    "recallNumber": "R/2026/451"
+  },
+  {
+    "make": "CADILLAC 2",
+    "models": [
+      "OPTIQ"
+    ],
+    "buildDateStart": "2025-06-05",
+    "buildDateEnd": "2026-08-26",
+    "recallDate": "2026-12-14",
+    "defect": "Affected vehicles equipped with Driver Attention Assist RPO ULM fail to conform to applicable regulations. These vehicles may suppress Advanced Driver Distraction Warning alerts/notifications when a high level of drowsiness is detected at the same time.  However the driver is being warned of the drowsy state by a DIC message and audio/haptic alerts and if the driver’s eyes are closed the system does function as intended.",
+    "remedy": "Install modified software to BCM.",
+    "recallNumber": "R/2026/451"
+  },
+  {
     "make": "FORD",
     "models": [
       "TOURNEO CUSTOM"
@@ -24,6 +169,42 @@
     "recallNumber": "R/2026/455"
   },
   {
+    "make": "CITROEN",
+    "models": [
+      "BERLINGO"
+    ],
+    "buildDateStart": "2026-01-30",
+    "buildDateEnd": "2026-06-05",
+    "recallDate": "2026-12-07",
+    "defect": "On affected vehicles the required AdBlue low range warning is not displayed on the instrument cluster when the remaining AdBlue range falls below 2400 km.  If the AdBlue range decreases to zero and the vehicle is switched off the engine cannot be restarted",
+    "remedy": "Update the Body Control Module Software.",
+    "recallNumber": "R/2026/467"
+  },
+  {
+    "make": "PEUGEOT",
+    "models": [
+      "PARTNER"
+    ],
+    "buildDateStart": "2026-02-06",
+    "buildDateEnd": "2026-06-05",
+    "recallDate": "2026-12-07",
+    "defect": "On affected vehicles the required AdBlue low range warning is not displayed on the instrument cluster when the remaining AdBlue range falls below 2400 km.  If the AdBlue range decreases to zero and the vehicle is switched off the engine cannot be restarted",
+    "remedy": "Update the Body Control Module Software.",
+    "recallNumber": "R/2026/466"
+  },
+  {
+    "make": "VAUXHALL",
+    "models": [
+      "COMBO"
+    ],
+    "buildDateStart": "2026-02-09",
+    "buildDateEnd": "2026-06-05",
+    "recallDate": "2026-12-07",
+    "defect": "On affected vehicles the required AdBlue low range warning is not displayed on the instrument cluster when the remaining AdBlue range falls below 2400 km.  If the AdBlue range decreases to zero and the vehicle is switched off the engine cannot be restarted",
+    "remedy": "Update the Body Control Module Software.",
+    "recallNumber": "R/2026/465"
+  },
+  {
     "make": "CADILLAC 2",
     "models": [
       "ESCALADE ESV"
@@ -46,6 +227,30 @@
     "defect": "Mitsubishi Motors is launching a recall campaign for certain Mitsubishi Outlander PHEV vehicles due to defective In-Vehicle Infotainment (IVI) control programming in the smartphone-linked navigation system. The issue causes display abnormalities such as screen freeze black screen vertical screenrolling and other related display defects during system operation",
     "remedy": "Authorised dealers will reprogram the IVI software using a USB memory stick.",
     "recallNumber": "R/2026/385"
+  },
+  {
+    "make": "HONDA",
+    "models": [
+      "CIVIC E:HEV"
+    ],
+    "buildDateStart": "2025-01-22",
+    "buildDateEnd": "2025-01-31",
+    "recallDate": "2026-11-30",
+    "defect": "On affected vehicles due to a production deviation the Body Control Module (BCM) does not transition to power saving mode which causes the battery to go flat after being left for around 3 weeks. This is non-compliant with applicable regulations.",
+    "remedy": "Replace the Body Control Module (BCM).",
+    "recallNumber": "R/2026/407"
+  },
+  {
+    "make": "HONDA",
+    "models": [
+      "HR-V E:HEV"
+    ],
+    "buildDateStart": "2025-07-01",
+    "buildDateEnd": "2025-02-06",
+    "recallDate": "2026-11-30",
+    "defect": "On affected vehicles due to a production deviation the Body Control Module (BCM) does not transition to power saving mode which causes the battery to go flat after being left for around 3 weeks. This is non-compliant with applicable regulations.",
+    "remedy": "Replace the Body Control Module (BCM).",
+    "recallNumber": "R/2026/407"
   },
   {
     "make": "CADILLAC 2",
@@ -658,6 +863,67 @@
     "defect": "Mercedes-Benz AG has determined that on certain S-Class (223 platform)  vehicles the brake hoses on the front axle might develop a leak over the vehicle  lifetime.",
     "remedy": "As a remedy Mercedes-Benz AG via its Mercedes-Benz service partners will   replace the brake hoses on the front axle on the affected vehicles.",
     "recallNumber": "R/2026/381"
+  },
+  {
+    "make": "SCHMITZ CARGOBULL AG",
+    "models": [
+      "S.KO 24",
+      "L - 13.4 FP COOL."
+    ],
+    "buildDateStart": "2025-09-05",
+    "buildDateEnd": "2026-07-23",
+    "recallDate": "2026-11-09",
+    "defect": "On affected trailers the diesel fuel tank drain plug may leak and cause diesel to spill onto the road.",
+    "remedy": "Check and replace the drain plug where necessary.",
+    "recallNumber": "R/2026/438"
+  },
+  {
+    "make": "SCHMITZ CARGOBULL AG",
+    "models": [
+      "S.KO 18 URBAN"
+    ],
+    "buildDateStart": "2025-09-05",
+    "buildDateEnd": "2026-07-23",
+    "recallDate": "2026-11-09",
+    "defect": "On affected trailers the diesel fuel tank drain plug may leak and cause diesel to spill onto the road.",
+    "remedy": "Check and replace the drain plug where necessary.",
+    "recallNumber": "R/2026/438"
+  },
+  {
+    "make": "FORD",
+    "models": [
+      "EDGE"
+    ],
+    "buildDateStart": "2015-12-09",
+    "buildDateEnd": "2016-08-31",
+    "recallDate": "2026-11-06",
+    "defect": "On affected vehicles the front airbag inflators may rupture in the event of an accident.  A ruptured inflator can send inflator parts towards the vehicle occupants resulting in serious injury or death.",
+    "remedy": "Owners of affected vehicles should immediately cease using their vehicle. Dealers will either recover the affected vehicle or will send a technician in a Mobile Service Van to replace the airbag.",
+    "recallNumber": "R/2026/416"
+  },
+  {
+    "make": "FORD",
+    "models": [
+      "EDGE"
+    ],
+    "buildDateStart": "2016-09-07",
+    "buildDateEnd": "2017-08-11",
+    "recallDate": "2026-11-06",
+    "defect": "On affected vehicles the front airbag inflators may rupture in the event of an accident.  A ruptured inflator can send inflator parts towards the vehicle occupants resulting in serious injury or death.",
+    "remedy": "Owners of affected vehicles should immediately cease using their vehicle. Dealers will either recover the affected vehicle or will send a technician in a Mobile Service Van to replace the airbag.",
+    "recallNumber": "R/2026/416"
+  },
+  {
+    "make": "FORD",
+    "models": [
+      "EDGE"
+    ],
+    "buildDateStart": "2017-11-03",
+    "buildDateEnd": "2017-12-14",
+    "recallDate": "2026-11-06",
+    "defect": "On affected vehicles the front airbag inflators may rupture in the event of an accident.  A ruptured inflator can send inflator parts towards the vehicle occupants resulting in serious injury or death.",
+    "remedy": "Owners of affected vehicles should immediately cease using their vehicle. Dealers will either recover the affected vehicle or will send a technician in a Mobile Service Van to replace the airbag.",
+    "recallNumber": "R/2026/416"
   },
   {
     "make": "FORD",
@@ -4096,7 +4362,7 @@
   {
     "make": "NISSAN",
     "models": [
-      "INTERSTAR (XDD)"
+      "INTERSTAR XDD"
     ],
     "buildDateStart": "2026-01-13",
     "buildDateEnd": "2026-01-27",
@@ -4108,7 +4374,7 @@
   {
     "make": "NISSAN",
     "models": [
-      "INTERSTAR (XDE)"
+      "INTERSTAR XDE"
     ],
     "buildDateStart": "2026-01-13",
     "buildDateEnd": "2026-01-27",
@@ -10857,7 +11123,7 @@
   {
     "make": "NISSAN",
     "models": [
-      "INTERSTAR (XDD)"
+      "INTERSTAR XDD"
     ],
     "buildDateStart": "2024-09-18",
     "buildDateEnd": "2025-08-26",
@@ -10869,7 +11135,7 @@
   {
     "make": "NISSAN",
     "models": [
-      "INTERSTAR (XDE)"
+      "INTERSTAR XDE"
     ],
     "buildDateStart": "2024-09-18",
     "buildDateEnd": "2025-08-26",
@@ -39940,7 +40206,7 @@
       "PASSAT (3C)"
     ],
     "buildDateStart": "2004-09-09",
-    "buildDateEnd": "2010-10-28",
+    "buildDateEnd": "2011-11-01",
     "recallDate": "2023-06-13",
     "defect": "The function of the driver airbag inflators can degrade due to air and moisture ingress.",
     "remedy": "Replace airbag",

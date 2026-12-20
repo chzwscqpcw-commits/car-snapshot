@@ -1,5 +1,5 @@
 {
-  "lastFetched": "2026-12-13T19:01:10.076Z",
+  "lastFetched": "2026-12-20T10:05:58.903Z",
   "source": "https://www.gov.uk/government/statistics/weekly-road-fuel-prices",
   "weekly": [
     {
@@ -6136,6 +6136,11 @@
       "date": "2026-12-07",
       "petrol": 153.62,
       "diesel": 187.44
+    },
+    {
+      "date": "2026-12-14",
+      "petrol": 150.6,
+      "diesel": 184.74
     }
   ]
 }
