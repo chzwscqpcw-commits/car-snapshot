@@ -8,6 +8,8 @@
  */
 import {
   clipsFromRelease,
+  describeBuffer,
+  fetchBufferStatus,
   expectedBatch,
   fetchSocialClips,
   fetchSocialRun,
@@ -83,6 +85,15 @@ check("a missing MP4 is said, not linked", html.includes("MP4 missing from the r
 const soft = renderSocialClips({ ok: false, note: "GitHub releases API answered 403" });
 check("failure renders one note and the workflow's name", soft.includes("GitHub releases API answered 403") && soft.includes("social-clips.yml") && !soft.includes("<pre"));
 
+async function bufferFetchChecks() {
+console.log("buffer.json");
+const bmk = (ok: boolean, body: unknown) => ({ ok, status: ok ? 200 : 404, json: async () => body }) as unknown as Response;
+const bufRelease = { ...release, assets: [...release.assets, asset("buffer.json")] };
+check("buffer.json on the release is read", (await fetchBufferStatus((async () => bmk(true, rec({}).record)) as unknown as typeof fetch, bufRelease)).kind === "record");
+check("no buffer.json, a 404, junk or a thrown fetch are all 'none'", (await fetchBufferStatus((async () => bmk(true, {})) as unknown as typeof fetch, release)).kind === "none" && (await fetchBufferStatus((async () => bmk(false, {})) as unknown as typeof fetch, bufRelease)).kind === "none" && (await fetchBufferStatus((async () => bmk(true, { nope: 1 })) as unknown as typeof fetch, bufRelease)).kind === "none" && (await fetchBufferStatus((async () => { throw new Error("x"); }) as unknown as typeof fetch, bufRelease)).kind === "none");
+
+}
+
 async function fetchChecks() {
 console.log("fetch, failing soft");
 const mk = (status: number, body: unknown) => ({ ok: status < 400, status, json: async () => body }) as unknown as Response;
@@ -106,6 +117,35 @@ const network = await fetchSocialClips((async () => { throw new Error("ENOTFOUND
 check("a thrown fetch → ok:false, never a throw", !network.ok && network.note.includes("ENOTFOUND"));
 }
 
+console.log("buffer status");
+const rec = (over: Record<string, unknown>) => ({
+  kind: "record" as const,
+  record: { version: 1 as const, week: "2026-W46", status: "sent" as const, mode: "drafts" as const, at: "2026-11-07T22:30:00Z", counts: { created: 9, exists: 0, failed: 0, skipped: 0 }, rows: [], ...over },
+});
+const dBuf = (b: ReturnType<typeof rec> | { kind: "none" }) => ({ ok: true as const, data: clipsFromRelease(release, captions, b) });
+check("no buffer.json says there is no report and to queue by hand", describeBuffer({ kind: "none" }).text.includes("no Buffer report") && !describeBuffer({ kind: "none" }).allSent);
+check("key not set: skipped, quiet, queue by hand", describeBuffer(rec({ status: "skipped", reason: "BUFFER_API_KEY is not set", counts: { created: 0, exists: 0, failed: 0, skipped: 0 } })).text === "Buffer: not used, the BUFFER_API_KEY secret is not set. Queue the clips by hand.");
+const failedBuf = describeBuffer(rec({ status: "failed", reason: "Buffer refused the API key (HTTP 401): check the BUFFER_API_KEY secret", counts: { created: 0, exists: 0, failed: 0, skipped: 0 } }));
+check("failed carries the reason and is a warning", failedBuf.tone === "warn" && failedBuf.text.includes("refused the API key") && failedBuf.text.includes("by hand"));
+const drafts = describeBuffer(rec({}));
+check("drafts: counted, nothing scheduled, not 'all sent'", drafts.text.startsWith("Buffer: 9 drafts created as drafts") && drafts.text.includes("Nothing is scheduled") && !drafts.allSent && drafts.tone === "ok");
+const sched = describeBuffer(rec({ mode: "schedule", counts: { created: 27, exists: 0, failed: 0, skipped: 0 } }));
+check("scheduled and clean: all sent, check the queue", sched.text.startsWith("Buffer: 27 posts scheduled at their slots.") && sched.allSent && sched.tone === "ok");
+const queued = describeBuffer(rec({ mode: "queue", counts: { created: 27, exists: 0, failed: 0, skipped: 0 } }));
+check("queue mode says queued", queued.text.startsWith("Buffer: 27 posts queued to the queue"));
+const partial = describeBuffer(rec({ mode: "schedule", counts: { created: 24, exists: 1, failed: 2, skipped: 0 }, rows: [{ file: "a.mp4", service: "tiktok", outcome: "failed", dueAt: "x", note: "Text is required" }, { file: "b.mp4", service: "instagram", outcome: "failed", dueAt: "x" }] }));
+check("partial: warns, lists what failed, not 'all sent'", partial.tone === "warn" && !partial.allSent && partial.text.includes("2 failed") && partial.text.includes("1 already there") && partial.problems.length === 2 && partial.problems[0] === "tiktok a.mp4: Text is required");
+const rerun = describeBuffer(rec({ mode: "schedule", counts: { created: 0, exists: 27, failed: 0, skipped: 0 } }));
+check("a re-run that found everything there is clean", rerun.tone === "ok" && rerun.allSent && rerun.text.includes("27 already there"));
+const bufMail = renderSocialClips(dBuf(rec({ mode: "schedule", counts: { created: 3, exists: 0, failed: 0, skipped: 0 } })));
+check("when everything is in Buffer the email does not ask for hand queuing", bufMail.includes("3 posts scheduled") && bufMail.includes("already in Buffer") && !bufMail.includes("Add to queue"));
+const manualMail = renderSocialClips(dBuf(rec({ status: "skipped", reason: "BUFFER_API_KEY is not set" })));
+check("when it was skipped the hand routine and the reason are there", manualMail.includes("BUFFER_API_KEY secret is not set") && manualMail.includes("Add to queue"));
+const warnMail = renderSocialClips(dBuf(rec({ mode: "schedule", counts: { created: 2, exists: 0, failed: 1, skipped: 0 }, rows: [{ file: "a.mp4", service: "tiktok", outcome: "failed", dueAt: "x", note: "Text <is> required" }] })));
+check("a failed post is listed, escaped, and the hand routine stays", warnMail.includes("tiktok a.mp4: Text &lt;is&gt; required") && warnMail.includes("Add to queue") && warnMail.includes("#b91c1c"));
+check("subject: drafts in Buffer", socialClipsSubject(dBuf(rec({ counts: { created: 9, exists: 0, failed: 0, skipped: 0 } }))) === "FPC clips: 9 posts in Buffer (drafts) for 2 weeks from 2026-11-09");
+check("subject: failed Buffer", socialClipsSubject(dBuf(failedRec())) === "FPC clips: 3 to queue for 2 weeks from 2026-11-09 (Buffer failed)");
+function failedRec() { return rec({ status: "failed", reason: "x", counts: { created: 0, exists: 0, failed: 0, skipped: 0 } }); }
 console.log("sunday email");
 check("a batch subject counts the clips and weeks", socialClipsSubject({ ok: true, data }) === "FPC clips: 3 to queue for 2 weeks from 2026-11-09");
 check("a single-week subject names the titles", socialClipsSubject({ ok: true, data: single }) === "FPC clips for the week of 2026-11-09: The most stolen cars per 1,000 · Cars that hold their value best");
@@ -163,7 +203,7 @@ check("the latest run by date wins", latest.ok && latest.run?.url === "https://x
 check("a 403 or a thrown fetch fails soft", !(await fetchSocialRun((async () => mkRuns(403, {})) as unknown as typeof fetch, "x/y")).ok && !(await fetchSocialRun((async () => { throw new Error("boom"); }) as unknown as typeof fetch, "x/y")).ok);
 }
 
-fetchChecks().then(batchChecks).then(() => {
+bufferFetchChecks().then(fetchChecks).then(batchChecks).then(() => {
   if (failed > 0) {
     console.error(`\n${failed} check(s) failed`);
     process.exit(1);
