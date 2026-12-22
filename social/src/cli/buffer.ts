@@ -6,7 +6,8 @@
  *   npm run buffer -- --week 2027-W01                    schedule each clip at its 18:00 London slot
  *   npm run buffer -- --week 2027-W01 --queue            add to Buffer's queue instead of a fixed time
  *
- * Other flags: --first N (only the first N clips, for a one-post test),
+ * Other flags: --from <YYYY-MM-DD|today> (only clips dated then or later:
+ * for a batch that is already part-posted), --first N (only the first N clips, for a one-post test),
  * --services tiktok,instagram,facebook, --notify (reminders instead of automatic
  * publishing), --dir <folder with captions.json> (default: fetched from the
  * release), --repo owner/name, --record <file> (write the buffer.json the
@@ -82,8 +83,11 @@ async function main(): Promise<number> {
     const services = (flag("services")?.split(",").map((s) => s.trim()) ?? [...SERVICES]) as Service[];
     for (const s of services) if (!SERVICES.includes(s)) throw new Error(`Unknown service ${s} (expected ${SERVICES.join(", ")})`);
     const first = flag("first") ? Number(flag("first")) : undefined;
-    const posts = planPosts(captions, repo, tag, { services, first });
-    if (posts.length === 0) throw new Error("captions.json has no clips");
+    const fromRaw = flag("from");
+    const from = fromRaw === "today" ? now.toISOString().slice(0, 10) : fromRaw;
+    if (from && !/^\d{4}-\d{2}-\d{2}$/.test(from)) throw new Error(`--from must be YYYY-MM-DD or today, not ${from}`);
+    const posts = planPosts(captions, repo, tag, { services, first, from });
+    if (posts.length === 0) throw new Error(from ? `no clips dated ${from} or later in ${tag}` : "captions.json has no clips");
 
     if (has("dry-run")) {
       console.log(`Dry run: ${posts.length} posts for ${week} (${mode}${has("notify") ? ", reminders" : ""}). Nothing is sent to Buffer.`);

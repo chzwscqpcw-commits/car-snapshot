@@ -57,6 +57,10 @@ for (const p of plan) {
 }
 assert.deepEqual([...new Set(plan.map((p) => p.dueAt.getUTCDay()))].sort(), [1, 3, 5], "Monday, Wednesday, Friday");
 assert.equal(planPosts(captions, repo, tag, { first: 1, services: ["tiktok"] }).length, 1);
+const late = planPosts(captions, repo, tag, { from: captions.clips[3].date });
+assert.equal(late.length, 3 * (captions.clips.length - 3), "--from drops the earlier clips, all channels of the rest stay");
+assert.ok(late.every((p) => p.dueAt >= londonSlotUtc(captions.clips[3].date)));
+assert.equal(planPosts(captions, repo, tag, { from: "2099-01-01" }).length, 0);
 assert.equal(releaseAssetUrl("a/b", "social-2027-W01", "x y.mp4"), "https://github.com/a/b/releases/download/social-2027-W01/x%20y.mp4");
 
 // ── Request shapes ───────────────────────────────────────────────────────────

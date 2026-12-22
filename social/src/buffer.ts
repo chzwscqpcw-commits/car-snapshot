@@ -77,6 +77,8 @@ export interface PlanOptions {
   services?: readonly Service[];
   /** Only the first N clips (the founder's one-real-post test). */
   first?: number;
+  /** Only clips dated on or after this ISO date (a batch already part-posted). */
+  from?: string;
 }
 
 export function releaseAssetUrl(repo: string, tag: string, file: string): string {
@@ -86,7 +88,10 @@ export function releaseAssetUrl(repo: string, tag: string, file: string): string
 /** One planned post per clip per service, in the order they will go out. */
 export function planPosts(captions: CaptionsFile, repo: string, tag: string, opts: PlanOptions = {}): PlannedPost[] {
   const services = opts.services ?? SERVICES;
-  const clips = [...captions.clips].sort((a, b) => a.date.localeCompare(b.date)).slice(0, opts.first ?? captions.clips.length);
+  const clips = [...captions.clips]
+    .filter((c) => !opts.from || c.date >= opts.from)
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .slice(0, opts.first ?? captions.clips.length);
   const out: PlannedPost[] = [];
   for (const c of clips) {
     for (const service of services) {

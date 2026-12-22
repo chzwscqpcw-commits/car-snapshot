@@ -44,6 +44,10 @@ on:
         type: choice
         default: default
         options: [default, drafts, schedule, queue, off]
+      buffer_from:
+        description: 'Send to Buffer only the clips dated on or after this date (YYYY-MM-DD, or today). For a batch that has already part gone out. Empty = every clip.'
+        required: false
+        type: string
 
 permissions:
   contents: write # creates the release and uploads its assets
@@ -185,6 +189,7 @@ jobs:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           BUFFER_ORGANIZATION_ID: ${{ vars.BUFFER_ORGANIZATION_ID }}
           INPUT_MODE: ${{ inputs.buffer_mode }}
+          INPUT_FROM: ${{ inputs.buffer_from }}
           VAR_MODE: ${{ vars.BUFFER_MODE }}
           WEEK: ${{ steps.render_check.outputs.week }}
         run: |
@@ -198,6 +203,7 @@ jobs:
             *) echo "::warning::BUFFER_MODE '$MODE' is not drafts, schedule, queue or off; using drafts"; MODE=drafts; FLAGS="--drafts" ;;
           esac
           echo "mode=$MODE" >> $GITHUB_OUTPUT
+          if [ -n "$INPUT_FROM" ]; then FLAGS="$FLAGS --from $INPUT_FROM"; fi
           npm --prefix social run --silent buffer -- --week "$WEEK" --dir social/out/current --record social/out/current/buffer.json --soft $FLAGS || echo "::warning::the Buffer step stopped unexpectedly; the release is published"
           if [ -f social/out/current/buffer.json ]; then
             gh release upload "social-$WEEK" --clobber social/out/current/buffer.json || echo "::warning::could not attach buffer.json to the release"

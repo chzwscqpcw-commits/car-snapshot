@@ -142,6 +142,39 @@ npm run buffer -- --week 2027-W01 --drafts --first 1     # one clip, three draft
 video URL. `--queue`, `--services tiktok,instagram`, `--notify` (reminders
 instead of automatic publishing everywhere) are the other switches.
 
+### The batch already released (2026-W51 to W53)
+
+W51 has gone out; the rest of that release (`social-2026-W51`) can still be
+sent, from Wednesday 23 December: W52 Wednesday and Friday, W53 Monday,
+Wednesday and Friday (five clips, fifteen posts; the Friday one is Christmas
+Day, drop it in Buffer if you would rather not post). `--from` keeps only
+clips dated on or after a day, so the posted ones are never sent again.
+
+Dry run first, no key and no Buffer call (this reads the release's
+`captions.json` and prints each post):
+
+```bash
+cd social
+npm run buffer -- --week 2026-W51 --dry-run --from 2026-12-23
+```
+
+Then either way, **drafts first**:
+
+- **Locally**, with the key in your shell, not in a file:
+  `BUFFER_API_KEY=... npm run buffer -- --week 2026-W51 --drafts --from 2026-12-23`
+  (add `--first 1` to make just one clip's three drafts to check).
+- **In Actions**: *Run workflow* with `week` = `2026-W51`, `buffer_from` =
+  `2026-12-23`, `buffer_mode` = `drafts`. This re-renders the nine clips (same
+  clips, the release's assets are replaced with identical files) before the
+  Buffer step, so the local command is the quicker one.
+
+After checking the drafts, run again with `--from 2026-12-23` and no
+`--drafts` (or `buffer_mode` = `schedule`) to schedule them; the draft
+posts already there are not duplicated only if you first delete them in
+Buffer or schedule them from there instead (a draft and a scheduled post are
+both found by the caption, so the second run says "already there"). Simplest:
+schedule the checked drafts in Buffer itself.
+
 ### Manual fallback
 
 Everything above is optional. If the key is missing, Buffer errors, or you
