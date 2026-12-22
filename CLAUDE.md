@@ -155,7 +155,11 @@ calendar) emails them, or emails that the batch **did not render** with the
 Actions link, and the Friday audit shows the latest run's result
 (`src/lib/social-clips.ts`). A relative `--out` is relative to where npm was
 started (`social/src/outdir.ts`): it was not, and the render failed unseen
-from 6 to 20 Nov 2026. Routine, setup, re-run steps and go/no-go line
+from 6 to 20 Nov 2026. The workflow's last step can send the batch to Buffer
+(`social/src/buffer.ts`; drafts by default, `BUFFER_API_KEY` secret, never fails
+the run; it attaches a `buffer.json` to the release that the Sunday email and
+Friday audit read; never log the key or any channel/post id).
+Routine, setup, re-run steps and go/no-go line
 (first post 2 Nov 2026, review the week of 28 Dec): `docs/social-pipeline.md`.
 Never a real registration or a partner name in a
 clip or caption; the test enforces both.

@@ -3,8 +3,8 @@
 Three short vertical clips a week, made from the site's own data, posted
 through Buffer, queued three weeks at a time. An eight-week, no-voice,
 zero-spend trial from the week of 2 November 2026 (ISO week 2026-W45).
-Nothing posts automatically from this repository: TikTok's API posts
-privately until an account is audited, so the clips go through Buffer's free
+This repository never posts to a network itself (TikTok's own API posts
+privately until an account is audited), so the clips go through Buffer's free
 plan (three channels, ten queued posts each), which is also why the batch is
 three weeks: nine posts per channel, queued on a Sunday when the previous
 batch has all gone out.
@@ -38,13 +38,20 @@ failing since 6 November (below); from W51 the routine below is the real one.
    three nothing is sent. The Friday audit always carries the same clips
    section, the Social traffic line, and a "Clip render" line with the result
    of the workflow's latest run (red when it failed).
-3. Download the nine MP4s from the email's links.
-4. In Buffer, for each clip in the email's order: **New → Post**, select all
+3. **The Buffer line in the email.** If the Saturday job sent the batch to
+   Buffer (see "Sending the batch to Buffer" below) the email says so, in one
+   of these ways: *N drafts created* (open Buffer, check them, schedule
+   them), *N posts scheduled* or *queued* (open Buffer's queue and look),
+   *not used, the BUFFER_API_KEY secret is not set*, or *failed (reason)*.
+   Only when it says anything but a clean "scheduled/queued" do steps 4 and 5
+   apply (for the posts it lists as failed, or for all of them).
+4. Download the nine MP4s from the email's links.
+5. In Buffer, for each clip in the email's order: **New → Post**, select all
    three channels, drop in the MP4, paste the caption as it is, and **Add to
    Queue**. The channels' slots are Monday, Wednesday and Friday at 18:00, so
    the clips fall into place in order: brand on Mondays, sellers on
    Wednesdays, MOT on Fridays. Check the day shown before confirming each.
-5. Done. The captions end with `freeplatecheck.co.uk` and five hashtags
+6. Done. The captions end with `freeplatecheck.co.uk` and five hashtags
    (Instagram's limit); the clickable links live in the Instagram and
    Facebook profiles (below). On TikTok the domain is typed, not tapped.
 
@@ -55,6 +62,176 @@ the batch's first week (the calendar's batch starts are 2026-W48, W51,
 2027-W01, W04, …; `npm run social:plan -- --weeks 12` lists what each week
 holds). The release appears in a few minutes; `captions.json` on it has the
 captions. The red step in the failed run says what broke.
+
+## Sending the batch to Buffer (optional)
+
+The Saturday job can create the Buffer posts itself, so the Sunday routine
+becomes "review a queue" instead of "drag in nine files". It is the last step
+of the workflow, after the release is published, and it can never fail the
+render: on any Buffer error it writes one clear line to the run, attaches a
+`buffer.json` to the release saying what happened (services, files, times and
+counts; no channel, post or account ids and no handles, because the release
+is public), and the run still passes. With no key it does nothing and says
+so. The code is `social/src/buffer.ts` (the logic, tested without Buffer in
+`social/src/buffer.test.ts`) and `social/src/cli/buffer.ts` (the command).
+
+What it creates: one post per clip per channel (TikTok, Instagram, Facebook:
+27 for a batch), the caption exactly as in `captions.json`, the clip as a
+video, at the clip's own 18:00 Europe/London slot (Monday brand, Wednesday
+sellers, Friday MOT; British Summer Time handled). Re-running it creates
+nothing twice: before it posts, it reads the channel's existing drafts,
+scheduled and sent posts and skips any whose text is already there.
+
+### Setup, once
+
+1. In Buffer, **Settings → API**: create an API key. Buffer's free plan allows
+   one. Uploads need the `assets:write` and `assets:read` scopes, and keys made
+   before 3 December 2026 lack them, so make the key now and tick every scope
+   offered (posts, assets, account).
+2. In GitHub, **Settings → Secrets and variables → Actions → New repository
+   secret**, name `BUFFER_API_KEY`, value the key. Never paste the key into a
+   chat, an issue, a file or a commit; this repository is public. (If the
+   Buffer account has more than one organization, also add a repository
+   *variable* `BUFFER_ORGANIZATION_ID`; with one it is found itself.)
+3. That is all. Until the secret exists the step is a quiet skip and the
+   email says "not used, the BUFFER_API_KEY secret is not set".
+
+### First test: one week of drafts (about ten minutes)
+
+Do this once before anything is allowed to schedule. The workflow defaults to
+**drafts**, which publish nothing.
+
+1. Add the secret as above.
+2. **Actions → Social Clips → Run workflow**, `week` = the next batch's first
+   week (the next is **2027-W01**: its dates are in the future, which drafts
+   and scheduling both want; a week whose slots have passed gets drafts without
+   dates, and `schedule` skips those posts), `buffer_mode` = `drafts`.
+3. When it finishes, the run's summary has a line "Buffer (drafts): sent: 27
+   created…". In Buffer, open the **Drafts** of each channel. For one clip
+   check: the video plays and is the right one; the caption is exactly the
+   one in the email; the date is the clip's Monday/Wednesday/Friday 18:00
+   (if drafts show no date that is expected and listed in the run, set it in
+   Buffer); on Instagram it is a Reel, on Facebook a Reel; TikTok shows as a
+   normal post with the caption. If the channel is a personal Instagram
+   profile or a Facebook group Buffer only offers *reminders*: the run says
+   so (the post becomes a reminder to publish by hand in the Buffer app).
+4. If something is wrong, tell the assistant what the draft shows; nothing has
+   gone out. Delete the drafts in Buffer before re-running with fixes (a
+   re-run skips what is there).
+5. When one real post has gone out the way you want (schedule it from the
+   drafts and watch it publish), switch the default: **Settings → Secrets
+   and variables → Actions → Variables → New repository variable**,
+   `BUFFER_MODE` = `schedule`. From the next batch Saturday the posts are
+   created already scheduled; Buffer's own queue still lets you edit or
+   delete any before it goes. `queue` instead asks Buffer to add the posts to
+   its queue slots (use it if you would rather Buffer's slots set the time),
+   and `off` turns the step off. A manual run can override the variable with
+   its `buffer_mode` input.
+
+Locally (no workflow), with the key in your shell (never in a file):
+
+```bash
+cd social
+npm run buffer -- --week 2027-W01 --dry-run              # prints every post, calls nothing
+npm run buffer -- --week 2027-W01 --list-channels        # services and states only, no names
+npm run buffer -- --week 2027-W01 --drafts --first 1     # one clip, three drafts
+```
+
+`--dry-run` needs no key; it reads `captions.json` from the release (or
+`--dir <folder>`) and prints each post's channel, time, caption start and
+video URL. `--queue`, `--services tiktok,instagram`, `--notify` (reminders
+instead of automatic publishing everywhere) are the other switches.
+
+### The batch already released (2026-W51 to W53)
+
+W51 has gone out; the rest of that release (`social-2026-W51`) can still be
+sent, from Wednesday 23 December: W52 Wednesday and Friday, W53 Monday,
+Wednesday and Friday (five clips, fifteen posts; the Friday one is Christmas
+Day, drop it in Buffer if you would rather not post). `--from` keeps only
+clips dated on or after a day, so the posted ones are never sent again.
+
+Dry run first, no key and no Buffer call (this reads the release's
+`captions.json` and prints each post):
+
+```bash
+cd social
+npm run buffer -- --week 2026-W51 --dry-run --from 2026-12-23
+```
+
+Then either way, **drafts first**:
+
+- **Locally**, with the key in your shell, not in a file:
+  `BUFFER_API_KEY=... npm run buffer -- --week 2026-W51 --drafts --from 2026-12-23`
+  (add `--first 1` to make just one clip's three drafts to check).
+- **In Actions**: *Run workflow* with `week` = `2026-W51`, `buffer_from` =
+  `2026-12-23`, `buffer_mode` = `drafts`. This re-renders the nine clips (same
+  clips, the release's assets are replaced with identical files) before the
+  Buffer step, so the local command is the quicker one.
+
+After checking the drafts, run again with `--from 2026-12-23` and no
+`--drafts` (or `buffer_mode` = `schedule`) to schedule them; the draft
+posts already there are not duplicated only if you first delete them in
+Buffer or schedule them from there instead (a draft and a scheduled post are
+both found by the caption, so the second run says "already there"). Simplest:
+schedule the checked drafts in Buffer itself.
+
+### Manual fallback
+
+Everything above is optional. If the key is missing, Buffer errors, or you
+would rather do it by hand, the Sunday email falls back to the hand routine
+in "The routine" (download the nine MP4s, queue them with the captions in
+Buffer's composer). A batch partly sent lists which posts failed and why; make
+only those by hand.
+
+### What is confirmed and what is not
+
+Read from Buffer's official reference and guides (developers.buffer.com,
+December 2026); **none of it has been run against a real Buffer account**:
+the code is tested only with `--dry-run` and a fake Buffer that answers in the
+documented shapes.
+
+Confirmed in the docs:
+- Endpoint `https://api.buffer.com` (GraphQL), `Authorization: Bearer <key>`;
+  the free plan includes one key, 150 requests per 15 minutes, 600 a day;
+  each channel can hold ten scheduled posts on the free plan (a batch is nine
+  per channel).
+- Channels: `account { organizations { id } }`, then
+  `channels(input: { organizationId })` with `service` (`tiktok`, `instagram`,
+  `facebook`), `type`, `isLocked`, `isDisconnected`.
+- `createPost` takes `channelId`, `text`, `schedulingType` (`automatic` or
+  `notification`), `mode` (`customScheduled` with `dueAt` in UTC, or
+  `addToQueue`), `saveToDraft: true` for drafts, `assets`, and per-network
+  `metadata`. Errors come back as `... on MutationError { message }` in a 200
+  response (and HTTP 429 for rate limits).
+- Instagram needs `metadata.instagram.type` and `shouldShareToFeed`; Facebook
+  `metadata.facebook.type`; TikTok needs only a video (caption limit 2,200
+  with a video). An Instagram personal profile or a Facebook group accept only
+  `notification` scheduling; the code picks that from the channel's `type`.
+- **The brief's "video from a public URL" is not how `createPost` works.** A
+  video is uploaded to Buffer first (`POST uploads.buffer.com/uploads/url`
+  with the public URL, or the bytes by the tus protocol), which returns an
+  asset id; the post then attaches `assets: [{ video: { id } }]`. The code
+  does the URL upload first and, if Buffer says the site refused it (422,
+  502, 504), downloads the clip and uploads the bytes. Uploads need the
+  `assets:write` and `assets:read` scopes on the key.
+
+Assumed or unconfirmed (check in the first test):
+- **TikTok.** Buffer lists TikTok among the networks the API can post to and
+  documents no extra approval, but whether a TikTok post created through the
+  API publishes publicly (the reason this pipeline used Buffer's app instead
+  of TikTok's API) is not stated. If TikTok drafts or scheduled posts show
+  "private" or fail, use `--services instagram,facebook` for the API and keep
+  TikTok by hand, or try `--notify` (a reminder you publish from the Buffer
+  app). TikTok's content-disclosure labels (promotional content) are not set.
+- Whether Buffer accepts a date on a draft: the code sends one, and if Buffer
+  refuses, creates the draft without a date and says so in the run.
+- Whether Facebook should be a Reel or a normal video post, and whether a
+  Reel from a personal-profile Instagram is allowed: both are one word in
+  `metadataFor` (`social/src/buffer.ts`).
+- That Buffer follows GitHub's redirect from a release URL to the file (the
+  byte-upload fallback is there for when it does not).
+- Exact free-plan behaviour of the API key scopes (the docs say a key made
+  before 3 Dec 2026 needs replacing for uploads).
 
 ## One-time setup
 
@@ -142,7 +319,8 @@ from the 3 January batch (2027-W01): if the answer is no, do not queue it.
   follows the same calendar (`expectedBatch`), so it knows which Sundays
   matter and which release to look for: the clips email when it is there, the
   "did not render" email when it is not. The Friday audit adds the latest
-  workflow run's result (`fetchSocialRun`). The Vercel cron needs `CRON_SECRET`
+  workflow run's result (`fetchSocialRun`). Both read the release's
+  `buffer.json` (`fetchBufferStatus`, `describeBuffer`) for the Buffer line. The Vercel cron needs `CRON_SECRET`
   and the audit's Resend settings, which the other crons already use.
 - Rules baked in: never a real registration (the closing card shows a sample
   plate), aggregate figures only, no partner names or offers in any clip or
