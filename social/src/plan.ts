@@ -1,5 +1,5 @@
 import { planWeek, type IsoWeek, type Topic, type WeekPlan, type WeekSlot } from "./calendar";
-import { pickBigNumber } from "./pickers/bigNumber";
+import { pickBigNumber, pickValueNumber } from "./pickers/bigNumber";
 import { pickThisOrThat } from "./pickers/thisOrThat";
 import { pickToolDemo } from "./pickers/toolDemo";
 import { pickColours, pickHowManyLeft, pickRegistrations, pickTheft, pickWrongTurn } from "./pickers/brand";
@@ -37,6 +37,8 @@ export function pickTopic(topic: Topic, occurrence: number, plan: WeekPlan, musi
       return pickValueTable(occurrence, w, music);
     case "worth-after":
       return pickWorthAfter(occurrence, w, music);
+    case "value-number":
+      return pickValueNumber(occurrence, w, music);
     case "used-price-trend":
       return pickUsedPriceTrend(occurrence, w, music);
     case "fail-reasons":

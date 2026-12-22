@@ -18,12 +18,12 @@ import { HOW_MANY_LEFT_MODELS, pickHowManyLeft } from "./pickers/brand";
 import { SAMPLE_CARS } from "@/components/home/sample-cars";
 import motPassRates from "@/data/mot-pass-rates.json";
 import theftStats from "@/data/theft-stats.json";
-import { BIG_NUMBER_IDS, buildBigNumber, pickBigNumber } from "./pickers/bigNumber";
+import { BIG_NUMBER_IDS, VALUE_NUMBER_IDS, buildBigNumber, pickBigNumber, pickValueNumber } from "./pickers/bigNumber";
 import { MIN_GAP, MIN_TESTS, THIS_OR_THAT_PAIRS, pickThisOrThat } from "./pickers/thisOrThat";
 import { TOOL_DEMO_CARS, pickToolDemo } from "./pickers/toolDemo";
 import { timingFor } from "./timing";
 import { FAIL_SUBJECTS, pickFailReasons, pickPassByArea } from "./pickers/mot";
-import { WORTH_AFTER_MODELS, curveFalls, pickUsedPriceTrend, pickWorthAfter, worthAfterSubjects } from "./pickers/sellers";
+import { WORTH_AFTER_MODELS, curveFalls, pickUsedPriceTrend, pickWorthAfter, threeYearRetention, worthAfterSubjects } from "./pickers/sellers";
 
 // Every curated subject exists in the data it is read from (the pickers throw otherwise).
 HOW_MANY_LEFT_MODELS.forEach((_, i) => pickHowManyLeft(i, 0, false));
@@ -102,6 +102,15 @@ for (const id of BIG_NUMBER_IDS) {
   assert.ok(s.title.length <= 90, `big-number ${id}: title too long`);
 }
 BIG_NUMBER_IDS.forEach((_, i) => pickBigNumber(i, 0, false));
+VALUE_NUMBER_IDS.forEach((_, i) => pickValueNumber(i, 0, false));
+assert.ok(VALUE_NUMBER_IDS.length >= 5 && new Set(VALUE_NUMBER_IDS).size === VALUE_NUMBER_IDS.length, "value-number: keeps its own list of valuation stats");
+assert.ok(!BIG_NUMBER_IDS.some((id) => VALUE_NUMBER_IDS.includes(id)), "value-number stats are not also on the brand list");
+// Every valuation stat is the model's own figure: the share kept after three years of a family in threeYearRetention().
+const retention = threeYearRetention();
+assert.equal(buildBigNumber("keeps-value").value, Math.round(retention[0].pct));
+assert.equal(buildBigNumber("worst-value").value, Math.round(retention[retention.length - 1].pct));
+assert.ok(buildBigNumber("runner-up-value").title.includes(retention[1].name));
+for (const id of VALUE_NUMBER_IDS) assert.ok(buildBigNumber(id).value > 0 && buildBigNumber(id).value < 100, `${id}: a share of the new price is between 0 and 100`);
 assert.equal(buildBigNumber("cars-stolen").value, (theftStats.cars.byYear as Record<string, number>)[String(theftStats.year)], "big-number cars-stolen: not the data's figure");
 assert.equal(Math.round(buildBigNumber("most-stolen-multiple").value * 1.56 * 10) / 10, Math.round(theftStats.cars.topByRate[0].per1000 * 10) / 10, "big-number most-stolen-multiple: ratio is off the data");
 assert.ok(buildBigNumber("mot-first-pass").value > 50 && buildBigNumber("mot-first-pass").value < 90);
@@ -111,7 +120,7 @@ for (const [id, closing] of [["ThisOrThat", 470], ["ToolDemo", 470], ["BigNumber
   const t = timingFor(id);
   assert.ok(t.poster > 0 && t.poster < t.frames && t.poster < closing, `${id}: poster frame ${t.poster} is not before the closing card`);
 }
-for (const picked of [pickThisOrThat(0, 0, false), pickToolDemo(0, 0, false), ...BIG_NUMBER_IDS.map((_, i) => pickBigNumber(i, 0, false))]) {
+for (const picked of [pickThisOrThat(0, 0, false), pickToolDemo(0, 0, false), ...BIG_NUMBER_IDS.map((_, i) => pickBigNumber(i, 0, false)), ...VALUE_NUMBER_IDS.map((_, i) => pickValueNumber(i, 0, false))]) {
   const { plate: _plate, ...rest } = picked.props as unknown as Record<string, unknown>;
   const onScreen = JSON.stringify(rest).replace(/"music":(true|false)/, "");
   const text = onScreen.replace(/\b(AB19 CDE|CD21 EFG|GH17 JKL|MN15 PQR|ST20 UVW|XY14 ZAB|C123 XYZ)\b/g, "");
@@ -227,18 +236,24 @@ let w = parseWeekLabel("2026-W45");
 let prev: string[] = [];
 const titlesByTopic = new Map<string, string[]>();
 let seasonWeeks = 0;
+const weekTopics: string[][] = [];
+const weekLooks: string[][] = [];
+const labels: string[] = [];
 for (let i = 0; i < 60; i++) {
   const build = buildWeek(w, false);
   const topics = build.clips.map((c) => c.slot.topic);
   for (let k = 0; k < 3; k++) {
     const t = topics[k];
-    if (t !== "season-due") assert.notEqual(t, prev[k], `${weekLabel(w)}: topic ${t} repeats the previous week`);
+    assert.notEqual(t, prev[k], `${weekLabel(w)}: topic ${t} repeats the previous week in its slot`);
     const list = titlesByTopic.get(t) ?? [];
     list.push(build.clips[k].picked.title);
     titlesByTopic.set(t, list);
     if (t === "season-due") seasonWeeks++;
   }
   prev = topics;
+  weekTopics.push(topics);
+  weekLooks.push(build.clips.map((c) => c.picked.composition));
+  labels.push(weekLabel(w));
   for (const c of build.clips) {
     const props = c.picked.props as { rows?: unknown[]; spotlight?: unknown };
     // Ranked-bar clips at the default position (numbered lists and tiles are taller than a row).
@@ -259,6 +274,34 @@ for (let i = 0; i < 60; i++) {
   }
   w = next(w);
 }
+
+// The shape of the plan from 2027-W01 (the weeks before it are pinned above).
+const from = labels.indexOf("2027-W01");
+const NEW_LOOKS = ["ToolDemo", "BigNumber", "ThisOrThat"];
+const newIn = (looks: string[]) => looks.filter((l) => NEW_LOOKS.includes(l));
+for (let i = from; i < 60; i++) {
+  // A week never has three clips of one look, nor three of the new formats.
+  assert.ok(new Set(weekLooks[i]).size > 1, `${labels[i]}: three clips of one look`);
+  assert.ok(newIn(weekLooks[i]).length <= 2, `${labels[i]}: three new formats in one week`);
+  // No new format two weeks running.
+  if (i > from) for (const l of newIn(weekLooks[i])) assert.ok(!weekLooks[i - 1].includes(l), `${labels[i]}: ${l} is in the previous week too`);
+}
+// Used-price-trend (its data stops early in 2025) at most once in any twelve weeks, and no other topic more than a fixed share.
+for (let i = from; i + 12 <= 60; i++) {
+  const n = weekTopics.slice(i, i + 12).filter((t) => t[1] === "used-price-trend").length;
+  assert.ok(n <= 1, `used-price-trend ${n} times in the twelve weeks from ${labels[i]}`);
+}
+// Tool-demo: the same clip with other cars, eight weeks apart at the least.
+const demoAt = weekTopics.map((t, i) => (t[0] === "tool-demo" ? i : -1)).filter((i) => i >= from);
+assert.ok(demoAt.length >= 3, "tool-demo comes up in 60 weeks");
+demoAt.slice(1).forEach((at, j) => assert.ok(at - demoAt[j] >= 8, `tool-demo in ${labels[demoAt[j]]} and ${labels[at]}: under eight weeks apart`));
+// The first twelve weeks: new formats are about a third of the clips, and the Wednesday slot has one.
+const firstTwelve = weekLooks.slice(from, from + 12).flat();
+const share = firstTwelve.filter((l) => NEW_LOOKS.includes(l)).length / firstTwelve.length;
+assert.ok(share >= 0.28 && share <= 0.4, `new formats are ${Math.round(share * 100)}% of the first twelve weeks' clips`);
+assert.ok(weekTopics.slice(from, from + 12).some((t) => t[1] === "value-number"), "the sellers slot has a new format in the first twelve weeks");
+// The registration-wave clip is one week, not two (the same topic never runs in consecutive weeks of a slot).
+assert.deepEqual(labels.filter((_, i) => weekTopics[i][2] === "season-due"), ["2027-W09", "2027-W36"]);
 assert.ok(seasonWeeks >= 2, "March and September weeks should get the seasonal MOT clip");
 for (const t of ["tool-demo", "big-number", "this-or-that"]) assert.ok((titlesByTopic.get(t)?.length ?? 0) >= 5, `${t} comes up too rarely in 60 weeks`);
 
@@ -274,7 +317,7 @@ for (const [topic, titles] of titlesByTopic) {
 }
 
 // A week in early March gets the seasonal clip
-const march = buildWeek(parseWeekLabel("2027-W10"), false);
+const march = buildWeek(parseWeekLabel("2027-W09"), false);
 assert.equal(march.clips[2].slot.topic, "season-due");
 assert.ok(march.clips[2].picked.title.includes("March"));
 

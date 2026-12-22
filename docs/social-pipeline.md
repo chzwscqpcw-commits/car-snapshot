@@ -340,12 +340,23 @@ Three formats that look unlike the chart clips, so the feeds are not samey:
 - **Big number** (`big-number`, Monday): one stat in giant type for about
   eight seconds (13 s clip). The stat list is `BIG_NUMBER_IDS`; each figure is
   computed from `src/data/`.
+- **Value number** (`value-number`, Wednesday): the same clip on a valuation
+  figure (what a car keeps of its new price after three years, from the
+  valuation model). Its list is `VALUE_NUMBER_IDS`.
 
 The rotations for these start at `ROTATION_CUTOVER` (2027-W01) in
 `social/src/calendar.ts`; W45 to W53 are already rendered and keep the old
 lists, which a test pins. Each composition's length and poster frame are in
 `social/src/timing.ts`. `npm run bonus` (in `social/`) renders one clip of each
 format outside the calendar, with a `captions.json`, for queueing by hand.
+
+What the rotations promise (held by `calendar.test.ts` over 60 weeks): no topic
+follows itself in its slot; a new format is never in two weeks running; no
+week has three clips of one look; `tool-demo` is at least eight weeks apart
+and `used-price-trend` (its figures stop in early 2025) comes once in twelve
+weeks; new formats are about a third of the first twelve weeks. The seasonal
+"MOT due" clip runs one week (the first Monday of March and September). The
+three lists have different lengths on purpose; change one and run the test.
 
 ## Adding a template
 
