@@ -87,6 +87,7 @@ TOOL_DEMO_CARS.forEach((c, i) => {
   assert.equal(props.plate, c.plate);
   assert.ok(SAMPLE_CARS.some((s) => s.plate === props.plate && s.title === props.car.title), "tool-demo: a plate that is not a sample car's");
   assert.equal(props.steps.length, 5);
+  assert.ok(props.steps.every((t) => t.length <= 36), "tool-demo: a step caption that may wrap onto the phone");
   assert.ok(/free/i.test(props.cta), "tool-demo: the closing card must say the site is free");
   assert.ok(props.car.mot.length === props.car.mileage.length, "tool-demo: one odometer reading per MOT");
 });

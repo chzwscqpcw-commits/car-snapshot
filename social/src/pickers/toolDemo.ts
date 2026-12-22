@@ -7,8 +7,6 @@ export const TOOL_DEMO_CARS = SAMPLE_CARS.filter((c) => c.mot.length >= 3 && c.m
 
 export function pickToolDemo(occurrence: number, _weekIndex: number, music: boolean): Picked<ToolDemoProps> {
   const car = nth(TOOL_DEMO_CARS, occurrence);
-  const retests = car.mot.filter((m) => m === "retest").length;
-  const history = `${car.mot.length} MOTs on record${retests ? `, ${retests} failed first time` : ", all first-time passes"}`;
   return {
     composition: "ToolDemo",
     title: "How the free check works",
@@ -36,7 +34,7 @@ export function pickToolDemo(occurrence: number, _weekIndex: number, music: bool
         "1. Type any plate",
         "2. Tap Check. No sign-up",
         "3. MOT status and expiry, at once",
-        `4. Mileage and test history: ${history}`,
+        "4. Mileage and test history too",
         "That's it. Free, every time.",
       ],
     },
