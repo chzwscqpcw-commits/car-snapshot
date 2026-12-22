@@ -202,25 +202,6 @@ const STATS: ReadonlyArray<{ id: string; build: () => Stat }> = [
     },
   },
   {
-    id: "keeps-value",
-    build() {
-      const best = threeYearRetention()[0];
-      return {
-        title: `The ${best.name} keeps about ${Math.round(best.pct)}% of its price after three years`,
-        hook: ["Best at ", { em: "holding its value" }],
-        value: Math.round(best.pct),
-        suffix: "%",
-        label: `of its new price kept by a 3-year-old ${best.name}`,
-        explain: `Model estimate, from ${fmtGbp(best.newPrice, 100)} new. Most cars keep far less.`,
-        caption: `Our valuation model puts a three-year-old ${best.name} at about ${Math.round(best.pct)}% of its new price, the best of the cars we can value. A free valuation takes your plate and mileage.`,
-        tags: ["carvaluation", "usedcars", "depreciation"],
-        source: "Free Plate Check valuation model, calibrated on live used-car listings",
-        sourceDate: "latest calibration",
-        cta: CTA.sellers,
-      };
-    },
-  },
-  {
     id: "electric-share",
     build() {
       const years = registrationData.filter((r) => r.year >= 2015 && r.bev != null);
@@ -238,6 +219,76 @@ const STATS: ReadonlyArray<{ id: string; build: () => Stat }> = [
         tags: ["electriccars", "ev", "newcars"],
         source: "SMMT / DfT VEH0160 new car registrations",
         sourceDate: String(last.year),
+      };
+    },
+  },
+  {
+    id: "morris-minor",
+    build() {
+      const [licensed, sorn] = left("MORRIS|MINOR");
+      return {
+        title: `${fmtInt(licensed + sorn)} Morris Minors are still on record`,
+        hook: [{ em: fmtInt(licensed + sorn) }, " Morris Minors survive"],
+        value: licensed + sorn,
+        label: "Morris Minors still on record",
+        explain: `${fmtInt(licensed)} licensed, ${fmtInt(sorn)} on SORN. Built from 1948.`,
+        caption: `${fmtInt(licensed + sorn)} Morris Minors are still on record in the UK: ${fmtInt(licensed)} licensed and ${fmtInt(sorn)} on SORN. How many of any model are left is in the free check.`,
+        tags: ["howmanyleft", "classiccars", "morrisminor"],
+        source: "DfT VEH0120 / VEH0124 (DVLA licensing data)",
+        sourceDate: "latest quarter",
+      };
+    },
+  },
+];
+
+/** One family's share of its new price kept at three years, from the valuation model, as a stat. */
+function keepsStat(row: { name: string; newPrice: number; pct: number }, rank: string): Stat {
+  const pct = Math.round(row.pct);
+  return {
+    title: `A 3-year-old ${row.name} keeps about ${pct}% of its price`,
+    hook: ["A 3-year-old ", { em: row.name }, " keeps ", { em: `${pct}%` }],
+    value: pct,
+    suffix: "%",
+    label: `of its new price, for a 3-year-old ${row.name}`,
+    explain: `Model estimate, from ${fmtGbp(row.newPrice, 100)} new. ${rank}`,
+    caption: `Our valuation model puts a three-year-old ${row.name} at about ${pct}% of its new price. ${rank} A free valuation takes your plate and mileage.`,
+    tags: ["carvaluation", "usedcars", "depreciation"],
+    source: "Free Plate Check valuation model, calibrated on live used-car listings",
+    sourceDate: "latest calibration",
+    cta: CTA.sellers,
+  };
+}
+
+/** "Ranked 19 of 41 ..." for a family, by the share of its price kept. */
+function rankLine(key: string): string {
+  const all = threeYearRetention();
+  return `Ranked ${all.findIndex((r) => r.key === key) + 1} of ${all.length} cars we can value.`;
+}
+
+function retentionOf(key: string) {
+  const row = threeYearRetention().find((r) => r.key === key);
+  if (!row) throw new Error(`big-number: ${key} has no three-year value in the valuation model`);
+  return row;
+}
+
+/** The sellers' stats: what a car keeps of its new price after three years, from the valuation model. */
+const VALUE_STATS: ReadonlyArray<{ id: string; build: () => Stat }> = [
+  {
+    id: "keeps-value",
+    build() {
+      const best = threeYearRetention()[0];
+      return {
+        title: `The ${best.name} keeps about ${Math.round(best.pct)}% of its price after three years`,
+        hook: ["Best at ", { em: "holding its value" }],
+        value: Math.round(best.pct),
+        suffix: "%",
+        label: `of its new price kept by a 3-year-old ${best.name}`,
+        explain: `Model estimate, from ${fmtGbp(best.newPrice, 100)} new. Most cars keep far less.`,
+        caption: `Our valuation model puts a three-year-old ${best.name} at about ${Math.round(best.pct)}% of its new price, the best of the cars we can value. A free valuation takes your plate and mileage.`,
+        tags: ["carvaluation", "usedcars", "depreciation"],
+        source: "Free Plate Check valuation model, calibrated on live used-car listings",
+        sourceDate: "latest calibration",
+        cta: CTA.sellers,
       };
     },
   },
@@ -262,35 +313,52 @@ const STATS: ReadonlyArray<{ id: string; build: () => Stat }> = [
     },
   },
   {
-    id: "morris-minor",
+    id: "typical-value",
     build() {
-      const [licensed, sorn] = left("MORRIS|MINOR");
+      const pcts = threeYearRetention().map((r) => r.pct).sort((a, b) => a - b);
+      const median = Math.round(pcts[Math.floor(pcts.length / 2)]);
       return {
-        title: `${fmtInt(licensed + sorn)} Morris Minors are still on record`,
-        hook: [{ em: fmtInt(licensed + sorn) }, " Morris Minors survive"],
-        value: licensed + sorn,
-        label: "Morris Minors still on record",
-        explain: `${fmtInt(licensed)} licensed, ${fmtInt(sorn)} on SORN. Built from 1948.`,
-        caption: `${fmtInt(licensed + sorn)} Morris Minors are still on record in the UK: ${fmtInt(licensed)} licensed and ${fmtInt(sorn)} on SORN. How many of any model are left is in the free check.`,
-        tags: ["howmanyleft", "classiccars", "morrisminor"],
-        source: "DfT VEH0120 / VEH0124 (DVLA licensing data)",
-        sourceDate: "latest quarter",
+        title: `The typical car keeps about ${median}% of its price after three years`,
+        hook: ["After three years, the typical car keeps ", { em: `${median}%` }],
+        value: median,
+        suffix: "%",
+        label: "of its new price, for a typical 3-year-old car",
+        explain: `Model estimate: the middle of the ${pcts.length} car families we can value. The best keep far more.`,
+        caption: `Our valuation model puts the typical three-year-old car at about ${median}% of its new price, the middle of the ${pcts.length} families we can value. A free valuation takes your plate and mileage.`,
+        tags: ["carvaluation", "usedcars", "depreciation"],
+        source: "Free Plate Check valuation model, calibrated on live used-car listings",
+        sourceDate: "latest calibration",
+        cta: CTA.sellers,
       };
     },
   },
+  { id: "runner-up-value", build: () => keepsStat(threeYearRetention()[1], "Second best of the cars we can value.") },
+  { id: "golf-value", build: () => keepsStat(retentionOf("VOLKSWAGEN|GOLF"), rankLine("VOLKSWAGEN|GOLF")) },
+  { id: "qashqai-value", build: () => keepsStat(retentionOf("NISSAN|QASHQAI"), rankLine("NISSAN|QASHQAI")) },
 ];
 
 /** The ids the calendar walks, for the test. */
 export const BIG_NUMBER_IDS: readonly string[] = STATS.map((s) => s.id);
 
+/** The ids of the sellers' number clip, for the test. */
+export const VALUE_NUMBER_IDS: readonly string[] = VALUE_STATS.map((s) => s.id);
+
 export function buildBigNumber(id: string): Stat {
-  const stat = STATS.find((s) => s.id === id);
+  const stat = [...STATS, ...VALUE_STATS].find((s) => s.id === id);
   if (!stat) throw new Error(`big-number: no stat called ${id}`);
   return stat.build();
 }
 
 export function pickBigNumber(occurrence: number, weekIndex: number, music: boolean): Picked<BigNumberProps> {
-  const id = nth(BIG_NUMBER_IDS, occurrence);
+  return pickStat(nth(BIG_NUMBER_IDS, occurrence), EYEBROW.brand, CTA.brand, weekIndex, music);
+}
+
+/** The sellers' Wednesday number: the same clip, on a valuation stat. */
+export function pickValueNumber(occurrence: number, weekIndex: number, music: boolean): Picked<BigNumberProps> {
+  return pickStat(nth(VALUE_NUMBER_IDS, occurrence), EYEBROW.sellers, CTA.sellers, weekIndex, music);
+}
+
+function pickStat(id: string, eyebrow: string, defaultCta: string, weekIndex: number, music: boolean): Picked<BigNumberProps> {
   const s = buildBigNumber(id);
   return {
     composition: "BigNumber",
@@ -301,9 +369,9 @@ export function pickBigNumber(occurrence: number, weekIndex: number, music: bool
     sourceDate: s.sourceDate,
     props: {
       hook: s.hook,
-      eyebrow: EYEBROW.brand,
+      eyebrow,
       source: `Source: ${s.source}${/^\d{4}$/.test(s.sourceDate) ? ` · ${s.sourceDate}` : ""}`,
-      cta: s.cta ?? CTA.brand,
+      cta: s.cta ?? defaultCta,
       plate: samplePlate(weekIndex),
       music,
       value: s.value,

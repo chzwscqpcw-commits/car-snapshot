@@ -13,14 +13,14 @@
  * models one per appearance and repeats nothing until the list is exhausted
  * (the lists are long enough for well over a year of weeks).
  *
- * The MOT slot has a seasonal override: in the first weeks of March and
+ * The MOT slot has a seasonal override: in the first week of March and of
  * September, the registration waves, the clip is "your MOT may be due".
  */
 
 export type Audience = "brand" | "sellers" | "mot";
 
 export type BrandTopic = "theft" | "how-many-left" | "colours" | "registrations" | "wrong-turn" | "tool-demo" | "big-number";
-export type SellersTopic = "value-table" | "worth-after" | "used-price-trend";
+export type SellersTopic = "value-table" | "worth-after" | "used-price-trend" | "value-number";
 export type MotTopic = "fail-reasons" | "pass-by-area" | "pass-by-model" | "season-due" | "this-or-that";
 export type Topic = BrandTopic | SellersTopic | MotTopic;
 
@@ -28,35 +28,43 @@ export type Topic = BrandTopic | SellersTopic | MotTopic;
 export const SERIES_START = { year: 2026, week: 45 } as const;
 
 /**
- * The brand and MOT rotations the first nine weeks (2026-W45 to W53) ran on. Those clips
+ * The rotations the first nine weeks (2026-W45 to W53) ran on. Those clips
  * are rendered and queued, so these lists stay exactly as they were: a
  * re-render of any of those weeks must give the same three clips.
  */
 const LEGACY_BRAND: readonly BrandTopic[] = ["theft", "how-many-left", "colours", "registrations", "theft", "how-many-left", "wrong-turn"];
+const LEGACY_SELLERS: readonly SellersTopic[] = ["value-table", "worth-after", "used-price-trend", "worth-after"];
 const LEGACY_MOT: readonly MotTopic[] = ["fail-reasons", "pass-by-area", "pass-by-model"];
 
 /**
  * From 2027-W01 (the batch after the first nine weeks) the rotations carry
- * the three newer formats: "tool-demo" (the phone mock) and "big-number"
- * (one stat in giant type) on Mondays, "this-or-that" (the guessing game) on
- * Fridays. Each list starts at its first entry in 2027-W01 and no topic
- * follows itself, the wrap-around included.
+ * the newer formats: "tool-demo" (the phone mock) and "big-number" (one stat
+ * in giant type) on Mondays, "value-number" (the same clip on a valuation
+ * figure) on Wednesdays, "this-or-that" (the guessing game) on Fridays.
+ * Each list starts at its first entry in 2027-W01, and the three lists have
+ * different lengths on purpose, so the weeks they line up in keep changing.
+ * What the lists guarantee, and calendar.test.ts holds them to over 60 weeks:
+ *   - no topic follows itself in its slot, the wrap-around included;
+ *   - a new format (tool-demo, big-number, this-or-that) is never in two
+ *     weeks running, and a week has at most two clips of one look;
+ *   - tool-demo, the same clip with different cars, comes at least eight
+ *     weeks apart (the brand list is 16 long, with it at 0 and 8);
+ *   - used-price-trend, whose figures stop early in 2025, comes once in
+ *     twelve weeks (the sellers list is 12 long and has it once);
+ *   - about a third of the first twelve weeks' clips are new formats.
  */
 export const BRAND_TOPICS: readonly BrandTopic[] = [
-  "tool-demo",
-  "theft",
-  "big-number",
-  "how-many-left",
-  "colours",
-  "tool-demo",
-  "registrations",
-  "theft",
-  "big-number",
-  "how-many-left",
-  "wrong-turn",
+  "tool-demo", "theft", "how-many-left", "big-number", "colours", "registrations", "theft", "how-many-left",
+  "tool-demo", "colours", "wrong-turn", "big-number", "theft", "how-many-left", "registrations", "colours",
 ];
-export const SELLERS_TOPICS: readonly SellersTopic[] = ["value-table", "worth-after", "used-price-trend", "worth-after"];
-export const MOT_TOPICS: readonly MotTopic[] = ["fail-reasons", "this-or-that", "pass-by-area", "pass-by-model", "this-or-that"];
+export const SELLERS_TOPICS: readonly SellersTopic[] = [
+  "worth-after", "value-number", "value-table", "worth-after", "used-price-trend", "value-number",
+  "worth-after", "value-table", "worth-after", "value-number", "worth-after", "value-table",
+];
+export const MOT_TOPICS: readonly MotTopic[] = [
+  "fail-reasons", "pass-by-area", "this-or-that", "pass-by-model", "this-or-that", "fail-reasons",
+  "pass-by-area", "this-or-that", "pass-by-model", "fail-reasons", "this-or-that", "pass-by-area",
+];
 
 /** The first week that uses BRAND_TOPICS / SELLERS_TOPICS / MOT_TOPICS rather than the legacy lists. */
 export const ROTATION_CUTOVER = { year: 2027, week: 1 } as const;
@@ -139,9 +147,10 @@ function isoDate(d: Date): string {
 export function isSeasonWeek(monday: Date): boolean {
   const month = monday.getUTCMonth(); // 0 = January
   const day = monday.getUTCDate();
-  // The first two Mondays of March and September: the registration waves,
-  // when the most cars have an MOT due.
-  return (month === 2 || month === 8) && day <= 14;
+  // The first Monday of March and of September: the registration waves,
+  // when the most cars have an MOT due. One week only: the clip is the same
+  // one both times, and a topic never runs in two weeks together.
+  return (month === 2 || month === 8) && day <= 7;
 }
 
 /** The topics of a week, without occurrence counts. */
@@ -150,9 +159,8 @@ function topicsFor(index: number, monday: Date): [BrandTopic, SellersTopic, MotT
   const cutover = weekDiff(SERIES_START, ROTATION_CUTOVER);
   const legacy = n < cutover;
   const k = legacy ? n : n - cutover;
-  const [brand, mot] = legacy ? [LEGACY_BRAND, LEGACY_MOT] : [BRAND_TOPICS, MOT_TOPICS];
-  // The sellers list never changed, so it keeps counting from the series start.
-  return [brand[k % brand.length], SELLERS_TOPICS[n % SELLERS_TOPICS.length], isSeasonWeek(monday) ? "season-due" : mot[k % mot.length]];
+  const [brand, sellers, mot] = legacy ? [LEGACY_BRAND, LEGACY_SELLERS, LEGACY_MOT] : [BRAND_TOPICS, SELLERS_TOPICS, MOT_TOPICS];
+  return [brand[k % brand.length], sellers[k % sellers.length], isSeasonWeek(monday) ? "season-due" : mot[k % mot.length]];
 }
 
 /**
