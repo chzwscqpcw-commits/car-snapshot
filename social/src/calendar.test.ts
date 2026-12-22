@@ -11,26 +11,142 @@ import { batchWeeks, isBatchStart, isoWeekOf, isoWeekMonday, nextWeek as next, p
 import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { captionsFile } from "./captions";
+import { MIN_ROW_HEIGHT, SPOTLIGHT_BARS, barRowHeight } from "./compositions/layout";
 import { outBase } from "./outdir";
 import { buildWeek } from "./plan";
 import { HOW_MANY_LEFT_MODELS, pickHowManyLeft } from "./pickers/brand";
-import { FAIL_SUBJECTS, pickFailReasons } from "./pickers/mot";
-import { WORTH_AFTER_MODELS, curveFalls, pickWorthAfter, worthAfterSubjects } from "./pickers/sellers";
+import { SAMPLE_CARS } from "@/components/home/sample-cars";
+import motPassRates from "@/data/mot-pass-rates.json";
+import theftStats from "@/data/theft-stats.json";
+import { BIG_NUMBER_IDS, buildBigNumber, pickBigNumber } from "./pickers/bigNumber";
+import { MIN_GAP, MIN_TESTS, THIS_OR_THAT_PAIRS, pickThisOrThat } from "./pickers/thisOrThat";
+import { TOOL_DEMO_CARS, pickToolDemo } from "./pickers/toolDemo";
+import { timingFor } from "./timing";
+import { FAIL_SUBJECTS, pickFailReasons, pickPassByArea } from "./pickers/mot";
+import { WORTH_AFTER_MODELS, curveFalls, pickUsedPriceTrend, pickWorthAfter, worthAfterSubjects } from "./pickers/sellers";
 
 // Every curated subject exists in the data it is read from (the pickers throw otherwise).
 HOW_MANY_LEFT_MODELS.forEach((_, i) => pickHowManyLeft(i, 0, false));
 FAIL_SUBJECTS.forEach((_, i) => pickFailReasons(i, 0, false));
 WORTH_AFTER_MODELS.forEach((_, i) => pickWorthAfter(i, 0, false));
-// A worth-after clip never shows an older car worth more than a younger one
-// (Corsa, Clio, Juke, Leon and Sandero did in Nov 2026; they are skipped).
+// A worth-after clip never shows an older car worth more than a younger one.
+// The rule is tested on made-up curves, because which real families rise
+// changes with the data.
+const curve = (...values: number[]) => ({ newPrice: 20000, points: values.map((value) => ({ value })) });
+assert.ok(curveFalls(curve(15000, 9000, 7000, 5000)));
+assert.ok(!curveFalls(curve(15000, 7000, 9000, 5000)), "a five-year-old worth more than a three-year-old");
+assert.ok(!curveFalls(curve(21000, 9000, 7000, 5000)), "a one-year-old worth more than new");
+assert.ok(!curveFalls(curve(15000, 9000, 9000, 5000)), "a flat step");
+const fakes: Record<string, ReturnType<typeof curve> | null> = {
+  falls: curve(15000, 9000),
+  rises: curve(9000, 15000),
+  unpriced: null,
+  "falls-too": curve(12000, 8000),
+};
+assert.deepEqual(worthAfterSubjects(Object.keys(fakes), (k) => fakes[k]), ["falls", "falls-too"], "rising and unpriced families are dropped, the order kept");
+// And on today's data: every subject a clip can be made from falls.
 const subjects = worthAfterSubjects();
-assert.ok(subjects.length >= 25 && subjects.length < WORTH_AFTER_MODELS.length, "the subject list keeps most families and drops the rising ones");
-assert.ok(!subjects.includes("VAUXHALL|CORSA"), "a family whose curve rises is not a subject");
+assert.ok(subjects.length >= 25, "the subject list keeps most families");
 for (let i = 0; i < subjects.length; i++) {
   const { newPrice, points } = pickWorthAfter(i, 0, false).props;
   assert.ok(curveFalls({ newPrice, points }), `worth-after #${i}: the curve must fall with age`);
 }
-assert.ok(subjects.indexOf("FORD|FIESTA") === 1 && subjects.indexOf("VOLKSWAGEN|GOLF") === 0, "the families already posted keep their places");
+assert.deepEqual(WORTH_AFTER_MODELS.slice(0, 3), ["VOLKSWAGEN|GOLF", "FORD|FIESTA", "NISSAN|QASHQAI"], "the families already posted keep their places");
+
+// This or that: every model in every pair exists in the MOT data with enough
+// tests, every pair has a gap worth guessing, none repeats, and the answer is
+// the lower pass rate, on side A about as often as on side B.
+const PASS_RATES = motPassRates as unknown as Record<string, [number, number]>;
+const seenPairs = new Set<string>();
+for (const [worse, better] of THIS_OR_THAT_PAIRS) {
+  for (const key of [worse, better]) {
+    assert.ok(PASS_RATES[key], `this-or-that: ${key} is not in src/data/mot-pass-rates.json`);
+    assert.ok(PASS_RATES[key][0] >= MIN_TESTS, `this-or-that: ${key} has only ${PASS_RATES[key][0]} tests`);
+  }
+  assert.ok(PASS_RATES[better][1] - PASS_RATES[worse][1] >= MIN_GAP, `this-or-that: ${worse} v ${better} is under ${MIN_GAP} points apart`);
+  const id = [worse, better].sort().join(" v ");
+  assert.ok(!seenPairs.has(id), `this-or-that: ${id} is listed twice`);
+  seenPairs.add(id);
+}
+assert.ok(THIS_OR_THAT_PAIRS.length >= 24 && THIS_OR_THAT_PAIRS.length % 2 === 1, "an odd number of pairs, so a repeat swaps sides");
+let aAnswers = 0;
+for (let i = 0; i < THIS_OR_THAT_PAIRS.length; i++) {
+  const { a, b, failsMore } = pickThisOrThat(i, 0, false).props;
+  assert.ok(failsMore === "a" ? a.pass < b.pass : b.pass < a.pass, `this-or-that #${i}: the answer is not the lower pass rate`);
+  assert.ok(Math.abs(a.fail + a.pass - 100) < 0.11 && Math.abs(b.fail + b.pass - 100) < 0.11, `this-or-that #${i}: fail is not 100 − pass`);
+  if (failsMore === "a") aAnswers++;
+}
+assert.ok(aAnswers >= 10 && aAnswers <= THIS_OR_THAT_PAIRS.length - 10, `this-or-that: the answer is A ${aAnswers} times in ${THIS_OR_THAT_PAIRS.length}`);
+assert.equal(pickThisOrThat(0, 0, false).props.failsMore, "a");
+assert.equal(pickThisOrThat(THIS_OR_THAT_PAIRS.length, 0, false).props.failsMore, "b", "a pair that comes round again has its sides swapped");
+
+// Tool demo: only the site's invented example cars, typed on a phone, with the site said to be free.
+assert.ok(TOOL_DEMO_CARS.length >= 3, "tool-demo: needs a few example cars");
+TOOL_DEMO_CARS.forEach((c, i) => {
+  const { props } = pickToolDemo(i, 0, false);
+  assert.equal(props.plate, c.plate);
+  assert.ok(SAMPLE_CARS.some((s) => s.plate === props.plate && s.title === props.car.title), "tool-demo: a plate that is not a sample car's");
+  assert.equal(props.steps.length, 5);
+  assert.ok(props.steps.every((t) => t.length <= 36), "tool-demo: a step caption that may wrap onto the phone");
+  assert.ok(/free/i.test(props.cta), "tool-demo: the closing card must say the site is free");
+  assert.ok(props.car.mot.length === props.car.mileage.length, "tool-demo: one odometer reading per MOT");
+});
+
+// Big number: every stat builds from the data and agrees with it.
+assert.ok(BIG_NUMBER_IDS.length >= 10, "big-number: keeps a long list of stats");
+assert.equal(new Set(BIG_NUMBER_IDS).size, BIG_NUMBER_IDS.length);
+for (const id of BIG_NUMBER_IDS) {
+  const s = buildBigNumber(id);
+  assert.ok(Number.isFinite(s.value) && s.value > 0, `big-number ${id}: bad value ${s.value}`);
+  assert.ok(s.label.length > 0 && s.explain.length > 0 && s.source.length > 0, `big-number ${id}: missing words`);
+  assert.ok(s.title.length <= 90, `big-number ${id}: title too long`);
+}
+BIG_NUMBER_IDS.forEach((_, i) => pickBigNumber(i, 0, false));
+assert.equal(buildBigNumber("cars-stolen").value, (theftStats.cars.byYear as Record<string, number>)[String(theftStats.year)], "big-number cars-stolen: not the data's figure");
+assert.equal(Math.round(buildBigNumber("most-stolen-multiple").value * 1.56 * 10) / 10, Math.round(theftStats.cars.topByRate[0].per1000 * 10) / 10, "big-number most-stolen-multiple: ratio is off the data");
+assert.ok(buildBigNumber("mot-first-pass").value > 50 && buildBigNumber("mot-first-pass").value < 90);
+
+// New formats: a poster inside the clip and before its closing card, and no plate, partner or price on screen.
+for (const [id, closing] of [["ThisOrThat", 470], ["ToolDemo", 470], ["BigNumber", 276]] as const) {
+  const t = timingFor(id);
+  assert.ok(t.poster > 0 && t.poster < t.frames && t.poster < closing, `${id}: poster frame ${t.poster} is not before the closing card`);
+}
+for (const picked of [pickThisOrThat(0, 0, false), pickToolDemo(0, 0, false), ...BIG_NUMBER_IDS.map((_, i) => pickBigNumber(i, 0, false))]) {
+  const { plate: _plate, ...rest } = picked.props as unknown as Record<string, unknown>;
+  const onScreen = JSON.stringify(rest).replace(/"music":(true|false)/, "");
+  const text = onScreen.replace(/\b(AB19 CDE|CD21 EFG|GH17 JKL|MN15 PQR|ST20 UVW|XY14 ZAB|C123 XYZ)\b/g, "");
+  assert.ok(!/\b[A-Z]{2}\d{2}\s?[A-Z]{3}\b|\b[A-Z]\d{1,3}\s?[A-Z]{3}\b/.test(text), `${picked.composition}: a registration-shaped token on screen`);
+  assert.ok(!/carvertical|webuyanycar|wbac|bookmygarage|clickmechanic|warrantywise|fixter|awin|everflow|rakuten|confused/i.test(text), `${picked.composition}: a partner is named on screen`);
+}
+
+// The nine weeks already rendered keep their topics, whatever the rotations become.
+const queued = ["2026-W45", "2026-W46", "2026-W47", "2026-W48", "2026-W49", "2026-W50", "2026-W51", "2026-W52", "2026-W53"].map((l) => planWeek(parseWeekLabel(l)).slots.map((s) => `${s.topic}#${s.occurrence}`).join(" "));
+assert.deepEqual(queued, [
+  "theft#0 value-table#0 fail-reasons#0",
+  "how-many-left#0 worth-after#0 pass-by-area#0",
+  "colours#0 used-price-trend#0 pass-by-model#0",
+  "registrations#0 worth-after#1 fail-reasons#1",
+  "theft#1 value-table#1 pass-by-area#1",
+  "how-many-left#1 worth-after#2 pass-by-model#1",
+  "wrong-turn#0 used-price-trend#1 fail-reasons#2",
+  "theft#2 worth-after#3 pass-by-area#2",
+  "how-many-left#2 value-table#2 pass-by-model#2",
+]);
+assert.equal(planWeek(parseWeekLabel("2027-W01")).slots[0].topic, "tool-demo", "the new rotations open with the phone demo");
+
+// The price index can be a long way behind, so the clip dates itself
+// everywhere and never describes the market as it is now.
+const trend = pickUsedPriceTrend(0, 0, false);
+const asOfYear = trend.sourceDate.slice(-4);
+for (const text of [trend.title, trend.caption, trend.props.hook.map((h) => (typeof h === "string" ? h : h.em)).join(""), trend.props.outro]) {
+  assert.ok(text.includes(asOfYear), `used-price-trend: undated: ${text}`);
+  assert.ok(!/drifting|where they are now|still |has been/i.test(text), `used-price-trend: reads as current: ${text}`);
+}
+
+// Rows of bars must have room. The town clip has the least, under its big number.
+const town = pickPassByArea(2, 0, false).props;
+assert.ok(town.spotlight, "occurrence 2 is a town");
+assert.ok(barRowHeight(town.rows.length, SPOTLIGHT_BARS.top, SPOTLIGHT_BARS.reserve) >= MIN_ROW_HEIGHT, "town clip: rows would overlap");
 
 // ISO week arithmetic
 assert.equal(weekLabel(isoWeekOf(new Date("2026-11-01T12:00:00Z"))), "2026-W44");
@@ -123,6 +239,13 @@ for (let i = 0; i < 60; i++) {
     if (t === "season-due") seasonWeeks++;
   }
   prev = topics;
+  for (const c of build.clips) {
+    const props = c.picked.props as { rows?: unknown[]; spotlight?: unknown };
+    // Ranked-bar clips at the default position (numbered lists and tiles are taller than a row).
+    if (["Theft", "Colours", "ValueTable", "PassByModel"].includes(c.picked.composition) && props.rows) {
+      assert.ok(barRowHeight(props.rows.length, 700) >= MIN_ROW_HEIGHT, `${c.id}: ${props.rows.length} rows would overlap`);
+    }
+  }
   const captions = captionsFile(build);
   for (const c of captions.clips) {
     const text = `${c.title} ${c.headline} ${c.caption}`;
@@ -137,6 +260,7 @@ for (let i = 0; i < 60; i++) {
   w = next(w);
 }
 assert.ok(seasonWeeks >= 2, "March and September weeks should get the seasonal MOT clip");
+for (const t of ["tool-demo", "big-number", "this-or-that"]) assert.ok((titlesByTopic.get(t)?.length ?? 0) >= 5, `${t} comes up too rarely in 60 weeks`);
 
 // Each topic walks its whole list of subjects before any repeats: the first
 // `distinct` titles of a topic are all different.
@@ -145,7 +269,7 @@ for (const [topic, titles] of titlesByTopic) {
   const distinct = new Set(titles).size;
   const first = titles.slice(0, distinct);
   assert.equal(new Set(first).size, distinct, `${topic} repeats a subject before its list is exhausted: ${first.join(" / ")}`);
-  const minDistinct = ["season-due", "wrong-turn", "used-price-trend"].includes(topic) ? 1 : ["value-table", "colours"].includes(topic) ? 2 : 3;
+  const minDistinct = ["season-due", "wrong-turn", "used-price-trend", "tool-demo"].includes(topic) ? 1 : ["value-table", "colours"].includes(topic) ? 2 : 3;
   assert.ok(distinct >= minDistinct, `${topic} has only ${distinct} distinct clips in 60 weeks`);
 }
 

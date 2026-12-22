@@ -2,6 +2,7 @@ import React from "react";
 import { BigNumber } from "../brand/charts";
 import { T } from "../brand/theme";
 import type { PassByAreaProps } from "../props";
+import { SPOTLIGHT_BARS } from "./layout";
 import { BEAT, Clip, RankedBars } from "./shared";
 
 export const PassByArea: React.FC<PassByAreaProps> = (p) => {
@@ -11,7 +12,7 @@ export const PassByArea: React.FC<PassByAreaProps> = (p) => {
     return (
       <Clip p={p} intro={p.intro} outro={undefined}>
         <BigNumber value={s.passRate} format={(n) => `${n.toFixed(1)}%`} top={690} startFrame={BEAT.data} label={`pass first time in ${s.name} · UK ${p.national.toFixed(1)}%`} size={200} color={up ? T.good : T.warn} />
-        <RankedBars rows={p.rows} top={1050} colour={(_, i) => (i === 0 ? T.risk : T.warn)} rankFrom={1} />
+        <RankedBars rows={p.rows} top={SPOTLIGHT_BARS.top} reserve={SPOTLIGHT_BARS.reserve} colour={(_, i) => (i === 0 ? T.risk : T.warn)} rankFrom={1} />
       </Clip>
     );
   }

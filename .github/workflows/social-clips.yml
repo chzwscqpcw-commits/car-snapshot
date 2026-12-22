@@ -9,7 +9,11 @@ name: Social Clips
 # the founder can queue the whole batch in Buffer in half an hour. If the
 # release is not there the same cron says so (a failed render used to be
 # silent), and the Friday audit shows the latest run's result and the same
-# clips section. Nothing here posts to a social network.
+# clips section. Nothing here posts to a social network directly. The last
+# step can hand the batch to Buffer (see "Send the batch to Buffer"): drafts
+# by default, scheduled posts once the founder has checked one; with no
+# BUFFER_API_KEY secret it does nothing, and whatever it does, it never fails
+# the run (the release is published before it starts).
 #
 # Why batches of three: Buffer's free plan queues ten posts per channel, and
 # three weeks is nine, queued on a Sunday when the previous batch has all
@@ -32,6 +36,16 @@ on:
     inputs:
       week:
         description: 'First ISO week of the batch to render, e.g. 2026-W48 (default: the week starting next Monday, only if it opens a batch)'
+        required: false
+        type: string
+      buffer_mode:
+        description: 'What to send to Buffer: drafts (safe), schedule (each clip at its 18:00 London slot), queue (Buffer adds them to its queue), or off. Default: the repository variable BUFFER_MODE, else drafts. Needs the BUFFER_API_KEY secret.'
+        required: false
+        type: choice
+        default: default
+        options: [default, drafts, schedule, queue, off]
+      buffer_from:
+        description: 'Send to Buffer only the clips dated on or after this date (YYYY-MM-DD, or today). For a batch that has already part gone out. Empty = every clip.'
         required: false
         type: string
 
@@ -155,6 +169,46 @@ jobs:
               social/out/current/*.mp4 social/out/current/*.png social/out/current/captions.json
           fi
 
+      # Hand the batch to Buffer so the founder reviews a queue instead of
+      # dragging in nine files. Runs after the release is published and never
+      # fails the run: continue-on-error, the CLI's own --soft (exit 0 on any
+      # Buffer error), and buffer.json uploaded to the release whatever
+      # happened, so the Sunday email and the Friday audit can say whether the
+      # batch was sent. No BUFFER_API_KEY secret = a quiet skip. Mode: the
+      # dispatch input, else the repository variable BUFFER_MODE, else drafts
+      # (nothing publishes until the founder has checked a real post).
+      # The key is only ever in this step's environment; the CLI never prints
+      # it, a channel, a post or an account name (docs/social-pipeline.md).
+      - name: Send the batch to Buffer
+        id: buffer
+        if: steps.decide.outputs.batch == 'true'
+        continue-on-error: true
+        timeout-minutes: 20
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_ORGANIZATION_ID: ${{ vars.BUFFER_ORGANIZATION_ID }}
+          INPUT_MODE: ${{ inputs.buffer_mode }}
+          INPUT_FROM: ${{ inputs.buffer_from }}
+          VAR_MODE: ${{ vars.BUFFER_MODE }}
+          WEEK: ${{ steps.render_check.outputs.week }}
+        run: |
+          MODE="$INPUT_MODE"
+          if [ -z "$MODE" ] || [ "$MODE" = "default" ]; then MODE="${VAR_MODE:-drafts}"; fi
+          case "$MODE" in
+            drafts) FLAGS="--drafts" ;;
+            schedule) FLAGS="" ;;
+            queue) FLAGS="--queue" ;;
+            off) FLAGS="--mode off" ;;
+            *) echo "::warning::BUFFER_MODE '$MODE' is not drafts, schedule, queue or off; using drafts"; MODE=drafts; FLAGS="--drafts" ;;
+          esac
+          echo "mode=$MODE" >> $GITHUB_OUTPUT
+          if [ -n "$INPUT_FROM" ]; then FLAGS="$FLAGS --from $INPUT_FROM"; fi
+          npm --prefix social run --silent buffer -- --week "$WEEK" --dir social/out/current --record social/out/current/buffer.json --soft $FLAGS || echo "::warning::the Buffer step stopped unexpectedly; the release is published"
+          if [ -f social/out/current/buffer.json ]; then
+            gh release upload "social-$WEEK" --clobber social/out/current/buffer.json || echo "::warning::could not attach buffer.json to the release"
+          fi
+
       - name: Summary
         if: always()
         run: |
@@ -171,6 +225,14 @@ jobs:
             " >> $GITHUB_STEP_SUMMARY
             echo "" >> $GITHUB_STEP_SUMMARY
             echo "Release: https://github.com/${{ github.repository }}/releases/tag/social-${{ steps.render_check.outputs.week }}" >> $GITHUB_STEP_SUMMARY
+            if [ -f social/out/current/buffer.json ]; then
+              echo "" >> $GITHUB_STEP_SUMMARY
+              node -e "
+                const b = require('./social/out/current/buffer.json');
+                const c = b.counts;
+                console.log('Buffer (' + b.mode + '): **' + b.status + '** — ' + c.created + ' created, ' + c.exists + ' already there, ' + c.failed + ' failed, ' + c.skipped + ' skipped.' + (b.reason ? ' ' + b.reason + '.' : ''));
+              " >> $GITHUB_STEP_SUMMARY
+            fi
           else
             echo "❌ The render did not produce captions.json — check the render step." >> $GITHUB_STEP_SUMMARY
           fi

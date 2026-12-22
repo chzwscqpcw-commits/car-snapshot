@@ -11,6 +11,7 @@
  * utm_source=tiktok|instagram|facebook, and what those sessions went on to do.
  */
 
+import type { BufferRecord } from "../../social/src/buffer";
 import { batchWeeks, isBatchStart, upcomingWeek, weekLabel } from "../../social/src/calendar";
 
 export const SOCIAL_REPO = "chzwscqpcw-commits/car-snapshot";
@@ -36,6 +37,14 @@ export interface SocialClip {
   download: string | null;
 }
 
+/**
+ * What the Saturday job did with Buffer: the `buffer.json` the workflow's last
+ * step attaches to the release (social/src/buffer.ts writes it: services,
+ * files, times and outcomes, no ids). "none" = the release has no such file:
+ * it predates the step, or the step never got as far as writing it.
+ */
+export type BufferStatus = { kind: "none" } | { kind: "record"; record: BufferRecord };
+
 export interface SocialClipsData {
   /** The first week on the release. */
   week: string;
@@ -46,6 +55,8 @@ export interface SocialClipsData {
   publishedAt: string;
   schedule: string;
   clips: SocialClip[];
+  /** Whether the batch was sent to Buffer. */
+  buffer: BufferStatus;
 }
 
 export type SocialClipsResult = { ok: true; data: SocialClipsData } | { ok: false; note: string };
@@ -83,7 +94,7 @@ export function latestSocialRelease(releases: Release[]): Release | null {
 }
 
 /** Join a release's assets to its captions.json. */
-export function clipsFromRelease(release: Release, captions: CaptionsFile): SocialClipsData {
+export function clipsFromRelease(release: Release, captions: CaptionsFile, buffer: BufferStatus = { kind: "none" }): SocialClipsData {
   const byName = new Map(release.assets.map((a) => [a.name, a.browser_download_url]));
   return {
     week: captions.week,
@@ -92,6 +103,7 @@ export function clipsFromRelease(release: Release, captions: CaptionsFile): Soci
     releaseUrl: release.html_url,
     publishedAt: (release.published_at ?? release.created_at).slice(0, 10),
     schedule: captions.schedule,
+    buffer,
     clips: captions.clips.map((c) => ({
       week: c.week ?? captions.week,
       file: c.file,
@@ -132,10 +144,74 @@ export async function fetchSocialClips(fetchImpl: Fetch = fetch, repo = SOCIAL_R
     if (!captionsAsset) return { ok: false, note: `${release.tag_name} has no captions.json` };
     const cap = await fetchImpl(captionsAsset.browser_download_url, { signal: AbortSignal.timeout(8000) });
     if (!cap.ok) return { ok: false, note: `captions.json on ${release.tag_name} answered ${cap.status}` };
-    return { ok: true, data: clipsFromRelease(release, (await cap.json()) as CaptionsFile) };
+    const captions = (await cap.json()) as CaptionsFile;
+    return { ok: true, data: clipsFromRelease(release, captions, await fetchBufferStatus(fetchImpl, release)) };
   } catch (err) {
     return { ok: false, note: `clips unavailable (${err instanceof Error ? err.message : String(err)})` };
   }
+}
+
+/** The release's buffer.json, or "none": fail-soft like everything else here (a missing or unreadable file is one quiet line). */
+export async function fetchBufferStatus(fetchImpl: Fetch, release: Release): Promise<BufferStatus> {
+  const asset = release.assets.find((a) => a.name === "buffer.json");
+  if (!asset) return { kind: "none" };
+  try {
+    const res = await fetchImpl(asset.browser_download_url, { signal: AbortSignal.timeout(8000) });
+    if (!res.ok) return { kind: "none" };
+    const rec = (await res.json()) as BufferRecord;
+    return rec && rec.version === 1 && rec.counts && Array.isArray(rec.rows) ? { kind: "record", record: rec } : { kind: "none" };
+  } catch {
+    return { kind: "none" };
+  }
+}
+
+export interface BufferLine {
+  /** ok: nothing to do by hand; warn: check or finish by hand; muted: not used. */
+  tone: "ok" | "warn" | "muted";
+  /** True when every clip is in Buffer, so the email need not tell the founder to queue by hand. */
+  allSent: boolean;
+  text: string;
+  /** Up to three failed or skipped posts, for the email. */
+  problems: string[];
+}
+
+/** One plain sentence on whether the batch went to Buffer, shared by the Sunday email, the Friday audit and the subject. */
+export function describeBuffer(b: BufferStatus): BufferLine {
+  if (b.kind === "none") {
+    return { tone: "muted", allSent: false, text: "Buffer: this batch's release has no Buffer report (the render predates the Buffer step, or the step did not run): queue the clips by hand.", problems: [] };
+  }
+  const r = b.record;
+  const c = r.counts;
+  const total = c.created + c.exists + c.failed + c.skipped;
+  const problems = r.rows
+    .filter((x) => x.outcome === "failed" || x.outcome === "skipped")
+    .slice(0, 3)
+    .map((x) => `${x.service} ${x.file}${x.note ? `: ${x.note}` : ""}`);
+  if (r.status === "skipped") {
+    const why = r.reason ?? "skipped";
+    const noKey = /BUFFER_API_KEY is not set/.test(why);
+    return { tone: "muted", allSent: false, text: `Buffer: not used, ${noKey ? "the BUFFER_API_KEY secret is not set" : why}. Queue the clips by hand.`, problems: [] };
+  }
+  if (r.status === "failed") {
+    const partial = c.created + c.exists > 0 ? ` ${c.created + c.exists} of ${total} posts did go in.` : "";
+    return { tone: "warn", allSent: false, text: `Buffer: failed${r.reason ? ` (${r.reason})` : ""}.${partial} Queue the rest by hand.`, problems };
+  }
+  const where = r.mode === "drafts" ? "as drafts" : r.mode === "queue" ? "to the queue" : "at their slots";
+  const done = r.mode === "drafts" ? `${c.created} drafts created` : r.mode === "queue" ? `${c.created} posts queued` : `${c.created} posts scheduled`;
+  const extra = [c.exists ? `${c.exists} already there` : "", c.failed ? `${c.failed} failed` : "", c.skipped ? `${c.skipped} skipped` : ""].filter(Boolean);
+  const clean = c.failed === 0 && c.skipped === 0;
+  const next =
+    r.mode === "drafts"
+      ? " Nothing is scheduled: open the drafts in Buffer, check them, and schedule them."
+      : clean
+        ? " Open Buffer's queue to check them."
+        : " Queue the missing ones by hand.";
+  return {
+    tone: clean ? "ok" : "warn",
+    allSent: clean && r.mode !== "drafts",
+    text: `Buffer: ${done} ${where}${extra.length ? ` (${extra.join(", ")})` : ""}.${next}`,
+    problems,
+  };
 }
 
 /**
@@ -342,9 +418,18 @@ export function renderSocialClips(r: SocialClipsResult): string {
     })
     .join("");
   const n = d.clips.length;
+  const buf = describeBuffer(d.buffer);
+  const color = buf.tone === "ok" ? "#166534" : buf.tone === "warn" ? "#b91c1c" : "#64748b";
+  const bufHtml = `<p style="margin:0 0 10px;font-size:14px;color:${color}"><strong>${esc(buf.text)}</strong>${
+    buf.problems.length ? `<br><span style="font-weight:400">${buf.problems.map(esc).join("<br>")}</span>` : ""
+  }</p>`;
+  const how = buf.allSent
+    ? `${n} clips, already in Buffer: the captions below are the ones it holds, for checking.`
+    : `${n} clips, ${d.weeks.length > 1 ? "about half an hour" : "ten minutes"}: download the MP4s, make one Buffer post per clip to all three channels, paste its caption as it is, and <em>Add to queue</em>: the queue's slots are <strong>Monday</strong> (brand), <strong>Wednesday</strong> (sellers), <strong>Friday</strong> (MOT) at 18:00, so the clips land in order. Five hashtags each (Instagram's limit).`;
   return `
   <h3 style="margin:24px 0 6px;font-size:15px">The next clips <span style="color:#94a3b8;font-weight:400">(${d.weeks.length > 1 ? `${esc(d.weeks[0])} to ${esc(d.weeks[d.weeks.length - 1])}` : esc(d.week)}, from Monday ${esc(d.monday)})</span></h3>
-  <p style="margin:0 0 10px;font-size:14px">${n} clips, ${d.weeks.length > 1 ? "about half an hour" : "ten minutes"}: download the MP4s, make one Buffer post per clip to all three channels, paste its caption as it is, and <em>Add to queue</em>: the queue's slots are <strong>Monday</strong> (brand), <strong>Wednesday</strong> (sellers), <strong>Friday</strong> (MOT) at 18:00, so the clips land in order. Five hashtags each (Instagram's limit). <a href="${esc(d.releaseUrl)}" style="color:#0e7490">All files on the release</a> (published ${esc(d.publishedAt)}).</p>
+  ${bufHtml}
+  <p style="margin:0 0 10px;font-size:14px">${how} <a href="${esc(d.releaseUrl)}" style="color:#0e7490">All files on the release</a> (published ${esc(d.publishedAt)}).</p>
   ${groups}`;
 }
 
@@ -352,6 +437,15 @@ export function renderSocialClips(r: SocialClipsResult): string {
 export function socialClipsSubject(r: SocialClipsResult): string {
   if (!r.ok) return "FPC clips: none this week";
   const d = r.data;
+  if (d.buffer.kind === "record" && d.buffer.record.status === "sent") {
+    const c = d.buffer.record.counts;
+    const mode = d.buffer.record.mode === "drafts" ? "drafts" : d.buffer.record.mode === "queue" ? "queued" : "scheduled";
+    const tail = c.failed + c.skipped > 0 ? `, ${c.failed + c.skipped} to do by hand` : "";
+    if (d.weeks.length > 1) return `FPC clips: ${c.created + c.exists} posts in Buffer (${mode}) for ${d.weeks.length} weeks from ${d.monday}${tail}`;
+  }
+  if (d.buffer.kind === "record" && d.buffer.record.status === "failed" && d.weeks.length > 1) {
+    return `FPC clips: ${d.clips.length} to queue for ${d.weeks.length} weeks from ${d.monday} (Buffer failed)`;
+  }
   if (d.weeks.length > 1) return `FPC clips: ${d.clips.length} to queue for ${d.weeks.length} weeks from ${d.monday}`;
   return `FPC clips for the week of ${d.monday}: ${d.clips.map((c) => c.title).join(" · ")}`;
 }
@@ -361,7 +455,7 @@ export function renderSocialClipsEmail(r: SocialClipsResult): string {
   return `
 <div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;max-width:680px;margin:0 auto;color:#0f172a;line-height:1.5">
   <h2 style="margin:0 0 2px">Free Plate Check — the next clips</h2>
-  <p style="color:#64748b;margin:0 0 8px;font-size:14px">Rendered last night from the site's data. Queue them in Buffer today; the routine is in docs/social-pipeline.md.</p>
+  <p style="color:#64748b;margin:0 0 8px;font-size:14px">Rendered last night from the site's data. The Buffer line below says whether they are already in Buffer; the routine is in docs/social-pipeline.md.</p>
   ${renderSocialClips(r)}
   <p style="color:#94a3b8;font-size:12px;margin:28px 0 0;border-top:1px solid #e2e8f0;padding-top:12px">Sent by /api/cron/social-clips on the Sunday after each batch (every third week) · the Friday audit carries the same section and the Social traffic line.</p>
 </div>`;

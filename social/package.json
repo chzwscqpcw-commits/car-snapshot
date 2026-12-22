@@ -8,9 +8,11 @@
     "render": "tsx src/cli/render.ts",
     "plan": "tsx src/cli/plan.ts",
     "typecheck": "tsc --noEmit",
-    "test": "tsx src/calendar.test.ts",
+    "test": "tsx src/calendar.test.ts && tsx src/buffer.test.ts",
     "gallery": "tsx src/cli/gallery.ts",
-    "batch": "tsx src/cli/batch.ts"
+    "batch": "tsx src/cli/batch.ts",
+    "bonus": "tsx src/cli/bonus.ts",
+    "buffer": "tsx src/cli/buffer.ts"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.539",

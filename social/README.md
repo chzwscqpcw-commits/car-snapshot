@@ -36,6 +36,7 @@ it holds; the Saturday workflow renders only on batch weeks.
 | `src/props.ts` | The props of every composition (plain JSON) |
 | `src/compositions/*.tsx` | The templates; `shared.tsx` is the common beat sheet |
 | `src/brand/*` | Theme, fonts, motion helpers, chart primitives, plate, closing card |
+| `src/timing.ts` | Each composition's length and poster frame |
 | `src/captions.ts` | captions.json: caption, hashtags, UTM links per platform |
 | `src/cli/render.ts` | Bundle + render a week (what the Saturday workflow runs) |
 | `src/calendar.test.ts` | Determinism, rotation, privacy and partner-name checks |

@@ -43,7 +43,7 @@ export default function PrivacyPage() {
             ← Back to Free Plate Check
           </Link>
           <h1 className="text-3xl font-bold text-slate-100">Privacy Policy</h1>
-          <p className="text-sm text-slate-400 mt-2">Last Updated: November 2026</p>
+          <p className="text-sm text-slate-400 mt-2">Last Updated: December 2026</p>
         </div>
       </div>
 
@@ -214,6 +214,9 @@ export default function PrivacyPage() {
               <strong>Affiliate Disclosure:</strong> We earn commissions from these links. Clicks on them pass through an
               affiliate network (Awin, Everflow or Rakuten Advertising), which records that you came from us and may set
               its own cookies to do so. The networks and the third parties may collect their own information about you.
+              When you click a partner link you leave Free Plate Check, and the affiliate network or the partner may
+              set its own cookies on its own site. We do not set those cookies, and they are governed by that
+              network&apos;s and partner&apos;s own privacy and cookie policies.
             </p>
           </section>
 

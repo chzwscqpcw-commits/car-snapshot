@@ -113,9 +113,15 @@ export function pickValueTable(occurrence: number, weekIndex: number, music: boo
   };
 }
 
-/** Popular families, each with a list price, for the "worth after" clip. */
+/**
+ * Popular families, each with a list price, for the "worth after" clip.
+ * The order is the order they are posted in. A family that starts or stops
+ * rising moves everything after it, so keep the ones already posted at the
+ * front: the Corsa sits after the Qashqai because it was skipped when the
+ * first batches were rendered.
+ */
 export const WORTH_AFTER_MODELS: readonly string[] = [
-  "VOLKSWAGEN|GOLF", "FORD|FIESTA", "VAUXHALL|CORSA", "NISSAN|QASHQAI", "BMW|3 SERIES", "FORD|FOCUS",
+  "VOLKSWAGEN|GOLF", "FORD|FIESTA", "NISSAN|QASHQAI", "VAUXHALL|CORSA", "BMW|3 SERIES", "FORD|FOCUS",
   "AUDI|A3", "TOYOTA|YARIS", "VOLKSWAGEN|POLO", "MERCEDES-BENZ|C CLASS", "KIA|SPORTAGE", "FORD|PUMA",
   "BMW|1 SERIES", "MERCEDES-BENZ|A CLASS", "VOLKSWAGEN|TIGUAN", "FORD|KUGA", "HYUNDAI|TUCSON",
   "SKODA|OCTAVIA", "PEUGEOT|208", "RENAULT|CLIO", "VOLVO|XC40", "TOYOTA|COROLLA", "HONDA|CIVIC",
@@ -139,19 +145,22 @@ function worthAfterCurve(key: string) {
 }
 
 /**
- * A curve that falls with age, from the new price down. Five families (Corsa,
- * Clio, Juke, Leon, Sandero in Nov 2026) come out with a five-year-old car
- * worth more than a three-year-old one, because their calibrated start price
- * sits well below the list price; a clip must not show that.
+ * A curve that falls with age, from the new price down. Some families come
+ * out with an older car worth more than a younger one, when their calibrated
+ * start price and their list price disagree; a clip must not show that.
+ * Which families do changes with the data.
  */
 export function curveFalls(c: { newPrice: number; points: Array<{ value: number }> }): boolean {
   return [c.newPrice, ...c.points.map((p) => p.value)].every((v, i, a) => i === 0 || v < a[i - 1]);
 }
 
 /** WORTH_AFTER_MODELS without the families whose curve does not fall, in the same order. */
-export function worthAfterSubjects(): string[] {
-  return WORTH_AFTER_MODELS.filter((key) => {
-    const c = worthAfterCurve(key);
+export function worthAfterSubjects(
+  models: readonly string[] = WORTH_AFTER_MODELS,
+  curveOf: (key: string) => { newPrice: number; points: Array<{ value: number }> } | null = worthAfterCurve,
+): string[] {
+  return models.filter((key) => {
+    const c = curveOf(key);
     return c !== null && curveFalls(c);
   });
 }
@@ -196,16 +205,22 @@ export function pickUsedPriceTrend(_occurrence: number, weekIndex: number, music
   const peak = series[peakIdx];
   const vs2019 = Math.round(latest.index - 100);
   const vsPeak = Math.round(((latest.index - peak.index) / peak.index) * 100);
+  // The index is entered by hand and can be well behind the week a clip is
+  // posted, so every line of this clip says when its figures are from and
+  // none speaks of the market in the present tense.
+  const asOf = latest.quarter.replace(/^Q(\d) /, (_, q) => `${["early", "mid", "mid", "late"][Number(q) - 1]} `);
+  const since2019 = `${Math.abs(vs2019)}% ${vs2019 >= 0 ? "above" : "below"} 2019`;
+  const fromPeak = `${Math.abs(vsPeak)}% below the ${peak.quarter} peak`;
   const SRC = "Used-car price index (AutoTrader / cap hpi), 2019 = 100";
   return {
     composition: "UsedPriceTrend",
-    title: "Used car prices: where they are now",
-    caption: `Used car prices in one line. Against 2019, they are ${vs2019 >= 0 ? "up" : "down"} ${Math.abs(vs2019)}% (${usedPricesUpdated}). Against the ${peak.quarter} peak, ${Math.abs(vsPeak)}% lower. If you are selling, the market has been drifting down for ${series.length - 1 - peakIdx} quarters. A free valuation shows where your car sits today.`,
+    title: `Used car prices up to ${asOf}`,
+    caption: `Used car prices in one line, up to ${asOf}. By then they were ${since2019} and ${fromPeak}. The figures stop at ${latest.quarter}, so they are not today's prices. A free valuation shows what your car is worth now.`,
     tags: ["usedcars", "carprices", "sellingmycar"],
     source: SRC,
     sourceDate: usedPricesUpdated,
     props: {
-      hook: ["Used car prices: ", { em: `${vsPeak}%` }, " from the peak"],
+      hook: [`Used cars, ${asOf}: `, { em: `${Math.abs(vsPeak)}% off` }, " the peak"],
       eyebrow: EYEBROW.sellers,
       source: `Source: ${SRC} · ${usedPricesUpdated}`,
       cta: CTA.sellers,
@@ -217,7 +232,7 @@ export function pickUsedPriceTrend(_occurrence: number, weekIndex: number, music
         { index: peakIdx, text: series[peakIdx].label ?? "Peak" },
       ],
       intro: `The used-car price index, ${series[0].quarter} to ${latest.quarter} (2019 = 100).`,
-      outro: `Still ${vs2019}% above 2019, but ${Math.abs(vsPeak)}% below the ${peak.quarter} peak.`,
+      outro: `In ${asOf}: ${since2019}, ${fromPeak}.`,
     },
   };
 }
