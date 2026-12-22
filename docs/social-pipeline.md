@@ -149,6 +149,26 @@ from the 3 January batch (2027-W01): if the answer is no, do not queue it.
   caption. `npm run social:check` runs the calendar test that enforces the
   caption rules; `npm test` covers the email section.
 
+## The newer formats (from 2027-W01)
+
+Three formats that look unlike the chart clips, so the feeds are not samey:
+
+- **This or that** (`this-or-that`, Friday): "Which fails its MOT more?" Two
+  models, a five-second countdown while viewers guess, then both rates. The
+  pairs are `THIS_OR_THAT_PAIRS` in `social/src/pickers/thisOrThat.ts`; the test
+  checks every model exists in `mot-pass-rates.json` and each pair is 7+ points apart.
+- **Tool in action** (`tool-demo`, Monday): a drawn phone, a sample plate typed
+  in, the result building up. Only the site's invented example cars.
+- **Big number** (`big-number`, Monday): one stat in giant type for about
+  eight seconds (13 s clip). The stat list is `BIG_NUMBER_IDS`; each figure is
+  computed from `src/data/`.
+
+The rotations for these start at `ROTATION_CUTOVER` (2027-W01) in
+`social/src/calendar.ts`; W45 to W53 are already rendered and keep the old
+lists, which a test pins. Each composition's length and poster frame are in
+`social/src/timing.ts`. `npm run bonus` (in `social/`) renders one clip of each
+format outside the calendar, with a `captions.json`, for queueing by hand.
+
 ## Adding a template
 
 1. Add the topic to the right rotation in `social/src/calendar.ts`

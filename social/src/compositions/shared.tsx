@@ -32,11 +32,17 @@ export function hookSize(hook: Common["hook"]): number {
  * The shape of most clips: frame, hook, intro line, a data area, an outro
  * line, then the closing card. Compositions put their data area in `children`.
  */
-export const Clip: React.FC<{ p: Common; intro?: string; outro?: string; children: React.ReactNode }> = ({ p, intro, outro, children }) => {
+export const Clip: React.FC<{ p: Common; intro?: string; outro?: string; closingAt?: number; children: React.ReactNode }> = ({
+  p,
+  intro,
+  outro,
+  closingAt = BEAT.closing,
+  children,
+}) => {
   const { durationInFrames } = useVideoConfig();
   return (
     <Frame eyebrow={p.eyebrow} source={p.source} music={p.music}>
-      <Sequence from={0} durationInFrames={BEAT.closing + 12} layout="none">
+      <Sequence from={0} durationInFrames={closingAt + 12} layout="none">
         <Hook segments={p.hook} size={hookSize(p.hook)} delay={BEAT.hook} />
         {intro ? (
           <Caption top={560} delay={BEAT.intro} size={40} color={T.muted}>
@@ -50,7 +56,7 @@ export const Clip: React.FC<{ p: Common; intro?: string; outro?: string; childre
           </Caption>
         ) : null}
       </Sequence>
-      <Sequence from={BEAT.closing} durationInFrames={durationInFrames - BEAT.closing} layout="none">
+      <Sequence from={closingAt} durationInFrames={durationInFrames - closingAt} layout="none">
         <Closing cta={p.cta} plate={p.plate} />
       </Sequence>
     </Frame>

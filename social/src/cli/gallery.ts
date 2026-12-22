@@ -9,15 +9,17 @@ import { bundle } from "@remotion/bundler";
 import { renderStill, selectComposition } from "@remotion/renderer";
 import { parseWeekLabel, planWeek, type Topic } from "../calendar";
 import { pickTopic } from "../plan";
+import { timingFor } from "../timing";
 import { withSiteAlias } from "../webpack";
 
 const SOCIAL_DIR = path.resolve(__dirname, "..", "..");
-const FRAME = Number(process.argv[2] ?? 300);
+const FRAME = process.argv[2] ? Number(process.argv[2]) : undefined;
 
 const TOPICS: Array<[Topic, number]> = [
   ["theft", 5], ["how-many-left", 2], ["colours", 2], ["registrations", 3], ["wrong-turn", 1],
   ["value-table", 2], ["worth-after", 2], ["used-price-trend", 1],
   ["fail-reasons", 2], ["pass-by-area", 3], ["pass-by-model", 3], ["season-due", 1],
+  ["this-or-that", 4], ["tool-demo", 3], ["big-number", 12],
 ];
 
 async function main() {
@@ -31,7 +33,7 @@ async function main() {
       const inputProps = picked.props as unknown as Record<string, unknown>;
       const composition = await selectComposition({ serveUrl, id: picked.composition, inputProps });
       const file = path.join(out, `${topic}-${occ}.png`);
-      await renderStill({ composition, serveUrl, output: file, frame: FRAME, inputProps, imageFormat: "png", scale: 0.5 });
+      await renderStill({ composition, serveUrl, output: file, frame: FRAME ?? timingFor(picked.composition).poster, inputProps, imageFormat: "png", scale: 0.5 });
       console.log(`${topic}#${occ}  ${picked.title}`);
     }
   }

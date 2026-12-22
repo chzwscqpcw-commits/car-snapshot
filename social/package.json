@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "tsx src/calendar.test.ts",
     "gallery": "tsx src/cli/gallery.ts",
-    "batch": "tsx src/cli/batch.ts"
+    "batch": "tsx src/cli/batch.ts",
+    "bonus": "tsx src/cli/bonus.ts"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.539",

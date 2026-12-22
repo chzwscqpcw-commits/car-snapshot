@@ -1,6 +1,8 @@
 import React from "react";
 import { Composition, Folder } from "remotion";
 import { VIDEO } from "./brand/theme";
+import { timingFor } from "./timing";
+import { BigNumber } from "./compositions/BigNumber";
 import { Colours } from "./compositions/Colours";
 import { FailReasons } from "./compositions/FailReasons";
 import { HowManyLeft } from "./compositions/HowManyLeft";
@@ -9,10 +11,15 @@ import { PassByModel } from "./compositions/PassByModel";
 import { Registrations } from "./compositions/Registrations";
 import { SeasonDue } from "./compositions/SeasonDue";
 import { Theft } from "./compositions/Theft";
+import { ThisOrThat } from "./compositions/ThisOrThat";
+import { ToolDemo } from "./compositions/ToolDemo";
 import { UsedPriceTrend } from "./compositions/UsedPriceTrend";
 import { ValueTable } from "./compositions/ValueTable";
 import { WorthAfter } from "./compositions/WorthAfter";
 import { WrongTurn } from "./compositions/WrongTurn";
+import { pickBigNumber } from "./pickers/bigNumber";
+import { pickThisOrThat } from "./pickers/thisOrThat";
+import { pickToolDemo } from "./pickers/toolDemo";
 import { pickColours, pickHowManyLeft, pickRegistrations, pickTheft, pickWrongTurn } from "./pickers/brand";
 import { pickFailReasons, pickPassByArea, pickPassByModel, pickSeasonDue } from "./pickers/mot";
 import { pickUsedPriceTrend, pickValueTable, pickWorthAfter } from "./pickers/sellers";
@@ -36,6 +43,9 @@ const COMPONENTS: Record<CompositionId, React.FC<never>> = {
   PassByArea: PassByArea as React.FC<never>,
   PassByModel: PassByModel as React.FC<never>,
   SeasonDue: SeasonDue as React.FC<never>,
+  ThisOrThat: ThisOrThat as React.FC<never>,
+  ToolDemo: ToolDemo as React.FC<never>,
+  BigNumber: BigNumber as React.FC<never>,
 };
 
 const DEFAULTS: Array<{ folder: string; id: CompositionId; props: AnyProps }> = [
@@ -51,6 +61,9 @@ const DEFAULTS: Array<{ folder: string; id: CompositionId; props: AnyProps }> = 
   { folder: "MOT", id: "PassByArea", props: pickPassByArea(0, 0, true).props },
   { folder: "MOT", id: "PassByModel", props: pickPassByModel(0, 0, true).props },
   { folder: "MOT", id: "SeasonDue", props: pickSeasonDue(2, 0, true).props },
+  { folder: "MOT", id: "ThisOrThat", props: pickThisOrThat(0, 0, true).props },
+  { folder: "Brand", id: "ToolDemo", props: pickToolDemo(0, 0, true).props },
+  { folder: "Brand", id: "BigNumber", props: pickBigNumber(0, 0, true).props },
 ];
 
 export const Root: React.FC = () => {
@@ -64,7 +77,7 @@ export const Root: React.FC = () => {
               key={d.id}
               id={d.id}
               component={COMPONENTS[d.id]}
-              durationInFrames={VIDEO.frames}
+              durationInFrames={timingFor(d.id).frames}
               fps={VIDEO.fps}
               width={VIDEO.width}
               height={VIDEO.height}

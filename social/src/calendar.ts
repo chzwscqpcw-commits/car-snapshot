@@ -19,25 +19,47 @@
 
 export type Audience = "brand" | "sellers" | "mot";
 
-export type BrandTopic = "theft" | "how-many-left" | "colours" | "registrations" | "wrong-turn";
+export type BrandTopic = "theft" | "how-many-left" | "colours" | "registrations" | "wrong-turn" | "tool-demo" | "big-number";
 export type SellersTopic = "value-table" | "worth-after" | "used-price-trend";
-export type MotTopic = "fail-reasons" | "pass-by-area" | "pass-by-model" | "season-due";
+export type MotTopic = "fail-reasons" | "pass-by-area" | "pass-by-model" | "season-due" | "this-or-that";
 export type Topic = BrandTopic | SellersTopic | MotTopic;
 
 /** The first week of the series (Monday 2 November 2026). Week counts and rotations start here. */
 export const SERIES_START = { year: 2026, week: 45 } as const;
 
+/**
+ * The brand and MOT rotations the first nine weeks (2026-W45 to W53) ran on. Those clips
+ * are rendered and queued, so these lists stay exactly as they were: a
+ * re-render of any of those weeks must give the same three clips.
+ */
+const LEGACY_BRAND: readonly BrandTopic[] = ["theft", "how-many-left", "colours", "registrations", "theft", "how-many-left", "wrong-turn"];
+const LEGACY_MOT: readonly MotTopic[] = ["fail-reasons", "pass-by-area", "pass-by-model"];
+
+/**
+ * From 2027-W01 (the batch after the first nine weeks) the rotations carry
+ * the three newer formats: "tool-demo" (the phone mock) and "big-number"
+ * (one stat in giant type) on Mondays, "this-or-that" (the guessing game) on
+ * Fridays. Each list starts at its first entry in 2027-W01 and no topic
+ * follows itself, the wrap-around included.
+ */
 export const BRAND_TOPICS: readonly BrandTopic[] = [
+  "tool-demo",
   "theft",
+  "big-number",
   "how-many-left",
   "colours",
+  "tool-demo",
   "registrations",
   "theft",
+  "big-number",
   "how-many-left",
   "wrong-turn",
 ];
 export const SELLERS_TOPICS: readonly SellersTopic[] = ["value-table", "worth-after", "used-price-trend", "worth-after"];
-export const MOT_TOPICS: readonly MotTopic[] = ["fail-reasons", "pass-by-area", "pass-by-model"];
+export const MOT_TOPICS: readonly MotTopic[] = ["fail-reasons", "this-or-that", "pass-by-area", "pass-by-model", "this-or-that"];
+
+/** The first week that uses BRAND_TOPICS / SELLERS_TOPICS / MOT_TOPICS rather than the legacy lists. */
+export const ROTATION_CUTOVER = { year: 2027, week: 1 } as const;
 
 export interface IsoWeek {
   year: number;
@@ -125,11 +147,12 @@ export function isSeasonWeek(monday: Date): boolean {
 /** The topics of a week, without occurrence counts. */
 function topicsFor(index: number, monday: Date): [BrandTopic, SellersTopic, MotTopic] {
   const n = Math.max(0, index);
-  return [
-    BRAND_TOPICS[n % BRAND_TOPICS.length],
-    SELLERS_TOPICS[n % SELLERS_TOPICS.length],
-    isSeasonWeek(monday) ? "season-due" : MOT_TOPICS[n % MOT_TOPICS.length],
-  ];
+  const cutover = weekDiff(SERIES_START, ROTATION_CUTOVER);
+  const legacy = n < cutover;
+  const k = legacy ? n : n - cutover;
+  const [brand, mot] = legacy ? [LEGACY_BRAND, LEGACY_MOT] : [BRAND_TOPICS, MOT_TOPICS];
+  // The sellers list never changed, so it keeps counting from the series start.
+  return [brand[k % brand.length], SELLERS_TOPICS[n % SELLERS_TOPICS.length], isSeasonWeek(monday) ? "season-due" : mot[k % mot.length]];
 }
 
 /**
