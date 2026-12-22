@@ -115,6 +115,55 @@ export interface SeasonDueProps extends Common {
   outro: string;
 }
 
+/** One side of a This-or-that pair: a model and its first-time MOT result. */
+export interface VersusOption {
+  name: string;
+  /** First-time pass rate, percent. */
+  pass: number;
+  /** 100 − pass, percent. */
+  fail: number;
+  tests: number;
+}
+
+/** "Which fails its MOT more?": two models, a countdown, then both rates. */
+export interface ThisOrThatProps extends Common {
+  a: VersusOption;
+  b: VersusOption;
+  /** Which of the two fails more often (the lower pass rate). */
+  failsMore: "a" | "b";
+  intro: string;
+  /** The verdict line under the reveal. */
+  outro: string;
+}
+
+/** An animated phone: a sample plate typed into the checker, the result building up. Invented values only. */
+export interface ToolDemoProps extends Common {
+  car: {
+    title: string;
+    spec: string;
+    motUntil: string;
+    /** Oldest first; "retest" = failed first time. */
+    mot: Array<"pass" | "retest">;
+    /** Odometer at each MOT, oldest first. */
+    mileage: number[];
+    mileageNote: string;
+  };
+  /** One short caption per step, in order: type, check, MOT, mileage and history, wrap-up. */
+  steps: [string, string, string, string, string];
+}
+
+/** One stat in giant type, with a line of explanation. */
+export interface BigNumberProps extends Common {
+  value: number;
+  decimals: number;
+  prefix: string;
+  suffix: string;
+  /** What the number counts, under it. */
+  label: string;
+  /** One line of context. */
+  explain: string;
+}
+
 export type CompositionId =
   | "Theft"
   | "HowManyLeft"
@@ -127,7 +176,10 @@ export type CompositionId =
   | "FailReasons"
   | "PassByArea"
   | "PassByModel"
-  | "SeasonDue";
+  | "SeasonDue"
+  | "ThisOrThat"
+  | "ToolDemo"
+  | "BigNumber";
 
 export type AnyProps =
   | TheftProps
@@ -141,7 +193,10 @@ export type AnyProps =
   | FailReasonsProps
   | PassByAreaProps
   | PassByModelProps
-  | SeasonDueProps;
+  | SeasonDueProps
+  | ThisOrThatProps
+  | ToolDemoProps
+  | BigNumberProps;
 
 /** What a picker returns: the composition, its props, and the words around it. */
 export interface Picked<P extends AnyProps = AnyProps> {

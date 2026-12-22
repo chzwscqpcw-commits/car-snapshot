@@ -20,12 +20,11 @@ import { batchWeeks, parseWeekLabel, upcomingWeek } from "../calendar";
 import { captionsFile } from "../captions";
 import { outBase } from "../outdir";
 import { buildWeek } from "../plan";
+import { timingFor } from "../timing";
 import { withSiteAlias } from "../webpack";
 
 const SOCIAL_DIR = path.resolve(__dirname, "..", "..");
 
-/** 10 s in: every template has its data fully drawn and its outro not yet up. */
-export const POSTER_FRAME = 300;
 
 async function main() {
   const args = process.argv.slice(2);
@@ -67,7 +66,7 @@ async function main() {
     const composition = await selectComposition({ serveUrl, id: clip.picked.composition, inputProps });
     const still = path.join(outDir, `${clip.id}.png`);
     // The poster: the hook and the whole data area on screen, before the outro.
-    await renderStill({ composition, serveUrl, output: still, frame: POSTER_FRAME, inputProps, imageFormat: "png" });
+    await renderStill({ composition, serveUrl, output: still, frame: timingFor(clip.picked.composition).poster, inputProps, imageFormat: "png" });
     console.log(`  still  ${path.relative(process.cwd(), still)}`);
     if (stillOnly) continue;
     const mp4 = path.join(outDir, `${clip.id}.mp4`);

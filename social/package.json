@@ -11,6 +11,7 @@
     "test": "tsx src/calendar.test.ts && tsx src/buffer.test.ts",
     "gallery": "tsx src/cli/gallery.ts",
     "batch": "tsx src/cli/batch.ts",
+    "bonus": "tsx src/cli/bonus.ts",
     "buffer": "tsx src/cli/buffer.ts"
   },
   "dependencies": {

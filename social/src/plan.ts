@@ -1,4 +1,7 @@
 import { planWeek, type IsoWeek, type Topic, type WeekPlan, type WeekSlot } from "./calendar";
+import { pickBigNumber } from "./pickers/bigNumber";
+import { pickThisOrThat } from "./pickers/thisOrThat";
+import { pickToolDemo } from "./pickers/toolDemo";
 import { pickColours, pickHowManyLeft, pickRegistrations, pickTheft, pickWrongTurn } from "./pickers/brand";
 import { pickFailReasons, pickPassByArea, pickPassByModel, pickSeasonDue } from "./pickers/mot";
 import { pickUsedPriceTrend, pickValueTable, pickWorthAfter } from "./pickers/sellers";
@@ -42,6 +45,12 @@ export function pickTopic(topic: Topic, occurrence: number, plan: WeekPlan, musi
       return pickPassByArea(occurrence, w, music);
     case "pass-by-model":
       return pickPassByModel(occurrence, w, music);
+    case "this-or-that":
+      return pickThisOrThat(occurrence, w, music);
+    case "tool-demo":
+      return pickToolDemo(occurrence, w, music);
+    case "big-number":
+      return pickBigNumber(occurrence, w, music);
     case "season-due":
       return pickSeasonDue(new Date(`${plan.monday}T00:00:00Z`).getUTCMonth(), w, music);
   }
