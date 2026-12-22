@@ -4,6 +4,7 @@ export const maxDuration = 30;
 import { NextResponse } from "next/server";
 import { sendInternalEmail } from "@/lib/resend";
 import {
+  describeBuffer,
   expectedBatch,
   fetchSocialClips,
   fetchSocialRun,
@@ -17,7 +18,8 @@ import {
 // night (2026-W45, W48, W51, then 2027-W01: social/src/calendar.ts) and this cron
 // follows the same calendar: on the Sunday before a batch it emails the clips
 // with their captions so they can be queued in Buffer before Monday's post,
-// and if the batch's release is not there it emails that instead, with the
+// (and whether the workflow's last step already sent them to Buffer: buffer.json
+// on the release), and if the batch's release is not there it emails that instead, with the
 // Actions link and how to re-run. A render that failed is exactly the case
 // that used to be silent (6, 13 and 20 Nov 2026). The other two Sundays in
 // three: nothing.
@@ -41,7 +43,7 @@ export async function GET(req: Request) {
     if (!res.ok) {
       return NextResponse.json({ ok: false, error: res.error }, { status: 502 });
     }
-    return NextResponse.json({ ok: true, id: res.id, batch: batch.tag, rendered: clips.ok, note: clips.ok ? undefined : clips.note });
+    return NextResponse.json({ ok: true, id: res.id, batch: batch.tag, rendered: clips.ok, note: clips.ok ? undefined : clips.note, buffer: clips.ok ? describeBuffer(clips.data.buffer).text : undefined });
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : "Unknown error";
     console.error("social_clips_email_error:", message);
