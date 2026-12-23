@@ -403,7 +403,7 @@ const siteClicksOn = (day: string, n: number, context = "valuation-result-wbac",
 
   const html = renderPartnerOrdersHtml(s);
   check("email block: heading and both rows", html.includes("Partner orders") && html.includes("This week") && html.includes("Since launch"));
-  check("email block: the drop to zero is called out", html.includes("1 order that was paying dropped to zero this week") && html.includes("S4"));
+  check("email block: the drop to zero is called out", html.includes("1 order that was pending dropped to zero this week") && html.includes("S4"));
   check("email block: placements listed", html.includes("valuation-result-wbac") && html.includes("money-wbac"));
   check("one advertiser: one line for it, named on every placement", s.advertisers.length === 1 && s.advertisers[0].advertiser === "Example Advertiser" && s.advertisers[0].sinceLaunch.orders === 6 && s.placements.every((p) => p.advertiser === "Example Advertiser"));
   check("one advertiser: no by-advertiser table in the email", !html.includes("Orders are split by the advertiser"));

@@ -21,9 +21,9 @@ function Totals({ label, sub, t }: { label: string; sub?: string; t: OrderTotals
   const cells: { label: string; value: string; tone?: string }[] = [
     { label: "Clicks", value: num(t.clicks) },
     { label: "Orders", value: num(t.orders) },
-    { label: "Paying", value: num(t.paying), tone: "text-emerald-300" },
+    { label: "Pending", value: num(t.paying), tone: "text-emerald-300" },
     { label: "At zero", value: num(t.atZero), tone: t.atZero > 0 ? "text-amber-300" : undefined },
-    { label: "Provisional", value: gbp(t.provisional) },
+    { label: "Provisional (not yet locked)", value: gbp(t.provisional) },
     { label: `Locked · ${num(t.lockedCount)}`, value: gbp(t.lockedCommission) },
   ];
   return (
@@ -40,6 +40,9 @@ function Totals({ label, sub, t }: { label: string; sub?: string; t: OrderTotals
           </div>
         ))}
       </div>
+      <p className="mt-3 text-[11px] leading-relaxed text-slate-600">
+        Pending orders show a provisional commission until they lock; some drop to zero when the advertiser validates.
+      </p>
     </div>
   );
 }
@@ -108,7 +111,7 @@ export default function PartnerOrdersCard({ adminFetch }: { adminFetch: (url: st
             <div className="rounded-xl border border-rose-500/40 bg-rose-950/30 px-4 py-3 text-sm text-rose-100">
               <p className="font-semibold">
                 {data.wentToZeroThisWeek} order{data.wentToZeroThisWeek === 1 ? "" : "s"} that{" "}
-                {data.wentToZeroThisWeek === 1 ? "was" : "were"} paying dropped to zero this week
+                {data.wentToZeroThisWeek === 1 ? "was" : "were"} pending dropped to zero this week
               </p>
               <ul className="mt-1 space-y-0.5 text-[13px] text-rose-200/90">
                 {data.wentToZero.slice(0, data.wentToZeroThisWeek).map((z) => (
@@ -138,7 +141,7 @@ export default function PartnerOrdersCard({ adminFetch }: { adminFetch: (url: st
                       <th className={`${TH} whitespace-nowrap text-right`}>Clicks 7d</th>
                       <th className={`${TH} whitespace-nowrap text-right`}>Orders 7d</th>
                       <th className={`${TH} text-right`}>Orders</th>
-                      <th className={`${TH} whitespace-nowrap text-right`}>Paid / zero</th>
+                      <th className={`${TH} whitespace-nowrap text-right`}>Pending / zero</th>
                       <th className={`${TH} text-right`}>Provisional</th>
                       <th className={`${TH} text-right`}>Locked</th>
                     </tr>
@@ -178,7 +181,7 @@ export default function PartnerOrdersCard({ adminFetch }: { adminFetch: (url: st
                     <th className={`${TH} whitespace-nowrap text-right`}>Clicks 7d</th>
                     <th className={`${TH} whitespace-nowrap text-right`}>Orders 7d</th>
                     <th className={`${TH} text-right`}>Orders</th>
-                    <th className={`${TH} whitespace-nowrap text-right`}>Paid / zero</th>
+                    <th className={`${TH} whitespace-nowrap text-right`}>Pending / zero</th>
                     <th className={`${TH} text-right`}>Commission</th>
                   </tr>
                 </thead>

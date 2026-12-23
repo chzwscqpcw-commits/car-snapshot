@@ -819,7 +819,7 @@ export function renderPartnerOrdersHtml(s: PartnerOrdersSummary): string {
   const zeroed =
     s.wentToZeroThisWeek > 0
       ? `<p style="margin:0 0 12px;font-size:14px;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:10px 12px">
-    <strong style="color:#b91c1c">${s.wentToZeroThisWeek} order${s.wentToZeroThisWeek === 1 ? "" : "s"} that ${s.wentToZeroThisWeek === 1 ? "was" : "were"} paying dropped to zero this week.</strong>
+    <strong style="color:#b91c1c">${s.wentToZeroThisWeek} order${s.wentToZeroThisWeek === 1 ? "" : "s"} that ${s.wentToZeroThisWeek === 1 ? "was" : "were"} pending dropped to zero this week.</strong>
     ${s.wentToZero
       .slice(0, s.wentToZeroThisWeek)
       .map((z) => `<br><span style="font-size:13px">Order of ${shortDay(z.transactionDate)}, <code>${esc(z.placement)}</code>: was ${gbp(z.previousCommission)}, changed ${shortDay(z.changedAt)} (transaction <code>${esc(z.transactionId)}</code>)</span>`)
@@ -832,7 +832,7 @@ export function renderPartnerOrdersHtml(s: PartnerOrdersSummary): string {
     s.advertisers.length < 2
       ? ""
       : `<table style="border-collapse:collapse;width:100%;font-size:14px;margin:0 0 8px">
-    <tr style="background:#f1f5f9"><th style="${TD};text-align:left">Advertiser</th><th style="${TDR}">Our clicks, week</th><th style="${TDR}">Orders, week</th><th style="${TDR}">Orders, all</th><th style="${TDR}">Paying / zero</th><th style="${TDR}">Provisional</th><th style="${TDR}">Locked</th></tr>
+    <tr style="background:#f1f5f9"><th style="${TD};text-align:left">Advertiser</th><th style="${TDR}">Our clicks, week</th><th style="${TDR}">Orders, week</th><th style="${TDR}">Orders, all</th><th style="${TDR}">Pending / zero</th><th style="${TDR}">Provisional (not yet locked)</th><th style="${TDR}">Locked</th></tr>
     ${s.advertisers
       .map(
         (a) =>
@@ -860,14 +860,14 @@ export function renderPartnerOrdersHtml(s: PartnerOrdersSummary): string {
   return `${title}
   ${zeroed}
   <table style="border-collapse:collapse;width:100%;font-size:14px;margin:0 0 8px">
-    <tr style="background:#f1f5f9"><th style="${TD};text-align:left"></th><th style="${TDR}">Clicks</th><th style="${TDR}">Orders</th><th style="${TDR}">Paying</th><th style="${TDR}">At zero</th><th style="${TDR}">Provisional</th><th style="${TDR}">Locked</th></tr>
+    <tr style="background:#f1f5f9"><th style="${TD};text-align:left"></th><th style="${TDR}">Clicks</th><th style="${TDR}">Orders</th><th style="${TDR}">Pending</th><th style="${TDR}">At zero</th><th style="${TDR}">Provisional (not yet locked)</th><th style="${TDR}">Locked</th></tr>
     ${totalsRow("This week", s.week)}
     ${totalsRow(`Since launch${s.coverage ? ` <span style="color:#94a3b8">(from ${shortDay(s.coverage.from)})</span>` : ""}`, s.sinceLaunch)}
   </table>
-  <p style="margin:0 0 12px;font-size:13px;color:#64748b">Clicks are Rakuten's count, every advertiser together. Provisional = commission on orders not locked yet, which can still change; locked is final. Orders are placed by transaction date.</p>
+  <p style="margin:0 0 12px;font-size:13px;color:#64748b">Clicks are Rakuten's count, every advertiser together. Provisional = commission on orders not locked yet, which can still change; locked is final. Orders are placed by transaction date.<br>Pending orders show a provisional commission until they lock; some drop to zero when the advertiser validates.</p>
   ${advertiserTable}
   <table style="border-collapse:collapse;width:100%;font-size:13px;margin:0 0 8px">
-    <tr style="background:#f1f5f9"><th style="${TD};text-align:left">Advertiser</th><th style="${TD};text-align:left">Placement (u1)</th><th style="${TDR}">Our clicks, week</th><th style="${TDR}">Orders, week</th><th style="${TDR}">Orders, all</th><th style="${TDR}">Paying / zero</th><th style="${TDR}">Commission, all</th></tr>
+    <tr style="background:#f1f5f9"><th style="${TD};text-align:left">Advertiser</th><th style="${TD};text-align:left">Placement (u1)</th><th style="${TDR}">Our clicks, week</th><th style="${TDR}">Orders, week</th><th style="${TDR}">Orders, all</th><th style="${TDR}">Pending / zero</th><th style="${TDR}">Commission, all</th></tr>
     ${placementRows}
   </table>
   <p style="margin:0 0 18px;font-size:13px;${flagged ? "background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:8px 10px;color:#0f172a" : "color:#64748b"}">
