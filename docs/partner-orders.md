@@ -5,8 +5,8 @@ publisher dashboard to compare with our own click counts.
 
 What it does: once a day `/api/cron/rakuten-reports` fetches the two saved
 reports, stores them in two private tables, and the Friday audit email and
-`/data-health` show a "Partner orders" block: clicks, orders, orders paying
-against orders at zero, provisional and locked commission, each advertiser
+`/data-health` show a "Partner orders" block: clicks, orders, orders pending
+(a provisional commission) against orders at zero, provisional and locked commission, each advertiser
 apart, a split by placement (`u1`), and a day-by-day check of Rakuten's
 click count against ours.
 
@@ -114,13 +114,13 @@ neither column, and the tables have no column for either.
 
 ## Reading the block
 
-- **Paying / at zero**: orders with a commission above zero, and the rest.
-- **Provisional**: commission on orders not locked yet; it can still change.
+- **Pending / at zero**: orders still holding a commission above zero, and the rest. "Pending" is not "paying": Rakuten shows a commission when the quote is logged and the advertiser can remove it when the order locks. The `paying` field and column keep their name.
+- **Provisional (not yet locked)**: commission on orders not locked yet; it can still change.
   **Locked** is final.
 - **Dropped to zero**: an order that had a commission on an earlier pull and
   has none now. The earlier figure is kept (`previous_commission`), and the
   email and the dashboard call these out in red for a week.
-- **By advertiser** (shown once there are two): orders, paying against
+- **By advertiser** (shown once there are two): orders, pending against
   zero, provisional and locked, per advertiser. Its clicks are ours, since
   Rakuten's are not split.
 - **Clicks, Rakuten against ours**: per day, Rakuten's count for the whole
