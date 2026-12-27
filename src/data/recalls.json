@@ -1,5 +1,89 @@
 [
   {
+    "make": "FORD",
+    "models": [
+      "TRANSIT CONNECT"
+    ],
+    "buildDateStart": "2026-09-26",
+    "buildDateEnd": "2026-10-01",
+    "recallDate": "2026-12-22",
+    "defect": "On affected vehicles the Great Britain Type Approval Number is missing from the vehicle type plate which is located on the driver-side B-pillar.",
+    "remedy": "Replace the affected drivers-side ‘B’pillar VIN label.",
+    "recallNumber": "R/2026/475"
+  },
+  {
+    "make": "FORD",
+    "models": [
+      "TOURNEO CONNECT"
+    ],
+    "buildDateStart": "2026-09-03",
+    "buildDateEnd": "2026-09-30",
+    "recallDate": "2026-12-22",
+    "defect": "On affected vehicles the Great Britain Type Approval Number is missing from the vehicle type plate which is located on the driver-side B-pillar.",
+    "remedy": "Replace the affected drivers-side ‘B’pillar VIN label.",
+    "recallNumber": "R/2026/475"
+  },
+  {
+    "make": "NISSAN",
+    "models": [
+      "X-TRAIL"
+    ],
+    "buildDateStart": "2026-09-01",
+    "buildDateEnd": "2026-09-08",
+    "recallDate": "2026-12-22",
+    "defect": "For certain vehicles the applied torque on the steering member mounting bolts  did not achieve the specification requirement. In this condition and if the mounting bolts loosen or become detached due to vibrations from normal vehicle operation the steering member may not be secured in the event of a collision  causing the airbag deployment position to deviate  increasing the risk of occupant injury.",
+    "remedy": "Inspect and where necessary re-torque the left hand side steering member mounting bolts of all potentially affected vehicles.",
+    "recallNumber": "R/2026/474"
+  },
+  {
+    "make": "CADILLAC 2",
+    "models": [
+      "LYRIQ"
+    ],
+    "buildDateStart": "2023-02-06",
+    "buildDateEnd": "2025-11-06",
+    "recallDate": "2026-12-21",
+    "defect": "On affected vehicles the brake system control module (BSCM) contains a software defect that may cause a temporary loss of braking at low speeds following a specific sequence of events. Normal brake function returns on the next brake application.  Temporary loss of brakes at low speeds increases the risk of a crash.",
+    "remedy": "Install updated software to the brake system control module (BSCM).",
+    "recallNumber": "R/2026/457"
+  },
+  {
+    "make": "CADILLAC 2",
+    "models": [
+      "VISTIQ"
+    ],
+    "buildDateStart": "2024-08-29",
+    "buildDateEnd": "2026-10-20",
+    "recallDate": "2026-12-21",
+    "defect": "On affected vehicles the brake system control module (BSCM) contains a software defect that may cause a temporary loss of braking at low speeds following a specific sequence of events. Normal brake function returns on the next brake application.  Temporary loss of brakes at low speeds increases the risk of a crash.",
+    "remedy": "Install updated software to the brake system control module (BSCM).",
+    "recallNumber": "R/2026/457"
+  },
+  {
+    "make": "LAND ROVER",
+    "models": [
+      "RANGE ROVER"
+    ],
+    "buildDateStart": "2026-08-10",
+    "buildDateEnd": "2026-11-11",
+    "recallDate": "2026-12-21",
+    "defect": "A concern has been identified on certain 2027 model year Range Rover and Range Rover Sport vehicles where a process issue may have led to the rear toe links being manufactured without adequate heat treatment leading to a failure to meet JLR’s hardness specification.",
+    "remedy": "Vehicles will have their rear toe links inspected and if required replaced.",
+    "recallNumber": "R/2026/472"
+  },
+  {
+    "make": "LAND ROVER",
+    "models": [
+      "RANGE ROVER SPORT"
+    ],
+    "buildDateStart": "2026-08-10",
+    "buildDateEnd": "2026-11-11",
+    "recallDate": "2026-12-21",
+    "defect": "A concern has been identified on certain 2027 model year Range Rover and Range Rover Sport vehicles where a process issue may have led to the rear toe links being manufactured without adequate heat treatment leading to a failure to meet JLR’s hardness specification.",
+    "remedy": "Vehicles will have their rear toe links inspected and if required replaced.",
+    "recallNumber": "R/2026/472"
+  },
+  {
     "make": "FRANKIA-GP GMBH",
     "models": [
       "F-LINE 2-ACHSER"
@@ -24969,6 +25053,18 @@
     ],
     "buildDateStart": "2019-07-10",
     "buildDateEnd": "2020-10-06",
+    "recallDate": "2024-12-19",
+    "defect": "Affected vehicles may develop a crack in the Diesel Particulate Filter (DPF).",
+    "remedy": "Update software to prevent a cracked DPF.  Test and replace DPFs that are already cracked.",
+    "recallNumber": "R/2025/094"
+  },
+  {
+    "make": "FORD",
+    "models": [
+      "ECOSPORT"
+    ],
+    "buildDateStart": "2015-07-03",
+    "buildDateEnd": "2015-07-10",
     "recallDate": "2024-12-19",
     "defect": "Affected vehicles may develop a crack in the Diesel Particulate Filter (DPF).",
     "remedy": "Update software to prevent a cracked DPF.  Test and replace DPFs that are already cracked.",
