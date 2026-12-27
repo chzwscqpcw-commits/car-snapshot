@@ -1,7 +1,7 @@
 import React from "react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { ease, fadeOut, pop, rise } from "../brand/motion";
-import { FONT, SAFE, T } from "../brand/theme";
+import { FONT, SAFE, T, displayStyle } from "../brand/theme";
 import type { ThisOrThatProps, VersusOption } from "../props";
 import { Clip } from "./shared";
 
@@ -73,7 +73,7 @@ const Card: React.FC<{ side: "a" | "b"; opt: VersusOption; fails: boolean; delay
       <div style={{ marginTop: 22, fontSize: opt.name.length > 20 ? 40 : 50, fontWeight: 700, lineHeight: 1.08, letterSpacing: -0.5, textWrap: "balance" }}>{opt.name}</div>
       <div style={{ flex: 1 }} />
       <div style={{ opacity: reveal, minHeight: 150 }}>
-        <div style={{ fontFamily: FONT.display, fontSize: 124, lineHeight: 0.95, color: fails ? T.risk : T.good }}>{shown.toFixed(1)}%</div>
+        <div style={{ ...displayStyle(124), lineHeight: 0.95, color: fails ? T.risk : T.good }}>{shown.toFixed(1)}%</div>
         <div style={{ fontFamily: FONT.mono, fontSize: 22, color: T.muted, marginTop: 10 }}>fail first time · {opt.pass.toFixed(1)}% pass</div>
         <div style={{ height: 12, borderRadius: 6, background: T.track, marginTop: 14, overflow: "hidden" }}>
           <div style={{ width: `${Math.min(100, (shown / 50) * 100)}%`, height: "100%", background: fails ? T.risk : T.good }} />
@@ -102,7 +102,7 @@ const Countdown: React.FC = () => {
           <circle cx={140} cy={140} r={r} fill="none" stroke={T.track} strokeWidth={14} />
           <circle cx={140} cy={140} r={r} fill="none" stroke={T.accent} strokeWidth={14} strokeLinecap="round" strokeDasharray={circ} strokeDashoffset={circ * overall} />
         </svg>
-        <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT.display, fontSize: 170, color: T.ink, transform: `scale(${kick})` }}>{n}</div>
+        <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", ...displayStyle(170), color: T.ink, transform: `scale(${kick})` }}>{n}</div>
       </div>
     </div>
   );
@@ -150,7 +150,7 @@ export const ThisOrThat: React.FC<ThisOrThatProps> = (p) => {
       </div>
       <Countdown />
       <div style={{ position: "absolute", left: SAFE.x, top: 1110, width: SAFE.w, textAlign: "center", opacity: gapIn.opacity, transform: `translateY(${gapIn.y}px)` }}>
-        <div style={{ fontFamily: FONT.display, fontSize: 150, lineHeight: 1, color: T.plate }}>{gap.toFixed(1)} pts</div>
+        <div style={{ ...displayStyle(150), lineHeight: 1, color: T.plate }}>{gap.toFixed(1)} pts</div>
         <div style={{ fontFamily: FONT.mono, fontSize: 24, letterSpacing: 2, textTransform: "uppercase", color: T.muted, marginTop: 8 }}>gap in first-time fails</div>
       </div>
     </Clip>

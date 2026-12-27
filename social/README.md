@@ -35,7 +35,7 @@ it holds; the Saturday workflow renders only on batch weeks.
 | `src/pickers/*.ts` | Turn the site's data into each clip's props and caption text |
 | `src/props.ts` | The props of every composition (plain JSON) |
 | `src/compositions/*.tsx` | The templates; `shared.tsx` is the common beat sheet |
-| `src/brand/*` | Theme, fonts, motion helpers, chart primitives, plate, closing card |
+| `src/brand/*` | Theme (display-face switch), fonts, motion helpers, chart primitives, plate, the example result card (`ResultCard.tsx`), closing card |
 | `src/timing.ts` | Each composition's length and poster frame |
 | `src/captions.ts` | captions.json: caption, hashtags, UTM links per platform |
 | `src/cli/render.ts` | Bundle + render a week (what the Saturday workflow runs) |
@@ -48,6 +48,13 @@ The site's modules are reached through its `@/` alias (`src/webpack.ts` and
 build or the root `tsc --noEmit`; the root ESLint does lint `social/src`.
 
 ## Rules
+
+- The display face is one switch: `DISPLAY_FACE` in `src/brand/theme.ts`.
+  `"geist"` (default) is the website's face; `"serif"` is Instrument Serif,
+  the PDF report's. Flip it and `npm run gallery` to compare. Posters of both:
+  `previews/2026-12-site-alignment/`.
+- The closing card is the homepage's "What you'll see" example result
+  (`src/brand/ResultCard.tsx`), drawn from the site's invented example cars.
 
 - Never a real registration: the plate on the closing card is a sample plate
   from `src/components/home/sample-cars.ts`. The test fails any caption with a

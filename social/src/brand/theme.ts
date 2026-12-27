@@ -25,11 +25,51 @@ export const T = {
   risk: "#F87171",
 } as const;
 
+/**
+ * The display face (headlines, big numbers, the domain on the closing card).
+ *
+ * One switch. "geist" is the website's own face (Geist sans, no serif anywhere
+ * on the site) and is the default. "serif" is Instrument Serif, the PDF
+ * report's headline face, which the clips used until Dec 2026; the font file
+ * is still loaded either way, so flipping this one constant and re-rendering
+ * is the whole comparison. Nothing else in the clips names a display face.
+ */
+export type DisplayFace = "geist" | "serif";
+export const DISPLAY_FACE = "geist" as DisplayFace;
+
+const DISPLAYS = {
+  geist: {
+    family: "'Geist', system-ui, sans-serif",
+    weight: 700,
+    /** em: Geist is wider than the serif, so letters pull in a little. */
+    tracking: -0.03,
+    /** Same headline, same box: Geist at the serif's size runs about a fifth wider. */
+    scale: 0.82,
+    /** Geist has no italic, so emphasised words take the cyan only. */
+    italicEm: false,
+  },
+  serif: {
+    family: "'Instrument Serif', Georgia, serif",
+    weight: 400,
+    tracking: -0.01,
+    scale: 1,
+    italicEm: true,
+  },
+} as const;
+
+export const DISPLAY = DISPLAYS[DISPLAY_FACE];
+
 export const FONT = {
-  display: "'Instrument Serif', Georgia, serif",
+  display: DISPLAY.family,
   sans: "'Geist', system-ui, sans-serif",
   mono: "'Geist Mono', ui-monospace, monospace",
 } as const;
+
+/** The display face at a size the serif would use: family, weight, tracking and size together. */
+export function displayStyle(size: number, extraTracking = 0): { fontFamily: string; fontWeight: number; fontSize: number; letterSpacing: string } {
+  const fontSize = Math.round(size * DISPLAY.scale);
+  return { fontFamily: DISPLAY.family, fontWeight: DISPLAY.weight, fontSize, letterSpacing: `${(DISPLAY.tracking + extraTracking).toFixed(3)}em` };
+}
 
 /** 1080 × 1920 portrait, 30 fps, 20 seconds. */
 export const VIDEO = {

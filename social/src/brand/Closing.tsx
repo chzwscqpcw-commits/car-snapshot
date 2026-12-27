@@ -1,37 +1,41 @@
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { Bolt } from "./Bolt";
-import { pop, rise } from "./motion";
-import { Plate } from "./Plate";
-import { DOMAIN, FONT, T } from "./theme";
+import { rise } from "./motion";
+import { ResultCard, sampleCarFor } from "./ResultCard";
+import { DISPLAY, DOMAIN, FONT, SAFE, T, displayStyle } from "./theme";
 
 /**
- * The sign-off: the yellow plate, the domain and one line of what to do.
- * Sits in its own Sequence over the last seconds of every clip.
+ * The sign-off, in the homepage's own words: "The free number plate checker",
+ * the example result card the site opens with (an invented car, never a real
+ * registration), the domain, one line of what to do, and "No signup, no
+ * email". Sits in its own Sequence over the last seconds of every clip.
  */
 export const Closing: React.FC<{ cta: string; plate: string }> = ({ cta, plate }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const bg = interpolate(frame, [0, 12], [0, 1], { extrapolateRight: "clamp" });
-  const p = pop(frame, fps, 6);
-  const l1 = rise(frame, fps, 18);
-  const l2 = rise(frame, fps, 26);
-  const l3 = rise(frame, fps, 34);
+  const l0 = rise(frame, fps, 4);
+  const l1 = rise(frame, fps, 70);
+  const l2 = rise(frame, fps, 78);
+  const l3 = rise(frame, fps, 86);
+  const car = sampleCarFor(plate);
   return (
-    <AbsoluteFill style={{ background: `rgba(7, 11, 20, ${bg * 0.97})`, alignItems: "center", justifyContent: "center" }}>
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 40, marginTop: -120 }}>
-        <div style={{ transform: `scale(${0.7 + p * 0.3}) rotate(${(1 - p) * -4}deg)`, opacity: p }}>
-          <Plate text={plate} scale={1.05} />
+    <AbsoluteFill style={{ background: `rgba(7, 11, 20, ${bg})` }}>
+      <div style={{ position: "absolute", left: SAFE.x, top: 140, width: SAFE.w, height: SAFE.bottom - 140, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "space-between" }}>
+        <div style={{ ...displayStyle(64), lineHeight: 1.05, color: T.ink, whiteSpace: "nowrap", opacity: l0.opacity, transform: `translateY(${l0.y}px)` }}>
+          The free <span style={{ color: T.accent, fontStyle: DISPLAY.italicEm ? "italic" : "normal" }}>number plate</span> checker
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 18, opacity: l1.opacity, transform: `translateY(${l1.y}px)`, marginTop: 20 }}>
+        <ResultCard car={car} start={14} />
+        <div style={{ display: "flex", alignItems: "center", gap: 18, opacity: l1.opacity, transform: `translateY(${l1.y}px)` }}>
           <Bolt size={44} />
-          <div style={{ fontFamily: FONT.display, fontSize: 92, letterSpacing: -1, color: T.ink }}>{DOMAIN}</div>
+          <div style={{ ...displayStyle(92), color: T.ink }}>{DOMAIN}</div>
         </div>
-        <div style={{ fontSize: 46, color: T.soft, fontWeight: 500, textAlign: "center", maxWidth: 860, lineHeight: 1.25, opacity: l2.opacity, transform: `translateY(${l2.y}px)` }}>
+        <div style={{ fontSize: 38, color: T.soft, fontWeight: 500, textAlign: "center", maxWidth: 900, lineHeight: 1.25, textWrap: "balance", opacity: l2.opacity, transform: `translateY(${l2.y}px)` }}>
           {cta}
         </div>
         <div style={{ fontFamily: FONT.mono, fontSize: 28, letterSpacing: 3, color: T.accent, textTransform: "uppercase", opacity: l3.opacity, transform: `translateY(${l3.y}px)` }}>
-          Free · No sign-up
+          No signup, no email
         </div>
       </div>
     </AbsoluteFill>

@@ -4,11 +4,11 @@
  */
 import { SAFE } from "../brand/theme";
 
-/** A row is its label, the gap under it and the bar; less than this and rows draw over each other. */
-export const MIN_ROW_HEIGHT = 80;
+/** A row is its label, the gap under it and the bar; less than this (46 px of label, 10 of gap, a 22 px bar) and rows draw over each other. */
+export const MIN_ROW_HEIGHT = 78;
 const MAX_ROW_HEIGHT = 118;
-/** Kept free under the bars for the outro line. */
-export const OUTRO_SPACE = 130;
+/** Kept free under the bars for the key (UK average) and the outro line. */
+export const OUTRO_SPACE = 170;
 
 export function barRowHeight(rows: number, top: number, reserve: number = OUTRO_SPACE): number {
   return Math.min(MAX_ROW_HEIGHT, Math.floor((SAFE.bottom - reserve - top) / rows));

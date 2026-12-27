@@ -1,7 +1,7 @@
 import React from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import { ease, pop, rise } from "../brand/motion";
-import { FONT, SAFE, T } from "../brand/theme";
+import { SAFE, T, displayStyle } from "../brand/theme";
 import { fmtInt } from "../format";
 import type { BigNumberProps } from "../props";
 import { Clip } from "./shared";
@@ -50,11 +50,9 @@ export const BigNumber: React.FC<BigNumberProps> = (p) => {
       <div style={{ position: "absolute", left: SAFE.x, top: 640, width: SAFE.w, textAlign: "center" }}>
         <div
           style={{
-            fontFamily: FONT.display,
-            fontSize: size,
+            ...displayStyle(size, -0.01),
             lineHeight: 1,
             color: T.accent,
-            letterSpacing: -2,
             fontVariantNumeric: "tabular-nums",
             whiteSpace: "nowrap",
             opacity: intro,
