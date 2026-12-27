@@ -96,7 +96,8 @@ export function captionsFile(builds: WeekBuild | WeekBuild[]): CaptionsFile {
         topic: c.slot.topic,
         title: c.picked.title,
         headline: headlineText(c.picked.props.hook),
-        caption: fullCaption(c.picked.caption, c.picked.tags, c.slot.audience),
+        // A synthetic voice is said to be one (the voice service requires it; see audio/voice.ts).
+        caption: fullCaption(`${c.picked.caption}${c.picked.props.audio?.voice ? " The voice-over is AI-generated." : ""}`, c.picked.tags, c.slot.audience),
         source: c.picked.source,
         sourceDate: c.picked.sourceDate,
         utm: Object.fromEntries(PLATFORMS.map((p) => [p, utmLink(p, week)])) as CaptionEntry["utm"],

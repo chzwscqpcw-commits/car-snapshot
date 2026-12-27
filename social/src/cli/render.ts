@@ -1,7 +1,7 @@
 /**
  * Render a week's three clips, their stills and captions.json:
  *
- *   npm run social:render -- --week 2026-W45 [--out social/out/2026-W45] [--silent] [--still-only]
+ *   npm run social:render -- --week 2026-W45 [--out social/out/2026-W45] [--silent] [--no-sfx] [--voice] [--still-only]
  *
  * Runs from the repo root (the root script) or from social/ (npm run render).
  * A relative --out is relative to the directory npm was started in, either way
@@ -19,6 +19,8 @@ import { renderMedia, renderStill, selectComposition } from "@remotion/renderer"
 import { batchWeeks, parseWeekLabel, upcomingWeek } from "../calendar";
 import { captionsFile } from "../captions";
 import { outBase } from "../outdir";
+import { applyAudio } from "../audio/plan";
+import { TRACKS } from "../audio/tracks";
 import { buildWeek } from "../plan";
 import { timingFor } from "../timing";
 import { withSiteAlias } from "../webpack";
@@ -33,16 +35,20 @@ async function main() {
     return i >= 0 ? args[i + 1] : undefined;
   };
   const week = flag("week") ? parseWeekLabel(flag("week")!) : upcomingWeek();
-  const musicFile = path.join(SOCIAL_DIR, "public", "audio", "track.mp3");
   let music = !args.includes("--silent");
-  if (music && !existsSync(musicFile)) {
-    console.warn(`No music track at ${musicFile}; rendering silent.`);
+  const missing = Object.values(TRACKS).filter((t) => !existsSync(path.join(SOCIAL_DIR, "public", t.file)));
+  if (music && missing.length) {
+    console.warn(`No music file at ${missing.map((t) => t.file).join(", ")}; rendering silent.`);
     music = false;
   }
+  // Sound: --silent turns everything off; --no-sfx only the effects; --voice asks for the AI voice-over (needs SOCIAL_VOICE_API_KEY).
+  const audioOpts = { sfx: !args.includes("--no-sfx"), voice: args.includes("--voice") };
   const stillOnly = args.includes("--still-only");
 
   const nWeeks = Math.max(1, Number(flag("weeks") ?? 1));
-  const builds = batchWeeks(week, nWeeks).map((w) => buildWeek(w, music));
+  const weeks = batchWeeks(week, nWeeks);
+  const builds = weeks.map((w) => buildWeek(w, music));
+  for (const [i, b] of builds.entries()) await applyAudio(weeks[i], b, audioOpts, console.log);
   const first = builds[0].plan.label;
   const last = builds[builds.length - 1].plan.label;
   const outDir = path.resolve(outBase(), flag("out") ?? path.join(SOCIAL_DIR, "out", nWeeks > 1 ? `${first}-${last}` : first));
@@ -50,8 +56,8 @@ async function main() {
 
   const captions = captionsFile(builds);
   writeFileSync(path.join(outDir, "captions.json"), JSON.stringify(captions, null, 2) + "\n");
-  console.log(`${nWeeks > 1 ? `Weeks ${first} to ${last}` : `Week ${first}`} (from Monday ${builds[0].plan.monday}), music ${music ? "on" : "off"}`);
-  for (const build of builds) for (const c of build.clips) console.log(`  ${build.plan.label}  ${c.slot.day.padEnd(9)} ${c.slot.topic.padEnd(16)} ${c.picked.title}`);
+  console.log(`${nWeeks > 1 ? `Weeks ${first} to ${last}` : `Week ${first}`} (from Monday ${builds[0].plan.monday}), music ${music ? "on" : "off"}${music ? `, effects ${audioOpts.sfx ? "on" : "off"}, voice ${audioOpts.voice ? "requested" : "off"}` : ""}`);
+  for (const build of builds) for (const c of build.clips) console.log(`  ${build.plan.label}  ${c.slot.day.padEnd(9)} ${c.slot.topic.padEnd(16)} ${c.picked.title}${c.picked.props.audio ? `  [${c.picked.props.audio.track}${c.picked.props.audio.voice ? " + voice" : ""}]` : ""}`);
 
   const started = Date.now();
   console.log("Bundling…");

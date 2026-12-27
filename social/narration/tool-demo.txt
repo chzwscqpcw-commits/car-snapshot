@@ -1,0 +1,11 @@
+# Narration for the "tool-demo" clip (the phone checking a sample car).
+# One line per spoken line: the frame it should start on (30 fps), a bar, the
+# words. Frames follow the on-screen steps (DEMO.steps in
+# src/compositions/ToolDemo.tsx). A line that would overlap the one before is
+# moved to just after it. Plain words, no hype, no partner names, no figures
+# that are not on screen.
+16 | Type any UK number plate.
+146 | Tap check.
+200 | You get the MOT status, and when it runs out.
+292 | Then the mileage at each test, and the full test history.
+402 | It's free, and there's no sign-up.

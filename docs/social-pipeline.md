@@ -327,6 +327,64 @@ from the 3 January batch (2027-W01): if the answer is no, do not queue it.
   caption. `npm run social:check` runs the calendar test that enforces the
   caption rules; `npm test` covers the email section.
 
+## Sound: music, effects and the voice-over
+
+All of it is mixed into the MP4 (Buffer cannot add a TikTok sound), by one
+component, `src/audio/ClipAudio.tsx`, which the shared frame renders. Many
+people watch muted, so every clip stays fully captioned on screen. Licences and
+sources: `social/CREDITS.md`.
+
+- **Music rotates.** Six Mixkit tracks. Each format has its own short list
+  (`POOLS` in `src/audio/tracks.ts`: data bars, tables, tool demo,
+  this-or-that, seasonal) and the track is a pure function of the clip's
+  place in the series: the same week always gets the same track, and no two
+  clips in a row (the Friday and the next Monday too) share one. The nine weeks
+  already queued (to 2026-W53) keep "Digital Clouds"; the rotation starts at
+  2027-W01. `npm test` replays 130 weeks to prove it. To see a week's tracks,
+  `npm run social:render -- --week <week> --still-only` prints them in the clip
+  list. To add a track: put the file in `public/audio/music/` (24 s,
+  about -14 LUFS; the recipe is in `CREDITS.md`), add it to `TRACKS` and the
+  right `POOLS`, and record its licence reading in `CREDITS.md`.
+- **Effects are light and on the animation's beats.** `src/audio/cues.ts`
+  turns each composition's own timing constants (the beat sheet in
+  `compositions/shared.tsx`, `TOT`, `DEMO`, `COUNT`, the bar stagger) into
+  cue frames: a tick as each row or number arrives, a whoosh as a block moves
+  in, a soft hit on the answer, a light close on the closing card. Levels are
+  `SFX_GAIN` there; the files come from `npm run sfx` (in `social/`). Retime an
+  animation and its sounds follow, because they read the same constants.
+- **Voice-over (two formats, off by default).** The tool demo and the
+  big-number clip have a script each in `social/narration/`; the
+  big-number lines are filled from the clip's own on-screen text. `--voice` asks
+  for it, and it only happens if `SOCIAL_VOICE_API_KEY` is set in the
+  environment (a repository secret in Actions, never in a file or a log).
+  No key, or any error from the service: the clip is rendered with music and
+  effects only, and the log says so. A clip that does have a voice says
+  "The voice-over is AI-generated." in its caption, and the music dips under
+  it. Lines are cached in `social/.voice-cache` (ignored by git), so a
+  re-render is free and sounds the same. Nothing sends the voice flag from the
+  Saturday workflow; turning it on is a decision for the founder (below).
+- **Loudness.** Tracks sit at about -14 LUFS and the bed plays at -0.4 dB; a
+  rendered clip lands around -15 LUFS with true peaks under -1 dBTP.
+  `npm test` checks every track and effect file; to check a render:
+  `npm --prefix social run audio:stats -- social/out/<week>/*.mp4`, or
+  `SOCIAL_RENDERED_DIR=social/out/<week> npm --prefix social test`.
+- **Switches.** `--silent`: no sound at all (as before). `--no-sfx`: music
+  only. Leave out `--voice`: no voice. The Saturday workflow renders music and
+  effects, no voice.
+
+**Before switching the voice on** (founder's call): create an account with the
+text-to-speech provider (this repository does not), put its key in the repo's
+Actions secrets as `SOCIAL_VOICE_API_KEY`, add `--voice` to the render step,
+and tick the platform's AI label if the scheduler offers one. The provider's
+rule: it requires telling listeners the voice is AI, which the caption line
+does. TikTok's current guidelines ask for the label on realistic-looking
+scenes or people; they do not mention a plain narration, so this is a
+judgement, and the platform's own "AI-generated" switch costs nothing to set.
+Meta's current Instagram rule is about content that could be mistaken for real
+footage, and its API has an `is_ai_generated` field (from 22 Jun 2026), which
+Buffer's posting API may not pass on. Terms and labelling pages were read on
+27 Dec 2026 and change; read them again before the first voiced post.
+
 ## The newer formats (from 2027-W01)
 
 Three formats that look unlike the chart clips, so the feeds are not samey:

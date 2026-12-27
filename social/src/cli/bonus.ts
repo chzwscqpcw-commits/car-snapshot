@@ -34,7 +34,7 @@ async function main() {
   const i = args.indexOf("--out");
   const outDir = path.resolve(outBase(), i >= 0 ? args[i + 1] : path.join(SOCIAL_DIR, "out", CAMPAIGN));
   mkdirSync(outDir, { recursive: true });
-  const music = existsSync(path.join(SOCIAL_DIR, "public", "audio", "track.mp3"));
+  const music = existsSync(path.join(SOCIAL_DIR, "public", "audio", "music", "digital-clouds.mp3"));
   const captions = {
     week: CAMPAIGN,
     weeks: [] as string[],
