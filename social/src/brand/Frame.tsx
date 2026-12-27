@@ -1,5 +1,6 @@
 import React from "react";
-import { AbsoluteFill, Audio, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { ClipAudio } from "../audio/ClipAudio";
 import { Bolt } from "./Bolt";
 import { ensureFonts } from "./fonts";
 import { DOMAIN, FONT, SAFE, T } from "./theme";
@@ -22,24 +23,14 @@ export interface FrameProps {
  */
 export const Frame: React.FC<FrameProps> = ({ eyebrow, source, music, children }) => {
   const frame = useCurrentFrame();
-  const { durationInFrames, fps } = useVideoConfig();
+  const { fps } = useVideoConfig();
   const drift = Math.sin(frame / (fps * 4)) * 40;
   // Fully in on frame 0: the first frame is the poster the networks show.
   const headerIn = interpolate(frame, [-14, 0], [0, 1], { extrapolateRight: "clamp" });
 
   return (
     <AbsoluteFill style={{ background: T.bg, fontFamily: FONT.sans, color: T.ink, overflow: "hidden" }}>
-      {music ? (
-        <Audio
-          src={staticFile("audio/track.mp3")}
-          volume={(f) =>
-            interpolate(f, [0, 24, durationInFrames - 50, durationInFrames - 4], [0, 0.55, 0.55, 0], {
-              extrapolateLeft: "clamp",
-              extrapolateRight: "clamp",
-            })
-          }
-        />
-      ) : null}
+      {music ? <ClipAudio /> : null}
 
       {/* glow */}
       <div

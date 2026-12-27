@@ -28,7 +28,7 @@ function readable(color: string | undefined): string {
 }
 
 /** Frames between one bar starting and the next. */
-const STAGGER = 18;
+export const STAGGER = 18;
 
 export const Bars: React.FC<{
   data: BarDatum[];

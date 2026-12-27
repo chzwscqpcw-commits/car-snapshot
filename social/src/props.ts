@@ -13,6 +13,8 @@ export interface Common {
   /** The sample plate on the closing card (never a real registration). */
   plate: string;
   music: boolean;
+  /** The clip's sound (track, effects, voice); set by buildWeek, absent in Studio. See src/audio. */
+  audio?: import("./audio/tracks").AudioPlan;
 }
 
 export interface RankRow {

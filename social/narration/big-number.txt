@@ -1,0 +1,6 @@
+# Narration for the "big-number" clip (one statistic held on screen).
+# Same format as tool-demo.txt. {number} is the figure as it is said aloud,
+# {label} and {explain} are the clip's own on-screen lines, so the voice never
+# says anything the captions do not.
+30 | {number} {label}.
+120 | {explain}
