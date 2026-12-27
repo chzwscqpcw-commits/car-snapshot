@@ -10,8 +10,8 @@
  * key is read from the environment, never written to a file, a log or the
  * repository; in GitHub Actions it would be a repository secret.
  *
- * Provider: OpenAI's text-to-speech endpoint with a stock voice (no cloned
- * voice). Its usage policies require telling listeners the voice is AI: a
+ * Provider: a text-to-speech service's speech endpoint (ENDPOINT below) with a stock voice (no cloned
+ * voice). Its terms ask for telling listeners the voice is AI-generated: a
  * clip with a voice-over says so in its caption (see captions.ts), and
  * docs/social-pipeline.md has the terms and the platforms' labelling rules.
  * Lines are cached under .voice-cache/ by their text, so a re-render costs
