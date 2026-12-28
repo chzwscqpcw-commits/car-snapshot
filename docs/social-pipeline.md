@@ -359,8 +359,16 @@ sources: `social/CREDITS.md`.
   environment (a repository secret in Actions, never in a file or a log).
   No key, or any error from the service: the clip is rendered with music and
   effects only, and the log says so. A clip that does have a voice says
-  "The voice-over is AI-generated." in its caption, and the music dips under
-  it. Lines are cached in `social/.voice-cache` (ignored by git), so a
+  "The voice-over is AI-generated." in its caption, and the music and the
+  effects drop well below it while it speaks (the voice sits at about -13 LUFS).
+  The default provider is Google Cloud Text-to-Speech, a British female
+  Chirp 3: HD voice at a slightly quick rate (`SOCIAL_VOICE_RATE`, 1.08). The
+  key is a Google Cloud API key restricted to that one API, in
+  `SOCIAL_VOICE_API_KEY`. `npm run social:voices` makes a sample of each
+  British female voice in `/tmp/voice-samples`; set `SOCIAL_VOICE_NAME` to
+  the one chosen. `SOCIAL_VOICE_PROVIDER=openai` keeps the earlier path
+  (`SOCIAL_VOICE_STYLE`, `SOCIAL_VOICE_MODEL`), but that service retires its
+  speech models on 6 Jan 2027. Lines are cached in `social/.voice-cache` (ignored by git), so a
   re-render is free and sounds the same. Nothing sends the voice flag from the
   Saturday workflow; turning it on is a decision for the founder (below).
 - **Loudness.** Tracks sit at about -14 LUFS and the bed plays at -0.4 dB; a

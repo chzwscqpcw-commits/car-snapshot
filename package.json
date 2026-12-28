@@ -47,6 +47,7 @@
     "social:render": "npm --prefix social run render --",
     "social:plan": "npm --prefix social run plan --",
     "social:preview": "npm --prefix social run preview",
+    "social:voices": "npm --prefix social run voices --",
     "social:check": "npm --prefix social run typecheck && npm --prefix social test",
     "deploy": "vercel build --prod && vercel deploy --prebuilt --prod --archive=tgz",
     "test:data-registry": "npx tsx scripts/test-data-registry.ts",
