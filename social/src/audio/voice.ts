@@ -34,7 +34,7 @@ const ENDPOINT =
   (PROVIDER === "google" ? "https://texttospeech.googleapis.com/v1/text:synthesize" : "https://api.openai.com/v1/audio/speech");
 const MODEL = process.env.SOCIAL_VOICE_MODEL || "gpt-4o-mini-tts";
 /** A British female voice by default; `npm run social:voices` makes a sample of each to choose from. */
-const VOICE = process.env.SOCIAL_VOICE_NAME || (PROVIDER === "google" ? "en-GB-Chirp3-HD-Leda" : "coral");
+const VOICE = process.env.SOCIAL_VOICE_NAME || (PROVIDER === "google" ? "en-GB-Chirp3-HD-Aoede" : "coral");
 /** Speaking rate for the Google voices (1 is natural; a little quicker sounds less robotic). */
 const RATE = Number(process.env.SOCIAL_VOICE_RATE) || 1.08;
 /** How the voice should sound, for models that take a style instruction. */
