@@ -28,8 +28,15 @@ const SOCIAL_DIR = path.resolve(__dirname, "..", "..");
 const KEY_VAR = "SOCIAL_VOICE_API_KEY";
 // Overridable only so the wiring can be tested against a local stand-in.
 const ENDPOINT = process.env.SOCIAL_VOICE_ENDPOINT || "https://api.openai.com/v1/audio/speech";
-const MODEL = process.env.SOCIAL_VOICE_MODEL || "tts-1";
-const VOICE = process.env.SOCIAL_VOICE_NAME || "fable";
+const MODEL = process.env.SOCIAL_VOICE_MODEL || "gpt-4o-mini-tts";
+const VOICE = process.env.SOCIAL_VOICE_NAME || "coral";
+/** How the voice should sound, for models that take a style instruction. */
+const STYLE =
+  process.env.SOCIAL_VOICE_STYLE ||
+  "Speak as a young British woman: bright, upbeat and friendly, with lively energy, but softly spoken and relaxed, never loud or salesy. Clear, natural pacing.";
+/** Loudness of each spoken line before mixing (LUFS). Bump LEVEL_TAG with it, so cached lines are made again. */
+const LUFS = -13;
+const LEVEL_TAG = "v2";
 const FPS = 30;
 
 /** The narration file of each composition that has one. */
@@ -91,7 +98,7 @@ function probeSeconds(file: string): number {
 }
 
 async function speak(text: string, key: string): Promise<string> {
-  const hash = createHash("sha1").update(`${MODEL}|${VOICE}|${text}`).digest("hex").slice(0, 16);
+  const hash = createHash("sha1").update(`${LEVEL_TAG}|${MODEL}|${VOICE}|${MODEL.startsWith("gpt-4o") ? STYLE : ""}|${text}`).digest("hex").slice(0, 16);
   const cache = path.join(SOCIAL_DIR, ".voice-cache");
   mkdirSync(cache, { recursive: true });
   const out = path.join(cache, `${hash}.mp3`);
@@ -99,14 +106,14 @@ async function speak(text: string, key: string): Promise<string> {
   const res = await fetch(ENDPOINT, {
     method: "POST",
     headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
-    body: JSON.stringify({ model: MODEL, voice: VOICE, input: text, response_format: "mp3" }),
+    body: JSON.stringify({ model: MODEL, voice: VOICE, input: text, response_format: "mp3", ...(MODEL.startsWith("gpt-4o") ? { instructions: STYLE } : {}) }),
   });
   // Never echo the response body or headers: say only the status.
   if (!res.ok) throw new Error(`the voice service answered ${res.status}`);
   const raw = out + ".raw";
   writeFileSync(raw, Buffer.from(await res.arrayBuffer()));
-  // Level it like the rest of the mix (about -16 LUFS, peaks under -1.5 dB).
-  execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-i", raw, "-af", "loudnorm=I=-16:TP=-1.5:LRA=7", "-ar", "44100", "-ac", "1", "-b:a", "96k", out]);
+  // Level it above the music bed (about -13 LUFS, peaks under -1.5 dB).
+  execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-i", raw, "-af", `loudnorm=I=${LUFS}:TP=-1.5:LRA=7`, "-ar", "44100", "-ac", "1", "-b:a", "96k", out]);
   return out;
 }
 

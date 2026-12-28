@@ -359,8 +359,11 @@ sources: `social/CREDITS.md`.
   environment (a repository secret in Actions, never in a file or a log).
   No key, or any error from the service: the clip is rendered with music and
   effects only, and the log says so. A clip that does have a voice says
-  "The voice-over is AI-generated." in its caption, and the music dips under
-  it. Lines are cached in `social/.voice-cache` (ignored by git), so a
+  "The voice-over is AI-generated." in its caption, and the music and the
+  effects drop well below it while it speaks (the voice sits at about -13 LUFS).
+  The voice is a young, bright, softly spoken woman by default; change it with
+  `SOCIAL_VOICE_NAME` (a stock voice), `SOCIAL_VOICE_STYLE` (the spoken
+  description) or `SOCIAL_VOICE_MODEL`. Lines are cached in `social/.voice-cache` (ignored by git), so a
   re-render is free and sounds the same. Nothing sends the voice flag from the
   Saturday workflow; turning it on is a decision for the founder (below).
 - **Loudness.** Tracks sit at about -14 LUFS and the bed plays at -0.4 dB; a

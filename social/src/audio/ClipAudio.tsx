@@ -11,8 +11,10 @@ import { LEGACY_TRACK, TRACKS, type AudioPlan } from "./tracks";
 
 /** The music bed's level under everything else (the files sit at about -14 LUFS), and while someone is speaking. */
 export const BED = 0.95;
-export const BED_UNDER_VOICE = 0.3;
-/** Voice-over level: the files are normalised to about -16 LUFS. */
+export const BED_UNDER_VOICE = 0.18;
+/** Sound effects are held back while someone is speaking. */
+const SFX_UNDER_VOICE = 0.4;
+/** Voice-over level: the files are normalised to about -13 LUFS. */
 const VOICE_GAIN = 1;
 
 /** The compositions' own beat constants, so a retimed animation takes its sounds with it. */
@@ -54,7 +56,7 @@ export const ClipAudio: React.FC = () => {
       <Audio src={staticFile(TRACKS[plan.track].file)} volume={(f) => bedGain(f, durationInFrames, plan.voice)} />
       {cues.map((q, i) => (
         <Sequence key={`${q.sfx}-${q.at}-${i}`} from={q.at} durationInFrames={SFX_FRAMES[q.sfx]} layout="none">
-          <Audio src={staticFile(`audio/sfx/${q.sfx}.wav`)} volume={SFX_GAIN[q.sfx]} />
+          <Audio src={staticFile(`audio/sfx/${q.sfx}.wav`)} volume={SFX_GAIN[q.sfx] * ((plan.voice ?? []).some((v) => q.at >= v.from - 4 && q.at <= v.from + v.frames) ? SFX_UNDER_VOICE : 1)} />
         </Sequence>
       ))}
       {(plan.voice ?? []).map((v) => (
