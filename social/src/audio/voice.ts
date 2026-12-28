@@ -37,6 +37,8 @@ const STYLE =
 /** Loudness of each spoken line before mixing (LUFS). Bump LEVEL_TAG with it, so cached lines are made again. */
 const LUFS = -13;
 const LEVEL_TAG = "v3";
+/** Playback speeds tried in turn; the first that fits the clip is used. */
+const TEMPOS = [1, 1.06, 1.12, 1.2];
 const FPS = 30;
 
 /** The narration file of each composition that has one. */
@@ -143,20 +145,32 @@ export async function makeVoice(
     const filled = fillNarration(lines, props);
     const dir = path.join(SOCIAL_DIR, "public", "audio", "voice");
     mkdirSync(dir, { recursive: true });
-    const placed: NonNullable<AudioPlan["voice"]> = [];
-    let free = 0;
-    for (const [i, l] of filled.entries()) {
+    const files: Array<{ file: string; seconds: number; from: number }> = [];
+    for (const l of filled) {
       const file = await speak(l.text, key);
-      const frames = Math.ceil(probeSeconds(file) * FPS);
-      const from = Math.max(l.from, free);
-      const name = `${clipId}-${i + 1}.mp3`;
-      writeFileSync(path.join(dir, name), readFileSync(file));
-      placed.push({ file: `audio/voice/${name}`, from, frames });
-      free = from + frames + 6;
+      files.push({ file, seconds: probeSeconds(file), from: l.from });
     }
-    // Must be done before the clip ends, or the voice is dropped rather than cut.
-    if (free > totalFrames - 20) return { skip: "the lines run past the end of the clip" };
-    return { voice: placed, script: filled.map((l) => l.text).join(" ") };
+    // Natural pace first; if the lines would not finish in time, speed them up
+    // a little (pitch unchanged) rather than lose the voice.
+    for (const tempo of TEMPOS) {
+      const placed: NonNullable<AudioPlan["voice"]> = [];
+      let free = 0;
+      for (const [i, f] of files.entries()) {
+        const frames = Math.ceil((f.seconds / tempo) * FPS);
+        const from = Math.max(f.from, free);
+        placed.push({ file: `audio/voice/${clipId}-${i + 1}.mp3`, from, frames });
+        free = from + frames + 6;
+      }
+      // Must be done before the clip ends, or the voice is dropped rather than cut.
+      if (free > totalFrames - 20) continue;
+      for (const [i, f] of files.entries()) {
+        const dest = path.join(dir, `${clipId}-${i + 1}.mp3`);
+        if (tempo === 1) writeFileSync(dest, readFileSync(f.file));
+        else execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-i", f.file, "-af", `atempo=${tempo}`, "-b:a", "96k", dest]);
+      }
+      return { voice: placed, script: filled.map((l) => l.text).join(" ") };
+    }
+    return { skip: "the lines run past the end of the clip, even sped up" };
   } catch (e) {
     return { skip: e instanceof Error ? e.message : "the voice step failed" };
   }
