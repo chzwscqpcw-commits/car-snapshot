@@ -28,30 +28,26 @@ export const Drift: React.FC<{ children: React.ReactNode; to: number }> = ({ chi
 };
 
 /**
- * A soft light band that sweeps across a region again and again, starting at
- * `from`. The region is in absolute canvas pixels.
+ * A soft band of light that sweeps the whole canvas, top to bottom and from
+ * beyond one edge to beyond the other, so it never starts or stops partway
+ * across the picture.
  */
-export const Sheen: React.FC<{ from: number; top: number; height: number; period?: number; travel?: number }> = ({
-  from,
-  top,
-  height,
-  period = 96,
-  travel = 56,
-}) => {
+export const Sheen: React.FC<{ from: number; period?: number; travel?: number }> = ({ from, period = 96, travel = 60 }) => {
   const frame = useCurrentFrame();
   if (frame < from) return null;
   const k = ((frame - from) % period) / travel;
-  if (k > 1.4) return null;
-  const left = interpolate(k, [0, 1.4], [-0.3, 1.2]);
+  if (k > 1) return null;
+  const width = 300;
+  const left = interpolate(k, [0, 1], [-width - 400, 1080 + 400]);
   return (
     <div
       style={{
         position: "absolute",
-        left: SAFE.x + left * SAFE.w,
-        top,
-        width: 200,
-        height,
-        background: "linear-gradient(90deg, rgba(241,245,249,0) 0%, rgba(241,245,249,0.09) 50%, rgba(241,245,249,0) 100%)",
+        left,
+        top: -200,
+        width,
+        height: 2320,
+        background: "linear-gradient(90deg, rgba(241,245,249,0) 0%, rgba(241,245,249,0.07) 50%, rgba(241,245,249,0) 100%)",
         transform: "skewX(-18deg)",
         pointerEvents: "none",
       }}
