@@ -1,6 +1,5 @@
 /**
- * The AI voice-over: two clips only (the tool demo and the big-number data
- * clip), opt-in, and silent about it when it cannot run.
+ * The AI voice-over: every format except the 404 game, opt-in, and silent about it when it cannot run.
  *
  *   npm run social:render -- --week 2027-W01 --voice
  *
@@ -54,6 +53,16 @@ export const NARRATED: Partial<Record<CompositionId, string>> = {
   BigNumber: "big-number.txt",
   WorthAfter: "chart-clip.txt",
   FailReasons: "chart-clip.txt",
+  Theft: "chart-clip.txt",
+  Colours: "chart-clip.txt",
+  Registrations: "chart-clip.txt",
+  ValueTable: "chart-clip.txt",
+  UsedPriceTrend: "chart-clip.txt",
+  PassByArea: "chart-clip.txt",
+  PassByModel: "chart-clip.txt",
+  SeasonDue: "chart-clip.txt",
+  HowManyLeft: "how-many-left.txt",
+  ThisOrThat: "this-or-that.txt",
 };
 
 export interface Line {
@@ -98,7 +107,8 @@ function onScreen(v: unknown): string {
     .replace(/£(\d{1,3}(?:,\d{3})+)/g, (_, n: string) => `${inWords(Number(n.replace(/,/g, "")))} pounds`)
     .replace(/\b\d{1,3}(?:,\d{3})+\b/g, (n) => inWords(Number(n.replace(/,/g, ""))))
     .replace(/(\d)%/g, "$1 percent")
-    .replace(/(\d)k\+/g, "$1k plus");
+    .replace(/(\d)k\+/g, "$1k plus")
+    .replace(/(\d)m\b/g, "$1 million");
 }
 
 const ONES = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
@@ -118,6 +128,16 @@ export function inWords(n: number): string {
   return `${head}${rest % 100 === 0 && n < 1e6 ? " " : ", "}${inWords(rest)}`;
 }
 
+/** This-or-that: who fails first time more often, and both rates as whole percents. */
+function versus(props: Record<string, unknown>): Record<string, string> {
+  const a = props.a as { name?: string; fail?: number } | undefined;
+  const b = props.b as { name?: string; fail?: number } | undefined;
+  if (!a || !b) return {};
+  const aWins = props.failsMore === "a";
+  const [w, l] = aWins ? [a, b] : [b, a];
+  return { winner: String(w.name ?? ""), loser: String(l.name ?? ""), winnerFail: String(Math.round(w.fail ?? 0)), loserFail: String(Math.round(l.fail ?? 0)) };
+}
+
 /** The words of each line, with the clip's own text filled in. */
 export function fillNarration(lines: Line[], props: Record<string, unknown>): Line[] {
   const vars: Record<string, string> = {
@@ -125,6 +145,12 @@ export function fillNarration(lines: Line[], props: Record<string, unknown>): Li
     label: String(props.label ?? ""),
     explain: String(props.explain ?? ""),
     hook: (Array.isArray(props.hook) ? props.hook : []).map((s: unknown) => (typeof s === "string" ? s : String((s as { em?: string }).em ?? ""))).join(""),
+    name: String(props.name ?? ""),
+    licensed: inWords(Math.round(Number(props.licensed ?? 0))),
+    sorn: inWords(Math.round(Number(props.sorn ?? 0))),
+    a: String((props.a as { name?: string } | undefined)?.name ?? ""),
+    b: String((props.b as { name?: string } | undefined)?.name ?? ""),
+    ...versus(props),
     intro: onScreen(props.intro),
     outro: onScreen(props.outro),
   };
