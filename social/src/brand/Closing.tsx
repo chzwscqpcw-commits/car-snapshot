@@ -22,7 +22,7 @@ export const Closing: React.FC<{ cta: string; plate: string }> = ({ cta, plate }
   const car = sampleCarFor(plate);
   return (
     <AbsoluteFill style={{ background: `rgba(7, 11, 20, ${bg})` }}>
-      <div style={{ position: "absolute", left: SAFE.x, top: 140, width: SAFE.w, height: SAFE.bottom - 140, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "space-between" }}>
+      <div style={{ position: "absolute", left: SAFE.x, top: 140, width: SAFE.w, height: SAFE.bottom - 140 - 40, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "space-between" }}>
         <div style={{ ...displayStyle(64), lineHeight: 1.05, color: T.ink, whiteSpace: "nowrap", opacity: l0.opacity, transform: `translateY(${l0.y}px)` }}>
           The free <span style={{ color: T.accent, fontStyle: DISPLAY.italicEm ? "italic" : "normal" }}>number plate</span> checker
         </div>
