@@ -39,6 +39,10 @@ on:
         description: 'First ISO week of the batch to render, e.g. 2026-W48 (default: the week starting next Monday, only if it opens a batch)'
         required: false
         type: string
+      weeks:
+        description: 'How many weeks to render from `week` (default: the calendar's batch length: one week from 2027-W01, three before). For re-rendering one week, e.g. 1 for 2026-W53.'
+        required: false
+        type: string
       buffer_mode:
         description: 'What to send to Buffer: drafts (safe), schedule (each clip at its 18:00 London slot), queue (Buffer adds them to its queue), or off. Default: the repository variable BUFFER_MODE, else drafts. Needs the BUFFER_API_KEY secret.'
         required: false
@@ -97,9 +101,11 @@ jobs:
         id: decide
         env:
           INPUT_WEEK: ${{ inputs.week }}
+          INPUT_WEEKS: ${{ inputs.weeks }}
         run: |
           WEEK_FLAG=""
           if [ -n "$INPUT_WEEK" ]; then WEEK_FLAG="--week $INPUT_WEEK"; fi
+          if [ -n "$INPUT_WEEKS" ]; then WEEK_FLAG="$WEEK_FLAG --weeks $INPUT_WEEKS"; fi
           OUT=$(npm --prefix social run --silent batch -- $WEEK_FLAG)
           echo "$OUT"
           echo "batch=$(echo "$OUT" | node -pe 'JSON.parse(require("fs").readFileSync(0,"utf8")).batch')" >> $GITHUB_OUTPUT
