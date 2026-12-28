@@ -14,7 +14,8 @@
     "bonus": "tsx src/cli/bonus.ts",
     "buffer": "tsx src/cli/buffer.ts",
     "audio:stats": "tsx src/cli/audio-stats.ts",
-    "sfx": "tsx scripts/make-sfx.ts"
+    "sfx": "tsx scripts/make-sfx.ts",
+    "voices": "tsx src/cli/voice-samples.ts"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.539",

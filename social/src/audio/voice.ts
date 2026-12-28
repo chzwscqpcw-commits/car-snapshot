@@ -26,10 +26,17 @@ import type { AudioPlan } from "./tracks";
 
 const SOCIAL_DIR = path.resolve(__dirname, "..", "..");
 const KEY_VAR = "SOCIAL_VOICE_API_KEY";
-// Overridable only so the wiring can be tested against a local stand-in.
-const ENDPOINT = process.env.SOCIAL_VOICE_ENDPOINT || "https://api.openai.com/v1/audio/speech";
+/** "google" (default) or "openai". The OpenAI speech models are retired on 6 Jan 2027. */
+const PROVIDER = process.env.SOCIAL_VOICE_PROVIDER === "openai" ? "openai" : "google";
+// Endpoint overridable only so the wiring can be tested against a local stand-in.
+const ENDPOINT =
+  process.env.SOCIAL_VOICE_ENDPOINT ||
+  (PROVIDER === "google" ? "https://texttospeech.googleapis.com/v1/text:synthesize" : "https://api.openai.com/v1/audio/speech");
 const MODEL = process.env.SOCIAL_VOICE_MODEL || "gpt-4o-mini-tts";
-const VOICE = process.env.SOCIAL_VOICE_NAME || "coral";
+/** A British female voice by default; `npm run social:voices` makes a sample of each to choose from. */
+const VOICE = process.env.SOCIAL_VOICE_NAME || (PROVIDER === "google" ? "en-GB-Chirp3-HD-Leda" : "coral");
+/** Speaking rate for the Google voices (1 is natural; a little quicker sounds less robotic). */
+const RATE = Number(process.env.SOCIAL_VOICE_RATE) || 1.08;
 /** How the voice should sound, for models that take a style instruction. */
 const STYLE =
   process.env.SOCIAL_VOICE_STYLE ||
@@ -106,20 +113,37 @@ function probeSeconds(file: string): number {
 }
 
 async function speak(text: string, key: string): Promise<string> {
-  const hash = createHash("sha1").update(`${LEVEL_TAG}|${MODEL}|${VOICE}|${MODEL.startsWith("gpt-4o") ? STYLE : ""}|${text}`).digest("hex").slice(0, 16);
+  const hash = createHash("sha1").update(`${LEVEL_TAG}|${PROVIDER}|${MODEL}|${VOICE}|${PROVIDER === "google" ? RATE : MODEL.startsWith("gpt-4o") ? STYLE : ""}|${text}`).digest("hex").slice(0, 16);
   const cache = path.join(SOCIAL_DIR, ".voice-cache");
   mkdirSync(cache, { recursive: true });
   const out = path.join(cache, `${hash}.mp3`);
   if (existsSync(out)) return out;
-  const res = await fetch(ENDPOINT, {
-    method: "POST",
-    headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
-    body: JSON.stringify({ model: MODEL, voice: VOICE, input: text, response_format: "mp3", ...(MODEL.startsWith("gpt-4o") ? { instructions: STYLE } : {}) }),
-  });
+  const res =
+    PROVIDER === "google"
+      ? await fetch(ENDPOINT, {
+          method: "POST",
+          headers: { "content-type": "application/json", "x-goog-api-key": key },
+          body: JSON.stringify({
+            input: { text },
+            voice: { languageCode: "en-GB", name: VOICE },
+            audioConfig: { audioEncoding: "MP3", speakingRate: RATE },
+          }),
+        })
+      : await fetch(ENDPOINT, {
+          method: "POST",
+          headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
+          body: JSON.stringify({ model: MODEL, voice: VOICE, input: text, response_format: "mp3", ...(MODEL.startsWith("gpt-4o") ? { instructions: STYLE } : {}) }),
+        });
   // Never echo the response body or headers: say only the status.
   if (!res.ok) throw new Error(`the voice service answered ${res.status}`);
   const raw = out + ".raw";
-  writeFileSync(raw, Buffer.from(await res.arrayBuffer()));
+  if (PROVIDER === "google") {
+    const { audioContent } = (await res.json()) as { audioContent?: string };
+    if (!audioContent) throw new Error("the voice service sent no audio");
+    writeFileSync(raw, Buffer.from(audioContent, "base64"));
+  } else {
+    writeFileSync(raw, Buffer.from(await res.arrayBuffer()));
+  }
   // Level it above the music bed (about -13 LUFS, peaks under -1.5 dB).
   execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-i", raw, "-af", `loudnorm=I=${LUFS}:TP=-1.5:LRA=7`, "-ar", "44100", "-ac", "1", "-b:a", "96k", out]);
   return out;
