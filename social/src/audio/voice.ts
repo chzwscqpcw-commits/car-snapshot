@@ -52,6 +52,8 @@ const FPS = 30;
 export const NARRATED: Partial<Record<CompositionId, string>> = {
   ToolDemo: "tool-demo.txt",
   BigNumber: "big-number.txt",
+  WorthAfter: "chart-clip.txt",
+  FailReasons: "chart-clip.txt",
 };
 
 export interface Line {
@@ -90,12 +92,20 @@ export function spellOut(text: string): string {
   return text.replace(SPELLED, (m) => m.split("").join(" "));
 }
 
+/** A caption line as it is said: "72%" → "72 percent", "100k+" → "100k plus". */
+function onScreen(v: unknown): string {
+  return String(v ?? "").replace(/(\d)%/g, "$1 percent").replace(/(\d)k\+/g, "$1k plus");
+}
+
 /** The words of each line, with the clip's own text filled in. */
 export function fillNarration(lines: Line[], props: Record<string, unknown>): Line[] {
   const vars: Record<string, string> = {
     number: spoken(props as never),
     label: String(props.label ?? ""),
     explain: String(props.explain ?? ""),
+    hook: (Array.isArray(props.hook) ? props.hook : []).map((s: unknown) => (typeof s === "string" ? s : String((s as { em?: string }).em ?? ""))).join(""),
+    intro: onScreen(props.intro),
+    outro: onScreen(props.outro),
   };
   return lines.map((l) => ({
     from: l.from,

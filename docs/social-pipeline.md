@@ -352,9 +352,11 @@ sources: `social/CREDITS.md`.
   in, a soft hit on the answer, a light close on the closing card. Levels are
   `SFX_GAIN` there; the files come from `npm run sfx` (in `social/`). Retime an
   animation and its sounds follow, because they read the same constants.
-- **Voice-over (two formats, off by default).** The tool demo and the
-  big-number clip have a script each in `social/narration/`; the
-  big-number lines are filled from the clip's own on-screen text. `--voice` asks
+- **Voice-over (four formats, off by default).** The tool demo, the
+  big-number clip and the worth-after and fail-reasons clips have a script each
+  in `social/narration/` (the last two share `chart-clip.txt`: they read out the
+  clip's own intro and outro lines); the lines are filled from the clip's own
+  on-screen text. `--voice` asks
   for it, and it only happens if `SOCIAL_VOICE_API_KEY` is set in the
   environment (a repository secret in Actions, never in a file or a log).
   No key, or any error from the service: the clip is rendered with music and
