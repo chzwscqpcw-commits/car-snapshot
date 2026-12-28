@@ -75,6 +75,12 @@ export function spoken(p: { prefix?: string; value?: number; decimals?: number; 
   return `${p.prefix ?? ""}${n}${suffix}`.replace("£", "£").trim();
 }
 
+/** Initialisms said one letter at a time. Words people say as words (SORN, NCAP) are left alone. */
+const SPELLED = /\b(MOT|DVLA|DVSA|VRM|BEV|EV|VES)\b/g;
+export function spellOut(text: string): string {
+  return text.replace(SPELLED, (m) => m.split("").join(" "));
+}
+
 /** The words of each line, with the clip's own text filled in. */
 export function fillNarration(lines: Line[], props: Record<string, unknown>): Line[] {
   const vars: Record<string, string> = {
@@ -84,8 +90,8 @@ export function fillNarration(lines: Line[], props: Record<string, unknown>): Li
   };
   return lines.map((l) => ({
     from: l.from,
-    text: l.text
-      .replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "")
+    text: spellOut(l.text
+      .replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? ""))
       .replace(/\([^)]*\)/g, "")
       .replace(/\s+/g, " ")
       .replace(/\s+([.,])/g, "$1")
