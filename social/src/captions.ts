@@ -76,6 +76,13 @@ export function fullCaption(body: string, topicTags: string[], audience: Audienc
   return `${body}\n\nThe free number plate checker, no signup, no email: freeplatecheck.co.uk\n\n${hashtags(topicTags, audience)}`;
 }
 
+/** One line on when the clips go out, for captions.json. */
+function scheduleNote(clipsPerWeek: number): string {
+  return clipsPerWeek > 3
+    ? "Buffer: one clip a day at 18:00 (Monday, Thursday and Sunday brand; Tuesday and Friday MOT; Wednesday and Saturday sellers); one post to TikTok, Instagram and Facebook together."
+    : "Buffer: Monday (brand), Wednesday (sellers), Friday (MOT) at 18:00; one post to TikTok, Instagram and Facebook together.";
+}
+
 export function captionsFile(builds: WeekBuild | WeekBuild[]): CaptionsFile {
   const list = Array.isArray(builds) ? builds : [builds];
   if (list.length === 0) throw new Error("captionsFile: no weeks");
@@ -83,7 +90,7 @@ export function captionsFile(builds: WeekBuild | WeekBuild[]): CaptionsFile {
     week: list[0].plan.label,
     weeks: list.map((b) => b.plan.label),
     monday: list[0].plan.monday,
-    schedule: "Buffer: Monday (brand), Wednesday (sellers), Friday (MOT) at 18:00; one post to TikTok, Instagram and Facebook together.",
+    schedule: scheduleNote(list[0].plan.slots.length),
     clips: list.flatMap((build) => {
       const week = build.plan.label;
       return build.clips.map((c) => ({

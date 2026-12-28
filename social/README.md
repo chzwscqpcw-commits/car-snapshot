@@ -1,6 +1,6 @@
 # Social clips
 
-Three short vertical videos a week (1080 × 1920, 30 fps, 12 to 20 s), rendered with
+Short vertical videos, one a day from 2027-W01 (three a week before; 1080 × 1920, 30 fps, 11 to 14 s), rendered with
 [Remotion](https://remotion.dev) from the site's own data in `src/data/`, with
 captions burned in and the site's look (the PDF report's dark edition). The
 founder posts them through Buffer; nothing here talks to a social network.
@@ -26,7 +26,7 @@ the sound effects; `--voice` adds the AI voice-over to the two narrated formats
 when `SOCIAL_VOICE_API_KEY` is set (otherwise they are music-only);
 `--still-only` renders the posters only. Inside `social/`, `npm run gallery` renders one still of every template
 variant to `out/gallery/`, and `npm run batch` says whether the coming week
-starts a batch (three weeks, every third week from 2026-W45) and which weeks
+starts a batch (one week from 2027-W01; before it three weeks, every third week from 2026-W45) and which weeks
 it holds; the Saturday workflow renders only on batch weeks.
 
 ## Layout

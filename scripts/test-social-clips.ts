@@ -80,7 +80,7 @@ check("clips are grouped under their week's Monday", /Week of 2026-11-09.*Week o
 check("the heading spans the batch", html.includes("2026-W46 to 2026-W47") && html.includes("3 clips"));
 check("the still is an img, the download a link", html.includes('<img src="https://github.com/x/y/releases/download/social-2026-W46/2026-W46-1-brand.png"') && html.includes('href="https://github.com/x/y/releases/download/social-2026-W46/2026-W46-1-brand.mp4"'));
 check("the caption is in a copyable block, escaped", html.includes("<pre") && html.includes("&lt;per 1,000&gt; &amp; more") && !html.includes("<per 1,000>"));
-check("the Buffer schedule reminder is there", /Monday<\/strong> \(brand\).*Wednesday<\/strong> \(sellers\).*Friday<\/strong> \(MOT\)/s.test(html));
+check("the Buffer schedule reminder is there", /18:00<\/strong> each day.*Monday<\/strong>.*Thursday<\/strong>.*Tuesday<\/strong>.*Wednesday<\/strong>/s.test(html));
 check("a missing MP4 is said, not linked", html.includes("MP4 missing from the release"));
 const soft = renderSocialClips({ ok: false, note: "GitHub releases API answered 403" });
 check("failure renders one note and the workflow's name", soft.includes("GitHub releases API answered 403") && soft.includes("social-clips.yml") && !soft.includes("<pre"));
@@ -152,7 +152,7 @@ check("a single-week subject names the titles", socialClipsSubject({ ok: true, d
 check("a release from last night is fresh, one from three weeks ago is not", isFreshRelease(data, new Date("2026-11-08T08:00:00Z")) && !isFreshRelease(data, new Date("2026-11-29T08:00:00Z")));
 check("subject when there is nothing to post", socialClipsSubject({ ok: false, note: "x" }) === "FPC clips: none this week");
 const mail = renderSocialClipsEmail({ ok: true, data });
-check("the email wraps the same section and says when it is sent", mail.includes("the next clips") && mail.includes("Download 2026-W46-1-brand.mp4") && mail.includes("every third week"));
+check("the email wraps the same section and says when it is sent", mail.includes("the next clips") && mail.includes("Download 2026-W46-1-brand.mp4") && mail.includes("Sunday after each batch"));
 
 console.log("social traffic");
 const row = (utm: string | undefined, ip: string | null, t = "2026-11-10T10:00:00Z") => ({ metadata: utm ? { utm_source: utm, path: "/" } : { path: "/" }, ip_hash: ip, created_at: t });
@@ -171,9 +171,10 @@ check("22 Nov 2026 waits for W48–W50", sunday("2026-11-22")?.tag === "social-2
 check("29 Nov and 6 Dec wait for nothing (between batches)", sunday("2026-11-29") === null && sunday("2026-12-06") === null);
 check("13 Dec waits for W51–W53", sunday("2026-12-13")?.tag === "social-2026-W51" && sunday("2026-12-13")?.weeks.join() === "2026-W51,2026-W52,2026-W53");
 check("20 and 27 Dec: nothing", sunday("2026-12-20") === null && sunday("2026-12-27") === null);
-check("3 Jan 2027 (a Sunday inside 2026-W53) waits for 2027-W01", sunday("2027-01-03")?.tag === "social-2027-W01" && sunday("2027-01-03")?.weeks.join() === "2027-W01,2027-W02,2027-W03");
-check("the next one is 24 Jan 2027 (2027-W04)", sunday("2027-01-10") === null && sunday("2027-01-17") === null && sunday("2027-01-24")?.tag === "social-2027-W04");
+check("3 Jan 2027 (a Sunday inside 2026-W53) waits for 2027-W01", sunday("2027-01-03")?.tag === "social-2027-W01" && sunday("2027-01-03")?.weeks.join() === "2027-W01", "a daily week is its own batch");
+check("from then on every Sunday waits for the coming week", sunday("2027-01-10")?.tag === "social-2027-W02" && sunday("2027-01-17")?.tag === "social-2027-W03" && sunday("2027-01-24")?.tag === "social-2027-W04");
 check("the first batch was the Sunday before 2 Nov, and the weeks after it are quiet", sunday("2026-11-01")?.tag === "social-2026-W45" && sunday("2026-11-08") === null && sunday("2026-11-15") === null);
+check("from 2027-W01 every Sunday waits for the coming week", sunday("2027-01-03")?.tag === "social-2027-W01" && sunday("2027-01-03")?.weeks.join() === "2027-W01" && sunday("2027-01-10")?.tag === "social-2027-W02" && sunday("2027-01-17")?.tag === "social-2027-W03");
 
 console.log("a batch that did not render");
 const batch = sunday("2026-11-22")!;
