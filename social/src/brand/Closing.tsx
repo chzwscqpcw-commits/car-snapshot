@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { Bolt } from "./Bolt";
+import { swell } from "./Ambient";
 import { pop, rise } from "./motion";
 import { Plate } from "./Plate";
 import { DOMAIN, FONT, T } from "./theme";
@@ -20,7 +21,7 @@ export const Closing: React.FC<{ cta: string; plate: string }> = ({ cta, plate }
   return (
     <AbsoluteFill style={{ background: `rgba(7, 11, 20, ${bg * 0.97})`, alignItems: "center", justifyContent: "center" }}>
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 40, marginTop: -120 }}>
-        <div style={{ transform: `scale(${0.7 + p * 0.3}) rotate(${(1 - p) * -4}deg)`, opacity: p }}>
+        <div style={{ transform: `translateY(${Math.sin(frame / 22) * 8}px) scale(${0.7 + p * 0.3 + 0.015 * swell(frame, 80)}) rotate(${(1 - p) * -4 + Math.sin(frame / 40) * 0.8}deg)`, opacity: p }}>
           <Plate text={plate} scale={1.05} />
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 18, opacity: l1.opacity, transform: `translateY(${l1.y}px)`, marginTop: 20 }}>

@@ -1,14 +1,15 @@
 import React from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
+import { swell } from "../brand/Ambient";
 import { ease, pop, rise } from "../brand/motion";
 import { FONT, SAFE, T } from "../brand/theme";
 import { fmtInt } from "../format";
 import type { BigNumberProps } from "../props";
 import { Clip } from "./shared";
 
-/** Where the closing card comes in: the number is on screen for the 8 seconds before it. */
-export const BIG_CLOSING = 276;
-export const COUNT = { from: 24, to: 96 } as const;
+/** Where the closing card comes in: the number is on screen for the 7 seconds before it. */
+export const BIG_CLOSING = 230;
+export const COUNT = { from: 18, to: 72 } as const;
 
 export function formatBig(p: Pick<BigNumberProps, "decimals" | "prefix" | "suffix">, v: number): string {
   const body = p.decimals > 0 ? v.toFixed(p.decimals) : fmtInt(Math.round(v));
@@ -58,7 +59,7 @@ export const BigNumber: React.FC<BigNumberProps> = (p) => {
             fontVariantNumeric: "tabular-nums",
             whiteSpace: "nowrap",
             opacity: intro,
-            transform: `scale(${1 + (land - 1) * 0.04})`,
+            transform: `scale(${1 + (land - 1) * 0.04 + 0.018 * swell(frame - COUNT.to, 90) * ease(frame, COUNT.to, COUNT.to + 20)})`,
             textShadow: "0 0 90px rgba(34,211,238,0.35)",
           }}
         >

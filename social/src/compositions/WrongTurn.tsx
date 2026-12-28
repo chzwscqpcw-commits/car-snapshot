@@ -17,9 +17,10 @@ export const WrongTurn: React.FC<WrongTurnProps> = (p) => {
   const top = 700;
   const vpX = w / 2;
   const vpY = 110;
-  const roadIn = ease(frame, BEAT.data, BEAT.data + 30);
+  // The road is already faintly there, its stripes rolling, from the first frame.
+  const roadIn = 0.28 + 0.72 * ease(frame, BEAT.data, BEAT.data + 30);
   // stripes march toward the camera: t in [0,1) repeating
-  const speed = (frame - BEAT.data) / 26;
+  const speed = frame / 26;
   const stripes = [0, 1, 2, 3, 4, 5, 6].map((i) => {
     const t = ((i + speed) % 7) / 7; // 0 far → 1 near
     const z = Math.pow(t, 2.2);
@@ -74,7 +75,7 @@ export const WrongTurn: React.FC<WrongTurnProps> = (p) => {
       </div>
       <div style={{ position: "absolute", left: SAFE.x, top: top + h + 20, width: SAFE.w }}>
         {p.lines.map((line, i) => {
-          const r = rise(frame, fps, BEAT.data + 70 + i * 40);
+          const r = rise(frame, fps, BEAT.data + 70 + i * 28);
           return (
             <div key={line} style={{ fontSize: 42, fontWeight: 500, color: i === p.lines.length - 1 ? T.plate : T.soft, lineHeight: 1.35, opacity: r.opacity, transform: `translateY(${r.y}px)` }}>
               {line}

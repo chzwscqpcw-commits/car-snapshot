@@ -1,5 +1,6 @@
 import React from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
+import { swell } from "./Ambient";
 import { pop, rise } from "./motion";
 import { FONT, SAFE, T } from "./theme";
 
@@ -29,7 +30,7 @@ export const Hook: React.FC<{ segments: Array<string | { em: string }>; size?: n
         letterSpacing: -1,
         textWrap: "balance",
         opacity: Math.min(1, p * 1.4),
-        transform: `translateY(${(1 - p) * 60}px) scale(${0.96 + p * 0.04})`,
+        transform: `translateY(${(1 - p) * 60}px) scale(${0.96 + p * 0.04 + Math.min(frame, 240) * 0.00006})`,
         transformOrigin: "left top",
       }}
     >
@@ -37,7 +38,7 @@ export const Hook: React.FC<{ segments: Array<string | { em: string }>; size?: n
         typeof s === "string" ? (
           <span key={i}>{s}</span>
         ) : (
-          <em key={i} style={{ color: T.accent, fontStyle: "italic" }}>
+          <em key={i} style={{ color: T.accent, fontStyle: "italic", textShadow: `0 0 ${Math.round(8 + 34 * swell(frame, 72))}px rgba(34,211,238,${0.12 + 0.28 * swell(frame, 72)})` }}>
             {s.em}
           </em>
         ),

@@ -29,8 +29,8 @@ export const SFX_FRAMES: Record<Sfx, number> = { tick: 6, whoosh: 20, hit: 18, c
 
 export interface Beats {
   clip: { data: number; outro: number; closing: number; stagger: number };
-  tot: { cardA: number; cardB: number; countdown: number; seconds: number; reveal: number };
-  demo: { phoneIn: number; type: number; perChar: number; tap: number; car: number; mot: number; mileage: number; history: number };
+  tot: { cardA: number; cardB: number; countdown: number; seconds: number; reveal: number; closing: number };
+  demo: { phoneIn: number; type: number; perChar: number; tap: number; car: number; mot: number; mileage: number; history: number; closing: number };
   big: { from: number; to: number; closing: number };
 }
 
@@ -53,7 +53,7 @@ export function cuesFor(id: CompositionId, props: Loose, b: Beats, frames: numbe
       add(d.mot, "tick");
       add(d.mileage, "tick");
       add(d.history, "hit");
-      add(c.closing, "close");
+      add(d.closing, "close");
       break;
     }
     case "ThisOrThat": {
@@ -62,7 +62,7 @@ export function cuesFor(id: CompositionId, props: Loose, b: Beats, frames: numbe
       add(t.cardB, "whoosh");
       for (let s = 0; s < t.seconds; s++) add(t.countdown + s * 30, "tick");
       add(t.reveal, "hit");
-      add(c.closing, "close");
+      add(t.closing, "close");
       break;
     }
     case "BigNumber": {
@@ -76,7 +76,7 @@ export function cuesFor(id: CompositionId, props: Loose, b: Beats, frames: numbe
     }
     case "WrongTurn": {
       add(c.data - 6, "whoosh");
-      list(props.lines).forEach((_, i) => add(c.data + 70 + i * 40, "tick"));
+      list(props.lines).forEach((_, i) => add(c.data + 70 + i * 28, "tick"));
       add(c.closing, "close");
       break;
     }

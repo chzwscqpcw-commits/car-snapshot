@@ -1,5 +1,6 @@
 import React from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
+import { swell } from "../brand/Ambient";
 import { ease, rise } from "../brand/motion";
 import { FONT, SAFE, T } from "../brand/theme";
 import { fmtGbp } from "../format";
@@ -41,7 +42,8 @@ export const WorthAfter: React.FC<WorthAfterProps> = (p) => {
                   height: Math.max(6, h),
                   borderRadius: 12,
                   background: isThree ? `linear-gradient(180deg, ${T.plate}, #d9a90f)` : c.age === 0 ? `linear-gradient(180deg, ${T.soft}, ${T.muted})` : `linear-gradient(180deg, ${T.accent}, ${T.accentDeep})`,
-                  boxShadow: isThree ? "0 0 60px rgba(245,197,24,0.25)" : undefined,
+                  boxShadow: isThree ? `0 0 ${40 + 50 * swell(frame, 70)}px rgba(245,197,24,${0.2 + 0.2 * swell(frame, 70)})` : undefined,
+                  filter: isThree ? undefined : `brightness(${1 + 0.1 * swell(frame - BEAT.data - 60, 80, -i * 10)})`,
                 }}
               />
               <div style={{ height: labelH, display: "flex", alignItems: "flex-end", paddingTop: 12, fontSize: 30, fontWeight: 600, color: isThree ? T.plate : T.muted, opacity: r.opacity }}>
