@@ -7,9 +7,9 @@ import { fmtInt } from "../format";
 import type { BigNumberProps } from "../props";
 import { Clip } from "./shared";
 
-/** Where the closing card comes in: the number is on screen for the 8 seconds before it. */
-export const BIG_CLOSING = 276;
-export const COUNT = { from: 24, to: 96 } as const;
+/** Where the closing card comes in: the number is on screen for the 7 seconds before it. */
+export const BIG_CLOSING = 230;
+export const COUNT = { from: 18, to: 72 } as const;
 
 export function formatBig(p: Pick<BigNumberProps, "decimals" | "prefix" | "suffix">, v: number): string {
   const body = p.decimals > 0 ? v.toFixed(p.decimals) : fmtInt(Math.round(v));

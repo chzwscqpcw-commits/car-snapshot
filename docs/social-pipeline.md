@@ -396,7 +396,7 @@ Three formats that look unlike the chart clips, so the feeds are not samey:
 - **Tool in action** (`tool-demo`, Monday): a drawn phone, a sample plate typed
   in, the result building up. Only the site's invented example cars.
 - **Big number** (`big-number`, Monday): one stat in giant type for about
-  eight seconds (13 s clip). The stat list is `BIG_NUMBER_IDS`; each figure is
+  seven seconds (10.7 s clip). The stat list is `BIG_NUMBER_IDS`; each figure is
   computed from `src/data/`.
 - **Value number** (`value-number`, Wednesday): the same clip on a valuation
   figure (what a car keeps of its new price after three years, from the

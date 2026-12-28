@@ -4,8 +4,8 @@
 # src/compositions/ToolDemo.tsx). A line that would overlap the one before is
 # moved to just after it. Plain words, no hype, no partner names, no figures
 # that are not on screen.
-16 | Type any UK number plate.
-146 | Tap check.
-200 | You get the MOT status, and when it runs out.
-292 | Then the mileage at each test, and the full test history.
-402 | It's free, and there's no sign-up.
+10 | Type any UK number plate.
+82 | Tap check.
+116 | You get the MOT status, and when it expires.
+176 | Then the mileage and the full test history.
+250 | It's free, with no sign-up.

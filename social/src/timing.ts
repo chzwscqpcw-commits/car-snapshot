@@ -3,7 +3,6 @@
  * numbers (no Remotion import) so the renderer, the gallery and the Studio
  * root all read one place.
  */
-import { VIDEO } from "./brand/theme";
 import type { CompositionId } from "./props";
 
 export interface Timing {
@@ -21,9 +20,9 @@ const OVERRIDES: Partial<Record<CompositionId, Timing>> = {
   // The cover poses the question: both options up, the countdown not yet at zero.
   ThisOrThat: { frames: 380, poster: 130 },
   // The phone with its result built up, before the closing card.
-  ToolDemo: { frames: VIDEO.frames, poster: 360 },
-  // One number held for about eight seconds, then the closing card.
-  BigNumber: { frames: 400, poster: 150 },
+  ToolDemo: { frames: 390, poster: 240 },
+  // One number held for about five seconds, then the closing card.
+  BigNumber: { frames: 320, poster: 120 },
 };
 
 export function timingFor(id: CompositionId): Timing {
