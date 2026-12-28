@@ -51,7 +51,7 @@ export const Clip: React.FC<{ p: Common; intro?: string; outro?: string; closing
           </Caption>
         ) : null}
         <Drift to={closingAt}>{children}</Drift>
-        <Sheen from={BEAT.data + 90} top={690} height={720} />
+        <Sheen from={BEAT.data + 90} />
         {outro ? (
           <Caption top={SAFE.bottom - 110} delay={BEAT.outro} size={40} color={T.soft}>
             {outro}
