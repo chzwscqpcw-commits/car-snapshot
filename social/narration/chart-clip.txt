@@ -1,0 +1,7 @@
+# Narration for the chart and list clips (worth-after, fail-reasons).
+# Same format as tool-demo.txt. {intro} and {outro} are the clip's own on-screen
+# lines, so the voice never says anything the captions do not (the headline is
+# left to the screen: the clip is 12 s). A line that would overlap the one
+# before is moved to just after it.
+24 | {intro}
+200 | {outro}

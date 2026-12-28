@@ -7,7 +7,7 @@ import { makeVoice } from "./voice";
 export interface AudioOptions {
   /** Sound effects on the beats; `--no-sfx` turns them off. */
   sfx: boolean;
-  /** Try to add the voice-over to the two narrated formats; `--voice`. */
+  /** Try to add the voice-over to the narrated formats; `--voice`. */
   voice: boolean;
 }
 
