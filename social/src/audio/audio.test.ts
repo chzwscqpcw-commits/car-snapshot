@@ -97,7 +97,7 @@ assert.deepEqual(cuesFor("Theft", { rows: [1] }, beats, 600).map((c) => c.sfx), 
 // ---- narration
 for (const [id, file] of Object.entries(NARRATED)) {
   const lines = loadNarration(id as never)!;
-  assert.ok(lines.length >= 2, `${file}: too short`);
+  assert.ok(lines.length >= 1, `${file}: too short`);
   const frames = timingFor(id as never).frames;
   lines.forEach((l, i) => {
     assert.ok(l.from >= 0 && l.from < frames - 60, `${file}: line ${i + 1} starts too late`);

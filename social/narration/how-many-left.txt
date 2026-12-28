@@ -1,4 +1,6 @@
-# Narration for "how many are left". {name}, {licensed} and {sorn} are the
-# clip's own figures (said as words); {outro} is its closing line.
-56 | {name}: {licensed} still licensed, and {sorn} kept off the road on SORN.
+# Narration for "how many are left". {name} and {licensed} are the clip's own
+# figures (said as words); {outro} is its closing line (the SORN share). The
+# SORN count is left to the screen: with both figures the lines ran past the
+# end of the clip.
+56 | {name}: {licensed} still licensed.
 215 | {outro}
