@@ -1,0 +1,150 @@
+/**
+ * The AI voice-over: two clips only (the tool demo and the big-number data
+ * clip), opt-in, and silent about it when it cannot run.
+ *
+ *   npm run social:render -- --week 2027-W01 --voice
+ *
+ * The voice is made only when `--voice` is passed AND the key is in the
+ * environment (SOCIAL_VOICE_API_KEY). With no key, or on any error, the clip
+ * is rendered with the music (and effects) only, and one line says why. The
+ * key is read from the environment, never written to a file, a log or the
+ * repository; in GitHub Actions it would be a repository secret.
+ *
+ * Provider: a text-to-speech service's speech endpoint (ENDPOINT below) with a stock voice (no cloned
+ * voice). Its terms ask for telling listeners the voice is AI-generated: a
+ * clip with a voice-over says so in its caption (see captions.ts), and
+ * docs/social-pipeline.md has the terms and the platforms' labelling rules.
+ * Lines are cached under .voice-cache/ by their text, so a re-render costs
+ * nothing and sounds the same.
+ */
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import type { CompositionId } from "../props";
+import type { AudioPlan } from "./tracks";
+
+const SOCIAL_DIR = path.resolve(__dirname, "..", "..");
+const KEY_VAR = "SOCIAL_VOICE_API_KEY";
+// Overridable only so the wiring can be tested against a local stand-in.
+const ENDPOINT = process.env.SOCIAL_VOICE_ENDPOINT || "https://api.openai.com/v1/audio/speech";
+const MODEL = process.env.SOCIAL_VOICE_MODEL || "tts-1";
+const VOICE = process.env.SOCIAL_VOICE_NAME || "fable";
+const FPS = 30;
+
+/** The narration file of each composition that has one. */
+export const NARRATED: Partial<Record<CompositionId, string>> = {
+  ToolDemo: "tool-demo.txt",
+  BigNumber: "big-number.txt",
+};
+
+export interface Line {
+  from: number;
+  text: string;
+}
+
+/** Parse a narration file: `frame | words`, `#` comments and blank lines ignored. */
+export function parseNarration(src: string): Line[] {
+  return src
+    .split("\n")
+    .map((l) => l.trim())
+    .filter((l) => l && !l.startsWith("#"))
+    .map((l) => {
+      const m = /^(\d+)\s*\|\s*(.+)$/.exec(l);
+      if (!m) throw new Error(`narration: not "frame | words": ${l}`);
+      return { from: Number(m[1]), text: m[2] };
+    });
+}
+
+export function loadNarration(id: CompositionId): Line[] | null {
+  const file = NARRATED[id];
+  return file ? parseNarration(readFileSync(path.join(SOCIAL_DIR, "narration", file), "utf8")) : null;
+}
+
+/** A figure as it is said: "13.8×" → "13.8 times", "33.1m" → "33.1 million", "72%" → "72 percent". */
+export function spoken(p: { prefix?: string; value?: number; decimals?: number; suffix?: string }): string {
+  const n = (p.decimals ?? 0) > 0 ? (p.value ?? 0).toFixed(p.decimals) : Math.round(p.value ?? 0).toLocaleString("en-GB");
+  const suffix = (p.suffix ?? "").replace("×", " times").replace(/m$/, " million").replace("%", " percent");
+  return `${p.prefix ?? ""}${n}${suffix}`.replace("£", "£").trim();
+}
+
+/** The words of each line, with the clip's own text filled in. */
+export function fillNarration(lines: Line[], props: Record<string, unknown>): Line[] {
+  const vars: Record<string, string> = {
+    number: spoken(props as never),
+    label: String(props.label ?? ""),
+    explain: String(props.explain ?? ""),
+  };
+  return lines.map((l) => ({
+    from: l.from,
+    text: l.text
+      .replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "")
+      .replace(/\([^)]*\)/g, "")
+      .replace(/\s+/g, " ")
+      .replace(/\s+([.,])/g, "$1")
+      .trim(),
+  }));
+}
+
+function probeSeconds(file: string): number {
+  return Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", file], { encoding: "utf8" }).trim());
+}
+
+async function speak(text: string, key: string): Promise<string> {
+  const hash = createHash("sha1").update(`${MODEL}|${VOICE}|${text}`).digest("hex").slice(0, 16);
+  const cache = path.join(SOCIAL_DIR, ".voice-cache");
+  mkdirSync(cache, { recursive: true });
+  const out = path.join(cache, `${hash}.mp3`);
+  if (existsSync(out)) return out;
+  const res = await fetch(ENDPOINT, {
+    method: "POST",
+    headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
+    body: JSON.stringify({ model: MODEL, voice: VOICE, input: text, response_format: "mp3" }),
+  });
+  // Never echo the response body or headers: say only the status.
+  if (!res.ok) throw new Error(`the voice service answered ${res.status}`);
+  const raw = out + ".raw";
+  writeFileSync(raw, Buffer.from(await res.arrayBuffer()));
+  // Level it like the rest of the mix (about -16 LUFS, peaks under -1.5 dB).
+  execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-i", raw, "-af", "loudnorm=I=-16:TP=-1.5:LRA=7", "-ar", "44100", "-ac", "1", "-b:a", "96k", out]);
+  return out;
+}
+
+/**
+ * Make (or fetch from the cache) the voice for a clip and place it on the
+ * clip's timeline. Returns null, with the reason, when the clip is rendered
+ * without a voice.
+ */
+export async function makeVoice(
+  id: CompositionId,
+  clipId: string,
+  props: Record<string, unknown>,
+  totalFrames: number,
+  env: NodeJS.ProcessEnv = process.env,
+): Promise<{ voice: AudioPlan["voice"]; script: string } | { skip: string }> {
+  const lines = loadNarration(id);
+  if (!lines) return { skip: "no narration for this format" };
+  const key = env[KEY_VAR];
+  if (!key) return { skip: `${KEY_VAR} is not set` };
+  try {
+    const filled = fillNarration(lines, props);
+    const dir = path.join(SOCIAL_DIR, "public", "audio", "voice");
+    mkdirSync(dir, { recursive: true });
+    const placed: NonNullable<AudioPlan["voice"]> = [];
+    let free = 0;
+    for (const [i, l] of filled.entries()) {
+      const file = await speak(l.text, key);
+      const frames = Math.ceil(probeSeconds(file) * FPS);
+      const from = Math.max(l.from, free);
+      const name = `${clipId}-${i + 1}.mp3`;
+      writeFileSync(path.join(dir, name), readFileSync(file));
+      placed.push({ file: `audio/voice/${name}`, from, frames });
+      free = from + frames + 6;
+    }
+    // Must be done before the clip ends, or the voice is dropped rather than cut.
+    if (free > totalFrames - 20) return { skip: "the lines run past the end of the clip" };
+    return { voice: placed, script: filled.map((l) => l.text).join(" ") };
+  } catch (e) {
+    return { skip: e instanceof Error ? e.message : "the voice step failed" };
+  }
+}

@@ -21,8 +21,10 @@ npm run social:plan -- --weeks 12          # what the next 12 weeks will be
 npm run social:check                       # typecheck + the calendar/picker test
 ```
 
-`--silent` renders without the music bed; `--still-only` renders the posters
-only. Inside `social/`, `npm run gallery` renders one still of every template
+`--silent` renders with no sound at all; `--no-sfx` keeps the music and drops
+the sound effects; `--voice` adds the AI voice-over to the two narrated formats
+when `SOCIAL_VOICE_API_KEY` is set (otherwise they are music-only);
+`--still-only` renders the posters only. Inside `social/`, `npm run gallery` renders one still of every template
 variant to `out/gallery/`, and `npm run batch` says whether the coming week
 starts a batch (three weeks, every third week from 2026-W45) and which weeks
 it holds; the Saturday workflow renders only on batch weeks.
@@ -36,11 +38,14 @@ it holds; the Saturday workflow renders only on batch weeks.
 | `src/props.ts` | The props of every composition (plain JSON) |
 | `src/compositions/*.tsx` | The templates; `shared.tsx` is the common beat sheet |
 | `src/brand/*` | Theme (display-face switch), fonts, motion helpers, chart primitives, plate, the example result card (`ResultCard.tsx`), closing card |
+| `src/audio/*` | Sound: `tracks.ts` (music rotation), `cues.ts` (effects on the beats), `ClipAudio.tsx` (the mix), `voice.ts` (opt-in voice-over), `audio.test.ts` |
+| `narration/*.txt` | The voice-over scripts (frame, words) |
+| `scripts/make-sfx.ts` | Writes the effects in `public/audio/sfx` |
 | `src/timing.ts` | Each composition's length and poster frame |
 | `src/captions.ts` | captions.json: caption, hashtags, UTM links per platform |
 | `src/cli/render.ts` | Bundle + render a week (what the Saturday workflow runs) |
 | `src/calendar.test.ts` | Determinism, rotation, privacy and partner-name checks |
-| `public/fonts`, `public/audio` | The report's typefaces and the music bed; see `CREDITS.md` |
+| `public/fonts`, `public/audio` | The report's typefaces, the music and the effects; see `CREDITS.md` |
 
 The site's modules are reached through its `@/` alias (`src/webpack.ts` and
 `tsconfig.json`), and only pure ones: data JSON, `src/lib/valuation.ts`,

@@ -8,7 +8,7 @@ import { Clip } from "./shared";
 
 /** Where the closing card comes in: the number is on screen for the 8 seconds before it. */
 export const BIG_CLOSING = 276;
-const COUNT = { from: 24, to: 96 } as const;
+export const COUNT = { from: 24, to: 96 } as const;
 
 export function formatBig(p: Pick<BigNumberProps, "decimals" | "prefix" | "suffix">, v: number): string {
   const body = p.decimals > 0 ? v.toFixed(p.decimals) : fmtInt(Math.round(v));
