@@ -26,10 +26,26 @@ import type { AudioPlan } from "./tracks";
 
 const SOCIAL_DIR = path.resolve(__dirname, "..", "..");
 const KEY_VAR = "SOCIAL_VOICE_API_KEY";
-// Overridable only so the wiring can be tested against a local stand-in.
-const ENDPOINT = process.env.SOCIAL_VOICE_ENDPOINT || "https://api.openai.com/v1/audio/speech";
-const MODEL = process.env.SOCIAL_VOICE_MODEL || "tts-1";
-const VOICE = process.env.SOCIAL_VOICE_NAME || "fable";
+/** "google" (default) or "openai". The OpenAI speech models are retired on 6 Jan 2027. */
+const PROVIDER = process.env.SOCIAL_VOICE_PROVIDER === "openai" ? "openai" : "google";
+// Endpoint overridable only so the wiring can be tested against a local stand-in.
+const ENDPOINT =
+  process.env.SOCIAL_VOICE_ENDPOINT ||
+  (PROVIDER === "google" ? "https://texttospeech.googleapis.com/v1/text:synthesize" : "https://api.openai.com/v1/audio/speech");
+const MODEL = process.env.SOCIAL_VOICE_MODEL || "gpt-4o-mini-tts";
+/** A British female voice by default; `npm run social:voices` makes a sample of each to choose from. */
+const VOICE = process.env.SOCIAL_VOICE_NAME || (PROVIDER === "google" ? "en-GB-Chirp3-HD-Aoede" : "coral");
+/** Speaking rate for the Google voices (1 is natural; a little quicker sounds less robotic). */
+const RATE = Number(process.env.SOCIAL_VOICE_RATE) || 1.08;
+/** How the voice should sound, for models that take a style instruction. */
+const STYLE =
+  process.env.SOCIAL_VOICE_STYLE ||
+  "Speak as a young British woman: conversational and vibrant, like chatting to a friend. A smooth, warm, velvety tone with a smile in the voice; lively but softly spoken and relaxed, never loud or salesy. Natural, unhurried pacing.";
+/** Loudness of each spoken line before mixing (LUFS). Bump LEVEL_TAG with it, so cached lines are made again. */
+const LUFS = -13;
+const LEVEL_TAG = "v3";
+/** Playback speeds tried in turn; the first that fits the clip is used. */
+const TEMPOS = [1, 1.06, 1.12, 1.2];
 const FPS = 30;
 
 /** The narration file of each composition that has one. */
@@ -68,6 +84,12 @@ export function spoken(p: { prefix?: string; value?: number; decimals?: number; 
   return `${p.prefix ?? ""}${n}${suffix}`.replace("£", "£").trim();
 }
 
+/** Initialisms said one letter at a time. Words people say as words (SORN, NCAP) are left alone. */
+const SPELLED = /\b(MOT|DVLA|DVSA|VRM|BEV|EV|VES)\b/g;
+export function spellOut(text: string): string {
+  return text.replace(SPELLED, (m) => m.split("").join(" "));
+}
+
 /** The words of each line, with the clip's own text filled in. */
 export function fillNarration(lines: Line[], props: Record<string, unknown>): Line[] {
   const vars: Record<string, string> = {
@@ -77,8 +99,8 @@ export function fillNarration(lines: Line[], props: Record<string, unknown>): Li
   };
   return lines.map((l) => ({
     from: l.from,
-    text: l.text
-      .replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "")
+    text: spellOut(l.text
+      .replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? ""))
       .replace(/\([^)]*\)/g, "")
       .replace(/\s+/g, " ")
       .replace(/\s+([.,])/g, "$1")
@@ -91,22 +113,39 @@ function probeSeconds(file: string): number {
 }
 
 async function speak(text: string, key: string): Promise<string> {
-  const hash = createHash("sha1").update(`${MODEL}|${VOICE}|${text}`).digest("hex").slice(0, 16);
+  const hash = createHash("sha1").update(`${LEVEL_TAG}|${PROVIDER}|${MODEL}|${VOICE}|${PROVIDER === "google" ? RATE : MODEL.startsWith("gpt-4o") ? STYLE : ""}|${text}`).digest("hex").slice(0, 16);
   const cache = path.join(SOCIAL_DIR, ".voice-cache");
   mkdirSync(cache, { recursive: true });
   const out = path.join(cache, `${hash}.mp3`);
   if (existsSync(out)) return out;
-  const res = await fetch(ENDPOINT, {
-    method: "POST",
-    headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
-    body: JSON.stringify({ model: MODEL, voice: VOICE, input: text, response_format: "mp3" }),
-  });
+  const res =
+    PROVIDER === "google"
+      ? await fetch(ENDPOINT, {
+          method: "POST",
+          headers: { "content-type": "application/json", "x-goog-api-key": key },
+          body: JSON.stringify({
+            input: { text },
+            voice: { languageCode: "en-GB", name: VOICE },
+            audioConfig: { audioEncoding: "MP3", speakingRate: RATE },
+          }),
+        })
+      : await fetch(ENDPOINT, {
+          method: "POST",
+          headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
+          body: JSON.stringify({ model: MODEL, voice: VOICE, input: text, response_format: "mp3", ...(MODEL.startsWith("gpt-4o") ? { instructions: STYLE } : {}) }),
+        });
   // Never echo the response body or headers: say only the status.
   if (!res.ok) throw new Error(`the voice service answered ${res.status}`);
   const raw = out + ".raw";
-  writeFileSync(raw, Buffer.from(await res.arrayBuffer()));
-  // Level it like the rest of the mix (about -16 LUFS, peaks under -1.5 dB).
-  execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-i", raw, "-af", "loudnorm=I=-16:TP=-1.5:LRA=7", "-ar", "44100", "-ac", "1", "-b:a", "96k", out]);
+  if (PROVIDER === "google") {
+    const { audioContent } = (await res.json()) as { audioContent?: string };
+    if (!audioContent) throw new Error("the voice service sent no audio");
+    writeFileSync(raw, Buffer.from(audioContent, "base64"));
+  } else {
+    writeFileSync(raw, Buffer.from(await res.arrayBuffer()));
+  }
+  // Level it above the music bed (about -13 LUFS, peaks under -1.5 dB).
+  execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-i", raw, "-af", `loudnorm=I=${LUFS}:TP=-1.5:LRA=7`, "-ar", "44100", "-ac", "1", "-b:a", "96k", out]);
   return out;
 }
 
@@ -130,20 +169,32 @@ export async function makeVoice(
     const filled = fillNarration(lines, props);
     const dir = path.join(SOCIAL_DIR, "public", "audio", "voice");
     mkdirSync(dir, { recursive: true });
-    const placed: NonNullable<AudioPlan["voice"]> = [];
-    let free = 0;
-    for (const [i, l] of filled.entries()) {
+    const files: Array<{ file: string; seconds: number; from: number }> = [];
+    for (const l of filled) {
       const file = await speak(l.text, key);
-      const frames = Math.ceil(probeSeconds(file) * FPS);
-      const from = Math.max(l.from, free);
-      const name = `${clipId}-${i + 1}.mp3`;
-      writeFileSync(path.join(dir, name), readFileSync(file));
-      placed.push({ file: `audio/voice/${name}`, from, frames });
-      free = from + frames + 6;
+      files.push({ file, seconds: probeSeconds(file), from: l.from });
     }
-    // Must be done before the clip ends, or the voice is dropped rather than cut.
-    if (free > totalFrames - 20) return { skip: "the lines run past the end of the clip" };
-    return { voice: placed, script: filled.map((l) => l.text).join(" ") };
+    // Natural pace first; if the lines would not finish in time, speed them up
+    // a little (pitch unchanged) rather than lose the voice.
+    for (const tempo of TEMPOS) {
+      const placed: NonNullable<AudioPlan["voice"]> = [];
+      let free = 0;
+      for (const [i, f] of files.entries()) {
+        const frames = Math.ceil((f.seconds / tempo) * FPS);
+        const from = Math.max(f.from, free);
+        placed.push({ file: `audio/voice/${clipId}-${i + 1}.mp3`, from, frames });
+        free = from + frames + 6;
+      }
+      // Must be done before the clip ends, or the voice is dropped rather than cut.
+      if (free > totalFrames - 20) continue;
+      for (const [i, f] of files.entries()) {
+        const dest = path.join(dir, `${clipId}-${i + 1}.mp3`);
+        if (tempo === 1) writeFileSync(dest, readFileSync(f.file));
+        else execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-i", f.file, "-af", `atempo=${tempo}`, "-b:a", "96k", dest]);
+      }
+      return { voice: placed, script: filled.map((l) => l.text).join(" ") };
+    }
+    return { skip: "the lines run past the end of the clip, even sped up" };
   } catch (e) {
     return { skip: e instanceof Error ? e.message : "the voice step failed" };
   }

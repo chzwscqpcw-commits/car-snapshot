@@ -1,6 +1,6 @@
 # Social clips
 
-Three short vertical videos a week (1080 × 1920, 30 fps, 20 s), rendered with
+Three short vertical videos a week (1080 × 1920, 30 fps, 12 to 20 s), rendered with
 [Remotion](https://remotion.dev) from the site's own data in `src/data/`, with
 captions burned in and the site's look (the PDF report's dark edition). The
 founder posts them through Buffer; nothing here talks to a social network.

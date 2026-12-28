@@ -3,7 +3,6 @@
  * numbers (no Remotion import) so the renderer, the gallery and the Studio
  * root all read one place.
  */
-import { VIDEO } from "./brand/theme";
 import type { CompositionId } from "./props";
 
 export interface Timing {
@@ -12,15 +11,18 @@ export interface Timing {
   poster: number;
 }
 
-const DEFAULT: Timing = { frames: VIDEO.frames, poster: 300 };
+/** Length of the chart, list and 404 clips: 13 seconds. The tool demo and big number keep their own, narrated, timelines. */
+export const CLIP_FRAMES = 390;
+
+const DEFAULT: Timing = { frames: CLIP_FRAMES, poster: 190 };
 
 const OVERRIDES: Partial<Record<CompositionId, Timing>> = {
   // The cover poses the question: both options up, the countdown not yet at zero.
-  ThisOrThat: { frames: VIDEO.frames, poster: 150 },
+  ThisOrThat: { frames: 410, poster: 130 },
   // The phone with its result built up, before the closing card.
-  ToolDemo: { frames: VIDEO.frames, poster: 360 },
-  // One number held for about eight seconds, then the closing card.
-  BigNumber: { frames: 400, poster: 150 },
+  ToolDemo: { frames: 420, poster: 240 },
+  // One number held for about five seconds, then the closing card.
+  BigNumber: { frames: 340, poster: 120 },
 };
 
 export function timingFor(id: CompositionId): Timing {

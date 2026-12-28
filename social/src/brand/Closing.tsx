@@ -16,9 +16,9 @@ export const Closing: React.FC<{ cta: string; plate: string }> = ({ cta, plate }
   const { fps } = useVideoConfig();
   const bg = interpolate(frame, [0, 12], [0, 1], { extrapolateRight: "clamp" });
   const l0 = rise(frame, fps, 4);
-  const l1 = rise(frame, fps, 70);
-  const l2 = rise(frame, fps, 78);
-  const l3 = rise(frame, fps, 86);
+  const l1 = rise(frame, fps, 54);
+  const l2 = rise(frame, fps, 62);
+  const l3 = rise(frame, fps, 70);
   const car = sampleCarFor(plate);
   return (
     <AbsoluteFill style={{ background: `rgba(7, 11, 20, ${bg})` }}>

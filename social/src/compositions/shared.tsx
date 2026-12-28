@@ -1,6 +1,7 @@
 import React from "react";
 import { Sequence, useVideoConfig } from "remotion";
 import { Closing } from "../brand/Closing";
+import { Drift, Sheen } from "../brand/Ambient";
 import { Frame } from "../brand/Frame";
 import { Bars, type BarDatum } from "../brand/charts";
 import { Caption, Hook } from "../brand/Text";
@@ -16,10 +17,10 @@ import { barRowHeight } from "./layout";
  */
 export const BEAT = {
   hook: -40,
-  intro: 36,
-  data: 70,
-  outro: 350,
-  closing: 470,
+  intro: 30,
+  data: 56,
+  outro: 215,
+  closing: 280,
 } as const;
 
 /** Hook size by length, so long headlines still fit the top third. */
@@ -49,7 +50,8 @@ export const Clip: React.FC<{ p: Common; intro?: string; outro?: string; closing
             {intro}
           </Caption>
         ) : null}
-        {children}
+        <Drift to={closingAt}>{children}</Drift>
+        <Sheen from={BEAT.data + 90} top={690} height={720} />
         {outro ? (
           <Caption top={SAFE.bottom - 110} delay={BEAT.outro} size={40} color={T.soft}>
             {outro}

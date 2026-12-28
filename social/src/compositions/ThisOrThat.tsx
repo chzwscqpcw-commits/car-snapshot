@@ -7,13 +7,14 @@ import { Clip } from "./shared";
 
 /** Beats of the This-or-that clip, in frames at 30 fps. */
 export const TOT = {
-  cardA: 36,
-  cardB: 52,
-  vs: 66,
-  guess: 96,
+  cardA: 30,
+  cardB: 44,
+  vs: 58,
+  guess: 78,
   /** The countdown starts here and runs `SECONDS` seconds. */
-  countdown: 120,
-  seconds: 5,
+  countdown: 96,
+  seconds: 3,
+  closing: 300,
   get reveal() {
     return this.countdown + this.seconds * 30 + 6;
   },
@@ -119,7 +120,7 @@ export const ThisOrThat: React.FC<ThisOrThatProps> = (p) => {
   const gap = Math.round((winner.fail - other.fail) * 10) / 10;
   const guessGone = fadeOut(frame, TOT.reveal, 10);
   return (
-    <Clip p={p} intro={p.intro} outro={p.outro}>
+    <Clip p={p} intro={p.intro} outro={p.outro} closingAt={TOT.closing}>
       <Card side="a" opt={p.a} fails={p.failsMore === "a"} delay={TOT.cardA} />
       <Card side="b" opt={p.b} fails={p.failsMore === "b"} delay={TOT.cardB} />
       <div

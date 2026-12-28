@@ -20,7 +20,7 @@ import { FONT, SAFE, T } from "./theme";
 /** The site's own plate chip yellow (the card's chip, not the big plate's). */
 const CHIP = "#F6D33A";
 /** Frames between one row starting and the next. */
-const STAGGER = 7;
+const STAGGER = 5;
 
 /** Frames from `start` until the last row's graphic has finished drawing. */
 export const ROWS_DONE = 8 + 6 * STAGGER + 34;

@@ -14,20 +14,21 @@ import { Clip } from "./shared";
  */
 export const DEMO = {
   phoneIn: 6,
-  type: 52,
-  perChar: 6,
-  tap: 150,
-  car: 184,
-  mot: 212,
-  mileage: 250,
-  history: 292,
+  type: 30,
+  perChar: 4,
+  tap: 84,
+  car: 104,
+  mot: 124,
+  mileage: 150,
+  history: 178,
+  closing: 310,
   /** Each step's caption window [from, to), in frames. */
   steps: [
-    [16, 146],
-    [146, 196],
-    [196, 290],
-    [290, 400],
-    [400, 468],
+    [10, 82],
+    [82, 116],
+    [116, 176],
+    [176, 250],
+    [250, 310],
   ],
 } as const;
 
@@ -191,7 +192,7 @@ export const ToolDemo: React.FC<ToolDemoProps> = (p) => {
   const { fps } = useVideoConfig();
   const enter = pop(frame, fps, DEMO.phoneIn);
   return (
-    <Clip p={p}>
+    <Clip p={p} closingAt={DEMO.closing}>
       {p.steps.map((text, i) => (
         <StepCaption key={i} text={text} from={DEMO.steps[i][0]} to={DEMO.steps[i][1]} />
       ))}

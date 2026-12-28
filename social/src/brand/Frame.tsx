@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { ClipAudio } from "../audio/ClipAudio";
+import { Progress } from "./Ambient";
 import { Bolt } from "./Bolt";
 import { ensureFonts } from "./fonts";
 import { DOMAIN, FONT, SAFE, T } from "./theme";
@@ -24,7 +25,7 @@ export interface FrameProps {
 export const Frame: React.FC<FrameProps> = ({ eyebrow, source, music, children }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const drift = Math.sin(frame / (fps * 4)) * 40;
+  const drift = Math.sin(frame / (fps * 3)) * 90;
   // Fully in on frame 0: the first frame is the poster the networks show.
   const headerIn = interpolate(frame, [-14, 0], [0, 1], { extrapolateRight: "clamp" });
 
@@ -97,6 +98,8 @@ export const Frame: React.FC<FrameProps> = ({ eyebrow, source, music, children }
       </div>
 
       {children}
+
+      <Progress />
 
       {/* source line */}
       <div

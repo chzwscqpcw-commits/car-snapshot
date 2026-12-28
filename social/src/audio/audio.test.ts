@@ -15,7 +15,7 @@ import { timingFor } from "../timing";
 import { cuesFor, SFX_FRAMES, SFX_GAIN, type Beats } from "./cues";
 import { ffmpegAvailable, measure } from "./loudness";
 import { formatOf, LEGACY_TRACK, POOLS, TRACKS, tracksForWeek, type TrackId } from "./tracks";
-import { fillNarration, loadNarration, NARRATED, parseNarration, spoken } from "./voice";
+import { fillNarration, loadNarration, NARRATED, parseNarration, spellOut, spoken } from "./voice";
 
 const PUBLIC = path.resolve(__dirname, "..", "..", "public");
 
@@ -67,10 +67,10 @@ if (process.env.SOCIAL_RENDERED_DIR && ffmpegAvailable()) {
 
 // ---- cues
 const beats: Beats = {
-  clip: { data: 70, outro: 350, closing: 470, stagger: 18 },
-  tot: { cardA: 36, cardB: 52, countdown: 120, seconds: 5, reveal: 276 },
-  demo: { phoneIn: 6, type: 52, perChar: 6, tap: 150, car: 184, mot: 212, mileage: 250, history: 292 },
-  big: { from: 24, to: 96, closing: 276 },
+  clip: { data: 56, outro: 215, closing: 280, stagger: 12 },
+  tot: { cardA: 30, cardB: 44, countdown: 96, seconds: 3, reveal: 192, closing: 300 },
+  demo: { phoneIn: 6, type: 30, perChar: 4, tap: 84, car: 104, mot: 124, mileage: 150, history: 178, closing: 310 },
+  big: { from: 18, to: 72, closing: 230 },
 };
 const loud = Object.entries(SFX_GAIN);
 assert.ok(loud.every(([, g]) => g > 0 && g <= 0.35), "an effect is louder than a bed accent should be");
@@ -113,5 +113,9 @@ assert.equal(spoken({ value: 33.1, decimals: 1, suffix: "m" }), "33.1 million");
 assert.equal(spoken({ value: 72, decimals: 0, suffix: "%" }), "72 percent");
 assert.equal(spoken({ value: 53652, decimals: 0 }), "53,652");
 assert.deepEqual(fillNarration(parseNarration("30 | {number} {label}.\n120 | {explain}"), { value: 72, suffix: "%", label: "pass first time", explain: "The other 28% fail (2024)." }).map((l) => l.text), ["72 percent pass first time.", "The other 28% fail."]);
+
+assert.equal(spellOut("The MOT and DVLA say so; a BEV, not a SORN."), "The M O T and D V L A say so; a B E V, not a SORN.");
+assert.equal(spellOut("Motorway"), "Motorway");
+assert.deepEqual(fillNarration(parseNarration("1 | {number} {label}."), { value: 72, suffix: "%", label: "pass the MOT first time" }).map((l) => l.text), ["72 percent pass the M O T first time."]);
 
 console.log("audio.test: ok");
