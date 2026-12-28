@@ -29,7 +29,7 @@ function readable(color: string | undefined): string {
 }
 
 /** Frames between one bar starting and the next. */
-export const STAGGER = 18;
+export const STAGGER = 12;
 
 export const Bars: React.FC<{
   data: BarDatum[];
@@ -65,7 +65,7 @@ export const Bars: React.FC<{
       {data.map((d, i) => {
         const delay = startFrame + i * STAGGER;
         const r = rise(frame, fps, delay);
-        const grow = ease(frame, delay + 6, delay + 40);
+        const grow = ease(frame, delay + 6, delay + 34);
         const w = Math.max(8, (d.value / full) * barMax * grow);
         return (
           <div key={d.label} style={{ height: rowHeight, opacity: r.opacity, transform: `translateY(${r.y}px)` }}>

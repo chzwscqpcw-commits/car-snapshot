@@ -116,7 +116,7 @@ assert.equal(Math.round(buildBigNumber("most-stolen-multiple").value * 1.56 * 10
 assert.ok(buildBigNumber("mot-first-pass").value > 50 && buildBigNumber("mot-first-pass").value < 90);
 
 // New formats: a poster inside the clip and before its closing card, and no plate, partner or price on screen.
-for (const [id, closing] of [["ThisOrThat", 470], ["ToolDemo", 470], ["BigNumber", 276]] as const) {
+for (const [id, closing] of [["ThisOrThat", 300], ["ToolDemo", 470], ["BigNumber", 276]] as const) {
   const t = timingFor(id);
   assert.ok(t.poster > 0 && t.poster < t.frames && t.poster < closing, `${id}: poster frame ${t.poster} is not before the closing card`);
 }

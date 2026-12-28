@@ -21,6 +21,7 @@ export const DEMO = {
   mot: 212,
   mileage: 250,
   history: 292,
+  closing: 470,
   /** Each step's caption window [from, to), in frames. */
   steps: [
     [16, 146],
@@ -191,7 +192,7 @@ export const ToolDemo: React.FC<ToolDemoProps> = (p) => {
   const { fps } = useVideoConfig();
   const enter = pop(frame, fps, DEMO.phoneIn);
   return (
-    <Clip p={p}>
+    <Clip p={p} closingAt={DEMO.closing}>
       {p.steps.map((text, i) => (
         <StepCaption key={i} text={text} from={DEMO.steps[i][0]} to={DEMO.steps[i][1]} />
       ))}

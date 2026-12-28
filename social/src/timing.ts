@@ -12,11 +12,14 @@ export interface Timing {
   poster: number;
 }
 
-const DEFAULT: Timing = { frames: VIDEO.frames, poster: 300 };
+/** Length of the chart, list and 404 clips: 12 seconds. The tool demo and big number keep their own, narrated, timelines. */
+export const CLIP_FRAMES = 360;
+
+const DEFAULT: Timing = { frames: CLIP_FRAMES, poster: 190 };
 
 const OVERRIDES: Partial<Record<CompositionId, Timing>> = {
   // The cover poses the question: both options up, the countdown not yet at zero.
-  ThisOrThat: { frames: VIDEO.frames, poster: 150 },
+  ThisOrThat: { frames: 380, poster: 130 },
   // The phone with its result built up, before the closing card.
   ToolDemo: { frames: VIDEO.frames, poster: 360 },
   // One number held for about eight seconds, then the closing card.

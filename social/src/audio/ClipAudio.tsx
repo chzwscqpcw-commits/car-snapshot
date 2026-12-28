@@ -19,7 +19,7 @@ const VOICE_GAIN = 1;
 function beats(): Beats {
   return {
     clip: { data: BEAT.data, outro: BEAT.outro, closing: BEAT.closing, stagger: STAGGER },
-    tot: { cardA: TOT.cardA, cardB: TOT.cardB, countdown: TOT.countdown, seconds: TOT.seconds, reveal: TOT.reveal },
+    tot: { cardA: TOT.cardA, cardB: TOT.cardB, countdown: TOT.countdown, seconds: TOT.seconds, reveal: TOT.reveal, closing: TOT.closing },
     demo: DEMO,
     big: { from: COUNT.from, to: COUNT.to, closing: BIG_CLOSING },
   };

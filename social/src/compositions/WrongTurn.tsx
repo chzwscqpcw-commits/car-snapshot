@@ -75,7 +75,7 @@ export const WrongTurn: React.FC<WrongTurnProps> = (p) => {
       </div>
       <div style={{ position: "absolute", left: SAFE.x, top: top + h + 20, width: SAFE.w }}>
         {p.lines.map((line, i) => {
-          const r = rise(frame, fps, BEAT.data + 70 + i * 40);
+          const r = rise(frame, fps, BEAT.data + 70 + i * 28);
           return (
             <div key={line} style={{ fontSize: 42, fontWeight: 500, color: i === p.lines.length - 1 ? T.plate : T.soft, lineHeight: 1.35, opacity: r.opacity, transform: `translateY(${r.y}px)` }}>
               {line}

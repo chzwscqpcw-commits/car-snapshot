@@ -67,9 +67,9 @@ if (process.env.SOCIAL_RENDERED_DIR && ffmpegAvailable()) {
 
 // ---- cues
 const beats: Beats = {
-  clip: { data: 70, outro: 350, closing: 470, stagger: 18 },
-  tot: { cardA: 36, cardB: 52, countdown: 120, seconds: 5, reveal: 276 },
-  demo: { phoneIn: 6, type: 52, perChar: 6, tap: 150, car: 184, mot: 212, mileage: 250, history: 292 },
+  clip: { data: 56, outro: 215, closing: 280, stagger: 12 },
+  tot: { cardA: 30, cardB: 44, countdown: 96, seconds: 3, reveal: 192, closing: 300 },
+  demo: { phoneIn: 6, type: 52, perChar: 6, tap: 150, car: 184, mot: 212, mileage: 250, history: 292, closing: 470 },
   big: { from: 24, to: 96, closing: 276 },
 };
 const loud = Object.entries(SFX_GAIN);

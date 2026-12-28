@@ -17,10 +17,10 @@ import { barRowHeight } from "./layout";
  */
 export const BEAT = {
   hook: -40,
-  intro: 36,
-  data: 70,
-  outro: 350,
-  closing: 470,
+  intro: 30,
+  data: 56,
+  outro: 215,
+  closing: 280,
 } as const;
 
 /** Hook size by length, so long headlines still fit the top third. */
