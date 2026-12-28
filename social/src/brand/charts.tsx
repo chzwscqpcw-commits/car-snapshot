@@ -2,7 +2,7 @@ import React from "react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { swell } from "./Ambient";
 import { ease, rise } from "./motion";
-import { FONT, SAFE, T } from "./theme";
+import { FONT, SAFE, T, displayStyle } from "./theme";
 
 export interface BarDatum {
   label: string;
@@ -124,21 +124,23 @@ export const Bars: React.FC<{
         );
       })}
       {marker ? (
+        // A key, not a label on the chart: the tick and its words sit at the
+        // left with a clear gap under the last bar (its bar ends 78 px into
+        // its row), so they cannot read as that bar's own value or marker.
+        // Layout keeps OUTRO_SPACE free for it.
         <div
           style={{
             position: "absolute",
-            left: (marker.value / full) * barMax,
-            top: data.length * rowHeight - (rowHeight - 70) + 8,
-            transform: (marker.value / full) * barMax > SAFE.w / 2 ? "translateX(-100%)" : "none",
-            fontFamily: FONT.mono,
-            fontSize: 24,
-            color: T.plate,
-            whiteSpace: "nowrap",
-            letterSpacing: 1,
+            left: 0,
+            top: (data.length - 1) * rowHeight + 98,
+            display: "flex",
+            alignItems: "center",
+            gap: 14,
             opacity: markerIn,
           }}
         >
-          {marker.label}
+          <div style={{ width: 4, height: 28, borderRadius: 2, background: T.plate }} />
+          <div style={{ fontFamily: FONT.mono, fontSize: 26, color: T.plate, whiteSpace: "nowrap", letterSpacing: 1 }}>{marker.label}</div>
         </div>
       ) : null}
     </div>
@@ -161,7 +163,7 @@ export const BigNumber: React.FC<{
   const o = interpolate(frame, [startFrame, startFrame + 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <div style={{ position: "absolute", left: SAFE.x, top, width: SAFE.w, opacity: o }}>
-      <div style={{ fontFamily: FONT.display, fontSize: size, lineHeight: 0.95, letterSpacing: -2, color, fontVariantNumeric: "tabular-nums" }}>
+      <div style={{ ...displayStyle(size, -0.01), lineHeight: 0.95, color, fontVariantNumeric: "tabular-nums" }}>
         {format(value * t)}
       </div>
       {label ? <div style={{ marginTop: 18, fontSize: 40, color: T.muted, fontWeight: 500 }}>{label}</div> : null}

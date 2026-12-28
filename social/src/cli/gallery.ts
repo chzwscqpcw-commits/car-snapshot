@@ -23,7 +23,7 @@ const TOPICS: Array<[Topic, number]> = [
 ];
 
 async function main() {
-  const out = path.join(SOCIAL_DIR, "out", "gallery");
+  const out = path.join(SOCIAL_DIR, "out", process.env.GALLERY_DIR ?? "gallery");
   mkdirSync(out, { recursive: true });
   const plan = planWeek(parseWeekLabel("2027-W10")); // a March week, so season-due is live
   const serveUrl = await bundle({ entryPoint: path.join(SOCIAL_DIR, "src", "index.ts"), publicDir: path.join(SOCIAL_DIR, "public"), webpackOverride: withSiteAlias });
@@ -33,7 +33,7 @@ async function main() {
       const inputProps = picked.props as unknown as Record<string, unknown>;
       const composition = await selectComposition({ serveUrl, id: picked.composition, inputProps });
       const file = path.join(out, `${topic}-${occ}.png`);
-      await renderStill({ composition, serveUrl, output: file, frame: FRAME ?? timingFor(picked.composition).poster, inputProps, imageFormat: "png", scale: 0.5 });
+      await renderStill({ composition, serveUrl, output: file, frame: Math.min(FRAME ?? timingFor(picked.composition).poster, composition.durationInFrames - 1), inputProps, imageFormat: "png", scale: 0.5 });
       console.log(`${topic}#${occ}  ${picked.title}`);
     }
   }

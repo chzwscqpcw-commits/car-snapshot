@@ -10,7 +10,7 @@ export function pickToolDemo(occurrence: number, _weekIndex: number, music: bool
   return {
     composition: "ToolDemo",
     title: "How the free check works",
-    caption: `How the free check works: type a number plate, tap Check, and the car's MOT status and expiry, mileage and test history build up in seconds. No sign-up, no charge. This is an example car with made-up details, so try it on your own.`,
+    caption: `How the free check works: type a number plate, tap Check, and the car's MOT status and expiry, mileage and test history build up in seconds. No signup, no email. This is an example car with made-up details, so try it on your own.`,
     tags: ["carcheck", "motcheck", "freecarcheck"],
     source: "Example car with invented details",
     sourceDate: "example",
@@ -18,7 +18,7 @@ export function pickToolDemo(occurrence: number, _weekIndex: number, music: bool
       hook: ["Any car's history, ", { em: "free" }, ", in seconds"],
       eyebrow: EYEBROW.brand,
       source: "Example car, invented details. Your own check is real data.",
-      cta: "Free, no sign-up. Try it on your own car.",
+      cta: "Free, no signup. Try it on your own car.",
       // The plate typed on the phone is the sample plate the closing card shows.
       plate: car.plate,
       music,
@@ -32,7 +32,7 @@ export function pickToolDemo(occurrence: number, _weekIndex: number, music: bool
       },
       steps: [
         "1. Type any plate",
-        "2. Tap Check. No sign-up",
+        "2. Tap Check. No signup",
         "3. MOT status and expiry, at once",
         "4. Mileage and test history too",
         "That's it. Free, every time.",

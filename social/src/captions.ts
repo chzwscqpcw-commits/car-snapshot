@@ -73,7 +73,7 @@ export function fullCaption(body: string, topicTags: string[], audience: Audienc
   // No "link in bio": TikTok only makes the bio link clickable for Business
   // accounts or at 1,000 followers, so the domain is the call to action
   // everywhere, and it is short enough to type.
-  return `${body}\n\nFree check: freeplatecheck.co.uk\n\n${hashtags(topicTags, audience)}`;
+  return `${body}\n\nThe free number plate checker, no signup, no email: freeplatecheck.co.uk\n\n${hashtags(topicTags, audience)}`;
 }
 
 export function captionsFile(builds: WeekBuild | WeekBuild[]): CaptionsFile {

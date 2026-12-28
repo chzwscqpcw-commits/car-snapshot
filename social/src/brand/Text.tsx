@@ -2,11 +2,11 @@ import React from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import { swell } from "./Ambient";
 import { pop, rise } from "./motion";
-import { FONT, SAFE, T } from "./theme";
+import { DISPLAY, SAFE, T, displayStyle } from "./theme";
 
 /**
- * The hook: the first thing on screen, in the top third, in the report's
- * serif. `em` words render italic cyan — pass the headline as segments.
+ * The hook: the first thing on screen, in the top third, in the display
+ * face (theme.ts). `em` words render cyan, italic in the serif — pass the headline as segments.
  */
 export const Hook: React.FC<{ segments: Array<string | { em: string }>; size?: number; delay?: number; top?: number }> = ({
   segments,
@@ -24,10 +24,8 @@ export const Hook: React.FC<{ segments: Array<string | { em: string }>; size?: n
         left: SAFE.x,
         top,
         width: SAFE.w,
-        fontFamily: FONT.display,
-        fontSize: size,
-        lineHeight: 1.0,
-        letterSpacing: -1,
+        ...displayStyle(size),
+        lineHeight: DISPLAY.italicEm ? 1.0 : 1.04,
         textWrap: "balance",
         opacity: Math.min(1, p * 1.4),
         transform: `translateY(${(1 - p) * 60}px) scale(${0.96 + p * 0.04 + Math.min(frame, 240) * 0.00006})`,
@@ -38,7 +36,7 @@ export const Hook: React.FC<{ segments: Array<string | { em: string }>; size?: n
         typeof s === "string" ? (
           <span key={i}>{s}</span>
         ) : (
-          <em key={i} style={{ color: T.accent, fontStyle: "italic", textShadow: `0 0 ${Math.round(8 + 34 * swell(frame, 72))}px rgba(34,211,238,${0.12 + 0.28 * swell(frame, 72)})` }}>
+          <em key={i} style={{ color: T.accent, fontStyle: DISPLAY.italicEm ? "italic" : "normal", textShadow: `0 0 ${Math.round(8 + 34 * swell(frame, 72))}px rgba(34,211,238,${0.12 + 0.28 * swell(frame, 72)})` }}>
             {s.em}
           </em>
         ),

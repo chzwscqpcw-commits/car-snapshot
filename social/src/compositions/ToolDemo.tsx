@@ -2,7 +2,7 @@ import React from "react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { Bolt } from "../brand/Bolt";
 import { ease, pop, rise } from "../brand/motion";
-import { DOMAIN, FONT, T } from "../brand/theme";
+import { DISPLAY, DOMAIN, T, displayStyle } from "../brand/theme";
 import { fmtInt } from "../format";
 import type { ToolDemoProps } from "../props";
 import { Clip } from "./shared";
@@ -90,8 +90,8 @@ const Screen: React.FC<{ p: ToolDemoProps }> = ({ p }) => {
         <Bolt size={24} />
         <div style={{ fontSize: 24, fontWeight: 700 }}>{DOMAIN}</div>
       </div>
-      <div style={{ fontFamily: FONT.display, fontSize: 46, lineHeight: 1.05, marginTop: 20 }}>
-        Check any <em style={{ color: T.accent }}>UK car</em>
+      <div style={{ ...displayStyle(46), lineHeight: 1.05, marginTop: 20 }}>
+        Check any <em style={{ color: T.accent, fontStyle: DISPLAY.italicEm ? "italic" : "normal" }}>UK car</em>
       </div>
       {/* the plate input */}
       <div style={{ marginTop: 18, display: "flex", alignItems: "stretch", height: 96, borderRadius: 14, overflow: "hidden", background: T.plate }}>
