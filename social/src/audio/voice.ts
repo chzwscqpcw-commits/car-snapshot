@@ -94,7 +94,28 @@ export function spellOut(text: string): string {
 
 /** A caption line as it is said: "72%" → "72 percent", "100k+" → "100k plus". */
 function onScreen(v: unknown): string {
-  return String(v ?? "").replace(/(\d)%/g, "$1 percent").replace(/(\d)k\+/g, "$1k plus");
+  return String(v ?? "")
+    .replace(/£(\d{1,3}(?:,\d{3})+)/g, (_, n: string) => `${inWords(Number(n.replace(/,/g, "")))} pounds`)
+    .replace(/\b\d{1,3}(?:,\d{3})+\b/g, (n) => inWords(Number(n.replace(/,/g, ""))))
+    .replace(/(\d)%/g, "$1 percent")
+    .replace(/(\d)k\+/g, "$1k plus");
+}
+
+const ONES = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+const TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+
+/** A whole number as words, British style: 44600 → "forty-four thousand six hundred", 942999 → "nine hundred and forty-two thousand, nine hundred and ninety-nine". */
+export function inWords(n: number): string {
+  if (n < 20) return n === 0 ? "zero" : ONES[n];
+  if (n < 100) return TENS[Math.floor(n / 10)] + (n % 10 ? `-${ONES[n % 10]}` : "");
+  if (n < 1000) return `${ONES[Math.floor(n / 100)]} hundred${n % 100 ? ` and ${inWords(n % 100)}` : ""}`;
+  const unit = n < 1e6 ? 1e3 : 1e6;
+  const name = n < 1e6 ? "thousand" : "million";
+  const rest = n % unit;
+  const head = `${inWords(Math.floor(n / unit))} ${name}`;
+  if (!rest) return head;
+  if (rest < 100) return `${head} and ${inWords(rest)}`;
+  return `${head}${rest % 100 === 0 && n < 1e6 ? " " : ", "}${inWords(rest)}`;
 }
 
 /** The words of each line, with the clip's own text filled in. */

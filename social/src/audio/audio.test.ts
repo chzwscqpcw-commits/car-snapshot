@@ -15,7 +15,7 @@ import { timingFor } from "../timing";
 import { cuesFor, SFX_FRAMES, SFX_GAIN, type Beats } from "./cues";
 import { ffmpegAvailable, measure } from "./loudness";
 import { formatOf, LEGACY_TRACK, POOLS, TRACKS, tracksForWeek, type TrackId } from "./tracks";
-import { fillNarration, loadNarration, NARRATED, parseNarration, spellOut, spoken } from "./voice";
+import { fillNarration, inWords, loadNarration, NARRATED, parseNarration, spellOut, spoken } from "./voice";
 
 const PUBLIC = path.resolve(__dirname, "..", "..", "public");
 
@@ -119,3 +119,8 @@ assert.equal(spellOut("Motorway"), "Motorway");
 assert.deepEqual(fillNarration(parseNarration("1 | {number} {label}."), { value: 72, suffix: "%", label: "pass the MOT first time" }).map((l) => l.text), ["72 percent pass the M O T first time."]);
 
 console.log("audio.test: ok");
+
+// ---- big figures said as words
+assert.equal(inWords(44600), "forty-four thousand six hundred");
+assert.equal(inWords(942999), "nine hundred and forty-two thousand, nine hundred and ninety-nine");
+assert.equal(inWords(21000), "twenty-one thousand");
