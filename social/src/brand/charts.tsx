@@ -1,5 +1,6 @@
 import React from "react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { swell } from "./Ambient";
 import { ease, rise } from "./motion";
 import { FONT, SAFE, T } from "./theme";
 
@@ -46,7 +47,7 @@ export const Bars: React.FC<{
   const barMax = SAFE.w - labelW;
   const markerIn = ease(frame, startFrame + data.length * STAGGER + 20, startFrame + data.length * STAGGER + 36);
   const sweepStart = startFrame + data.length * STAGGER + 70;
-  const sweep = interpolate(frame, [sweepStart, sweepStart + 50], [-0.4, 1.4], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const sweep = frame < sweepStart ? -0.4 : interpolate((frame - sweepStart) % 120, [0, 50], [-0.4, 1.4], { extrapolateRight: "clamp" });
   return (
     <div style={{ position: "absolute", left: SAFE.x, top, width: SAFE.w }}>
       <div
@@ -101,6 +102,7 @@ export const Bars: React.FC<{
                   height: 22,
                   borderRadius: 11,
                   background: `linear-gradient(90deg, ${d.color ?? T.accentDeep}, ${d.color ?? T.accent})`,
+                  boxShadow: `0 0 ${Math.round(26 * swell(frame, 64, i * 11)) * grow}px ${d.color ?? T.accent}66`,
                 }}
               />
               {marker ? (
@@ -223,6 +225,7 @@ export const Line: React.FC<{
         ))}
         <path d={area} fill="url(#line-area)" />
         <path d={d} fill="none" stroke={color} strokeWidth={8} strokeLinejoin="round" strokeLinecap="round" />
+        {t >= 1 ? <circle cx={endX} cy={endY} r={16 + 30 * ((frame - startFrame - durationFrames) % 54) / 54} fill="none" stroke={color} strokeWidth={4} opacity={0.6 * (1 - ((frame - startFrame - durationFrames) % 54) / 54)} /> : null}
         <circle cx={endX} cy={endY} r={16} fill={T.bg} stroke={color} strokeWidth={8} />
         {points.map((p, i) =>
           i % labelEvery === 0 || i === points.length - 1 ? (
@@ -283,7 +286,8 @@ export const Columns: React.FC<{
                 height: h,
                 borderRadius: 8,
                 background: d.highlight ? `linear-gradient(180deg, ${T.plate}, #d9a90f)` : `linear-gradient(180deg, ${T.accent}, ${T.accentDeep})`,
-                opacity: d.highlight ? 1 : 0.75,
+                opacity: d.highlight ? 1 : 0.68 + 0.14 * swell(frame - startFrame - 40, 80, -i * 6),
+                boxShadow: d.highlight ? `0 0 ${Math.round(50 * swell(frame, 70)) * g}px rgba(245,197,24,0.35)` : undefined,
               }}
             />
             <div style={{ height: labelH, display: "flex", alignItems: "flex-end", fontFamily: FONT.mono, fontSize: 24, color: d.highlight ? T.plate : T.muted, paddingTop: 10 }}>

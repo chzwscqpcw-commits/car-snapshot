@@ -1,6 +1,7 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
 import { BigNumber } from "../brand/charts";
+import { swell } from "../brand/Ambient";
 import { ease } from "../brand/motion";
 import { FONT, SAFE, T } from "../brand/theme";
 import { fmtInt } from "../format";
@@ -20,7 +21,7 @@ export const HowManyLeft: React.FC<HowManyLeftProps> = (p) => {
       <div style={{ position: "absolute", left: SAFE.x, top: 1210, width: SAFE.w }}>
         <div style={{ display: "flex", height: 28, borderRadius: 14, overflow: "hidden", background: T.track }}>
           <div style={{ width: `${share * 100 * grow}%`, background: `linear-gradient(90deg, ${T.accentDeep}, ${T.accent})` }} />
-          <div style={{ width: `${(1 - share) * 100 * grow}%`, background: T.plate }} />
+          <div style={{ width: `${(1 - share) * 100 * grow}%`, background: T.plate, filter: `brightness(${1 + 0.12 * swell(frame, 60)})` }} />
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", marginTop: 14, fontFamily: FONT.mono, fontSize: 26, color: T.muted, opacity: grow }}>
           <span>{Math.round(share * 100)}% licensed</span>
