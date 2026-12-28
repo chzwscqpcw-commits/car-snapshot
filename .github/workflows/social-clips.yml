@@ -40,7 +40,7 @@ on:
         required: false
         type: string
       weeks:
-        description: 'How many weeks to render from `week` (default: the calendar's batch length: one week from 2027-W01, three before). For re-rendering one week, e.g. 1 for 2026-W53.'
+        description: 'How many weeks to render from `week` (default: the calendar batch length: one week from 2027-W01, three before). For re-rendering one week, e.g. 1 for 2026-W53.'
         required: false
         type: string
       buffer_mode:
