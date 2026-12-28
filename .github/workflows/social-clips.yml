@@ -120,8 +120,14 @@ jobs:
         timeout-minutes: 25
         env:
           ANALYTICS_WRITES: '0'
+          # The AI voice-over for the narrated formats (tool demo, big number,
+          # worth-after, fail-reasons). With no secret the clips are music and
+          # effects only; a line that does not fit falls back to the same.
+          SOCIAL_VOICE_API_KEY: ${{ secrets.SOCIAL_VOICE_API_KEY }}
         run: |
-          npm run social:render -- --out social/out/current --week ${{ steps.decide.outputs.first }} --weeks ${{ steps.decide.outputs.weeks }}
+          VOICE=""
+          if [ -n "$SOCIAL_VOICE_API_KEY" ]; then VOICE="--voice"; fi
+          npm run social:render -- --out social/out/current --week ${{ steps.decide.outputs.first }} --weeks ${{ steps.decide.outputs.weeks }} $VOICE
 
       # The render step and the steps after it must agree on where the files
       # are. They did not from 6 to 20 Nov 2026: `--out` was resolved inside
