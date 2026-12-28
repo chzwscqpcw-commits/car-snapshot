@@ -1,7 +1,7 @@
 /**
  * "The next clips": the latest `social-<first ISO week>` GitHub release (made
- * by .github/workflows/social-clips.yml on every third Saturday night: a
- * batch of three weeks, nine clips), read through the public API with no
+ * by .github/workflows/social-clips.yml on a Saturday night: a batch of one
+ * week, seven clips, from 2027-W01; three weeks, nine clips, before), read through the public API with no
  * token, so a missing release, a rate limit or a network blip costs one line
  * of the email and never the email itself. The section goes out on its own
  * on the Sunday after a batch (/api/cron/social-clips, the founder's cue to
@@ -216,8 +216,9 @@ export function describeBuffer(b: BufferStatus): BufferLine {
 
 /**
  * Was the release published in the last `days` days? The Sunday cron fires
- * every week but a batch arrives every third week; on the other Sundays the
- * latest release is weeks old and has already been emailed.
+ * every week; with batches of three weeks (before 2027-W01) a release arrived
+ * every third week and on the other Sundays the latest was weeks old and had
+ * already been emailed.
  */
 export function isFreshRelease(data: SocialClipsData, now: Date, days = 6): boolean {
   const published = Date.parse(`${data.publishedAt}T00:00:00Z`);
@@ -385,7 +386,7 @@ export function renderSocialClips(r: SocialClipsResult): string {
   if (!r.ok) {
     return `
   <h3 style="margin:24px 0 6px;font-size:15px">This week's clips</h3>
-  <p style="margin:0 0 20px;font-size:14px;color:#64748b">No clips to post this week: ${esc(r.note)}. The Saturday job is <code>.github/workflows/social-clips.yml</code> (it renders every third week; run it by hand from Actions if a batch was missed).</p>`;
+  <p style="margin:0 0 20px;font-size:14px;color:#64748b">No clips to post this week: ${esc(r.note)}. The Saturday job is <code>.github/workflows/social-clips.yml</code> (it renders every Saturday night; run it by hand from Actions if a batch was missed).</p>`;
   }
   const d = r.data;
   const mondayOf = (week: string) => d.clips.find((c) => c.week === week)?.date ?? "";
@@ -425,7 +426,7 @@ export function renderSocialClips(r: SocialClipsResult): string {
   }</p>`;
   const how = buf.allSent
     ? `${n} clips, already in Buffer: the captions below are the ones it holds, for checking.`
-    : `${n} clips, ${d.weeks.length > 1 ? "about half an hour" : "ten minutes"}: download the MP4s, make one Buffer post per clip to all three channels, paste its caption as it is, and <em>Add to queue</em>: the queue's slots are <strong>Monday</strong> (brand), <strong>Wednesday</strong> (sellers), <strong>Friday</strong> (MOT) at 18:00, so the clips land in order. Five hashtags each (Instagram's limit).`;
+    : `${n} clips, ${d.weeks.length > 1 ? "about half an hour" : "ten minutes"}: download the MP4s, make one Buffer post per clip to all three channels, paste its caption as it is, and <em>Add to queue</em>: the queue's slot is <strong>18:00</strong> each day, so the clips land in order: brand on <strong>Monday</strong>, <strong>Thursday</strong> and <strong>Sunday</strong>, MOT on <strong>Tuesday</strong> and <strong>Friday</strong>, sellers on <strong>Wednesday</strong> and <strong>Saturday</strong> (before 2027-W01: Monday, Wednesday, Friday). Five hashtags each (Instagram's limit).`;
   return `
   <h3 style="margin:24px 0 6px;font-size:15px">The next clips <span style="color:#94a3b8;font-weight:400">(${d.weeks.length > 1 ? `${esc(d.weeks[0])} to ${esc(d.weeks[d.weeks.length - 1])}` : esc(d.week)}, from Monday ${esc(d.monday)})</span></h3>
   ${bufHtml}
@@ -457,7 +458,7 @@ export function renderSocialClipsEmail(r: SocialClipsResult): string {
   <h2 style="margin:0 0 2px">Free Plate Check — the next clips</h2>
   <p style="color:#64748b;margin:0 0 8px;font-size:14px">Rendered last night from the site's data. The Buffer line below says whether they are already in Buffer; the routine is in docs/social-pipeline.md.</p>
   ${renderSocialClips(r)}
-  <p style="color:#94a3b8;font-size:12px;margin:28px 0 0;border-top:1px solid #e2e8f0;padding-top:12px">Sent by /api/cron/social-clips on the Sunday after each batch (every third week) · the Friday audit carries the same section and the Social traffic line.</p>
+  <p style="color:#94a3b8;font-size:12px;margin:28px 0 0;border-top:1px solid #e2e8f0;padding-top:12px">Sent by /api/cron/social-clips on the Sunday after each batch · the Friday audit carries the same section and the Social traffic line.</p>
 </div>`;
 }
 
@@ -480,12 +481,12 @@ export function renderMissedBatchEmail(b: ExpectedBatch, note: string, run: Soci
   return `
 <div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;max-width:680px;margin:0 auto;color:#0f172a;line-height:1.5">
   <h2 style="margin:0 0 2px">The clips did not render</h2>
-  <p style="color:#64748b;margin:0 0 12px;font-size:14px">Saturday night's job should have published the batch ${esc(b.weeks[0])} to ${esc(b.weeks[b.weeks.length - 1])} (nine clips) as the release <code>${esc(b.tag)}</code>. ${esc(note)}.</p>
+  <p style="color:#64748b;margin:0 0 12px;font-size:14px">Saturday night's job should have published the batch ${esc(b.weeks[0])} to ${esc(b.weeks[b.weeks.length - 1])} as the release <code>${esc(b.tag)}</code>. ${esc(note)}.</p>
   <p style="margin:0 0 10px;font-size:14px">${runLine} <a href="${esc(SOCIAL_ACTIONS_URL)}" style="color:#0e7490">All runs of the Social Clips workflow</a>.</p>
   <p style="margin:0 0 6px;font-size:14px"><strong>To re-run:</strong></p>
   <ol style="margin:0 0 14px;padding-left:22px;font-size:14px">
     <li>Open the workflow's page above, choose <em>Run workflow</em>, type <code>${esc(b.first)}</code> as the week, and run it (about 2 minutes on the runner).</li>
-    <li>When it finishes, the release <code>${esc(b.tag)}</code> holds the nine clips and their captions: queue them in Buffer as usual (docs/social-pipeline.md).</li>
+    <li>When it finishes, the release <code>${esc(b.tag)}</code> holds the clips and their captions: queue them in Buffer as usual (docs/social-pipeline.md).</li>
     <li>If it fails again, the red step in the run says why; send that to me.</li>
   </ol>
   <p style="color:#94a3b8;font-size:12px;margin:24px 0 0;border-top:1px solid #e2e8f0;padding-top:12px">Sent by /api/cron/social-clips on a batch Sunday when the batch's release is missing. This is the one email that says nothing rendered; between batches nothing is sent.</p>

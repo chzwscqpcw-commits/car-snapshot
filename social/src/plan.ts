@@ -16,7 +16,7 @@ export interface ClipSpec {
 
 export interface WeekBuild {
   plan: WeekPlan;
-  clips: [ClipSpec, ClipSpec, ClipSpec];
+  clips: ClipSpec[];
 }
 
 /** The picker for a topic, given how many times the topic has come up. */
@@ -58,13 +58,13 @@ export function pickTopic(topic: Topic, occurrence: number, plan: WeekPlan, musi
   }
 }
 
-/** The three clips of a week, with their props and words. */
+/** The clips of a week (three, or seven from 2027-W01), with their props and words. */
 export function buildWeek(week: IsoWeek, music = true): WeekBuild {
   const plan = planWeek(week);
   const clips = plan.slots.map((slot, i) => ({
     id: `${plan.label}-${i + 1}-${slot.audience}`,
     slot,
     picked: pickTopic(slot.topic, slot.occurrence, plan, music),
-  })) as [ClipSpec, ClipSpec, ClipSpec];
+  }));
   return { plan, clips };
 }

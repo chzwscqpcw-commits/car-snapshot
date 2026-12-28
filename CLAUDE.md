@@ -149,8 +149,9 @@ A Remotion project with its own install, outside the Next build and the root
 typecheck and calendar test (including the turn of the year: 2026 has 53 ISO
 weeks, so batches are W45, W48, W51, then 2027-W01). The workflow
 (`.github/workflows/social-clips.yml`) runs every Saturday 22:00 UTC and
-renders a three-week batch of nine clips to a `social-<first ISO week>`
-release on every third one; the Sunday cron (`/api/cron/social-clips`, same
+renders the coming week's clips to a `social-<first ISO week>`
+release (one a day from 2027-W01, seven clips; before that a three-week batch of
+nine on every third Saturday); the Sunday cron (`/api/cron/social-clips`, same
 calendar) emails them, or emails that the batch **did not render** with the
 Actions link, and the Friday audit shows the latest run's result
 (`src/lib/social-clips.ts`). A relative `--out` is relative to where npm was

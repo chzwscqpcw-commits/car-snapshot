@@ -42,7 +42,8 @@ const captions: CaptionsFile = captionsFile(weeks.map((w) => buildWeek(w, false)
 const repo = "owner/name";
 const tag = `social-${weekLabel(weeks[0])}`;
 const plan = planPosts(captions, repo, tag);
-assert.equal(plan.length, 27, "nine clips x three channels");
+assert.equal(captions.clips.length, 7, "a daily week is seven clips");
+assert.equal(plan.length, 21, "seven clips x three channels (under Buffer's ten queued posts a channel)");
 assert.deepEqual([...new Set(plan.map((p) => p.service))], ["tiktok", "instagram", "facebook"]);
 assert.deepEqual(
   plan.map((p) => p.dueAt.getTime()),
@@ -55,7 +56,7 @@ for (const p of plan) {
   assert.equal(p.videoUrl, `https://github.com/owner/name/releases/download/${tag}/${p.file}`);
   assert.equal(textProblem(p), null, `${p.file} fits every network's limit`);
 }
-assert.deepEqual([...new Set(plan.map((p) => p.dueAt.getUTCDay()))].sort(), [1, 3, 5], "Monday, Wednesday, Friday");
+assert.deepEqual([...new Set(plan.map((p) => p.dueAt.getUTCDay()))].sort(), [0, 1, 2, 3, 4, 5, 6], "a clip every day");
 assert.equal(planPosts(captions, repo, tag, { first: 1, services: ["tiktok"] }).length, 1);
 const late = planPosts(captions, repo, tag, { from: captions.clips[3].date });
 assert.equal(late.length, 3 * (captions.clips.length - 3), "--from drops the earlier clips, all channels of the rest stay");
@@ -158,9 +159,9 @@ const noSecrets = (v: unknown) => {
     const { client, calls } = fake();
     const rec = await run(client, { mode: "drafts", now: future });
     assert.equal(rec.status, "sent");
-    assert.deepEqual(rec.counts, { created: 27, exists: 0, failed: 0, skipped: 0 });
-    assert.equal(calls.creates.length, 27);
-    assert.equal(calls.uploads.length, 9, "each clip is uploaded once and attached to its three posts");
+    assert.deepEqual(rec.counts, { created: 21, exists: 0, failed: 0, skipped: 0 });
+    assert.equal(calls.creates.length, 21);
+    assert.equal(calls.uploads.length, 7, "each clip is uploaded once and attached to its three posts");
     assert.ok(calls.creates.every((c) => c.saveToDraft === true));
     assert.ok(calls.headersSeen.every((h) => !h.includes("[key]")));
     noSecrets(rec);
@@ -171,13 +172,13 @@ const noSecrets = (v: unknown) => {
     const existing = plan.map((p) => ({ text: p.text, channelId: p.service === "tiktok" ? "ch-tt" : p.service === "instagram" ? "ch-ig" : "ch-fb" }));
     const { client, calls } = fake({ existing });
     const rec = await run(client, { mode: "drafts" });
-    assert.deepEqual(rec.counts, { created: 0, exists: 27, failed: 0, skipped: 0 });
+    assert.deepEqual(rec.counts, { created: 0, exists: 21, failed: 0, skipped: 0 });
     assert.equal(calls.creates.length + calls.uploads.length, 0, "no upload and no post");
     // Half there: only the rest is made.
     const half = fake({ existing: existing.slice(0, 13) });
     const rec2 = await run(half.client, { mode: "drafts" });
     assert.equal(rec2.counts.exists, 13);
-    assert.equal(rec2.counts.created, 14);
+    assert.equal(rec2.counts.created, 8);
   }
 
   // One post failing does not stop the others; Buffer's reason is kept, the key is not.
@@ -186,8 +187,8 @@ const noSecrets = (v: unknown) => {
     const rec = await run(client, { mode: "drafts" });
     assert.equal(rec.status, "sent");
     assert.equal(rec.counts.failed, 1);
-    assert.equal(rec.counts.created, 26);
-    assert.equal(calls.creates.length, 28, "the failed draft was tried again without a date, the rest went on");
+    assert.equal(rec.counts.created, 20);
+    assert.equal(calls.creates.length, 22, "the failed draft was tried again without a date, the rest went on");
     assert.match(rec.rows.find((r) => r.outcome === "failed")!.note!, /notification scheduling/);
     noSecrets(rec);
   }
@@ -206,7 +207,7 @@ const noSecrets = (v: unknown) => {
     const { client, calls } = fake();
     const rec = await run(client, { mode: "schedule", now: new Date("2027-01-05T00:00:00Z") });
     assert.equal(rec.counts.skipped, 3, "Monday 4 Jan's three posts");
-    assert.equal(rec.counts.created, 24);
+    assert.equal(rec.counts.created, 18);
     assert.ok(calls.creates.every((c) => c.mode === "customScheduled" && !c.saveToDraft));
   }
 

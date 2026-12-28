@@ -63,12 +63,12 @@ export const LEGACY_TRACK: TrackId = "digital-clouds";
  * Friday). Replays the rotation from the cut-over week; a week before it gets
  * the legacy track.
  */
-export function tracksForWeek(week: IsoWeek): [TrackId, TrackId, TrackId] {
+export function tracksForWeek(week: IsoWeek): TrackId[] {
   const n = weekDiff(ROTATION_CUTOVER, week);
   if (n < 0) return [LEGACY_TRACK, LEGACY_TRACK, LEGACY_TRACK];
   let prev: TrackId = LEGACY_TRACK;
   const used: Partial<Record<AudioFormat, number>> = {};
-  let last: [TrackId, TrackId, TrackId] = [LEGACY_TRACK, LEGACY_TRACK, LEGACY_TRACK];
+  let last: TrackId[] = [LEGACY_TRACK, LEGACY_TRACK, LEGACY_TRACK];
   for (let i = 0; i <= n; i++) {
     const plan = planWeek(nextWeek(ROTATION_CUTOVER, i));
     last = plan.slots.map((slot) => {
@@ -78,7 +78,7 @@ export function tracksForWeek(week: IsoWeek): [TrackId, TrackId, TrackId] {
       used[f] = (used[f] ?? 0) + 1;
       prev = pick;
       return pick;
-    }) as [TrackId, TrackId, TrackId];
+    });
   }
   return last;
 }

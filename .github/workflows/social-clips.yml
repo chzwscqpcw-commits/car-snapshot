@@ -1,6 +1,7 @@
 name: Social Clips
 
-# Every third Saturday night: render the next three weeks' clips (nine) from
+# Every Saturday night: render the coming week's clips (seven, one a day, from
+# 2027-W01; before that, every third Saturday: three weeks, nine clips) from
 # the site's own data (social/, a Remotion project) and publish them as a
 # GitHub release tagged social-<first ISO week>, with the posters and one
 # captions.json. The Sunday-morning "clips are ready" email
@@ -104,6 +105,8 @@ jobs:
           echo "batch=$(echo "$OUT" | node -pe 'JSON.parse(require("fs").readFileSync(0,"utf8")).batch')" >> $GITHUB_OUTPUT
           echo "first=$(echo "$OUT" | node -pe 'JSON.parse(require("fs").readFileSync(0,"utf8")).first')" >> $GITHUB_OUTPUT
           echo "last=$(echo "$OUT" | node -pe 'const w=JSON.parse(require("fs").readFileSync(0,"utf8")).weeks; w[w.length-1]')" >> $GITHUB_OUTPUT
+          echo "weeks=$(echo "$OUT" | node -pe 'JSON.parse(require("fs").readFileSync(0,"utf8")).weeks.length')" >> $GITHUB_OUTPUT
+          echo "clips=$(echo "$OUT" | node -pe 'JSON.parse(require("fs").readFileSync(0,"utf8")).clips')" >> $GITHUB_OUTPUT
 
       - name: Render the batch
         id: render
@@ -112,7 +115,7 @@ jobs:
         env:
           ANALYTICS_WRITES: '0'
         run: |
-          npm run social:render -- --out social/out/current --week ${{ steps.decide.outputs.first }} --weeks 3
+          npm run social:render -- --out social/out/current --week ${{ steps.decide.outputs.first }} --weeks ${{ steps.decide.outputs.weeks }}
 
       # The render step and the steps after it must agree on where the files
       # are. They did not from 6 to 20 Nov 2026: `--out` was resolved inside
@@ -130,8 +133,9 @@ jobs:
           fi
           MP4=$(ls "$DIR"/*.mp4 2>/dev/null | wc -l | tr -d ' ')
           PNG=$(ls "$DIR"/*.png 2>/dev/null | wc -l | tr -d ' ')
-          if [ "$MP4" != "9" ] || [ "$PNG" != "9" ]; then
-            echo "::error::expected 9 MP4s and 9 posters in $DIR, found $MP4 and $PNG"
+          WANT="${{ steps.decide.outputs.clips }}"
+          if [ "$MP4" != "$WANT" ] || [ "$PNG" != "$WANT" ]; then
+            echo "::error::expected $WANT MP4s and $WANT posters in $DIR, found $MP4 and $PNG"
             ls -la "$DIR"
             exit 1
           fi
@@ -152,7 +156,7 @@ jobs:
         run: |
           TAG="social-$WEEK"
           {
-            echo "Nine clips for the three weeks from Monday $(node -e "console.log(require('./social/out/current/captions.json').monday)") ($WEEK to $LAST), rendered from the site's data by the Saturday job."
+            echo "${{ steps.decide.outputs.clips }} clips from Monday $(node -e "console.log(require('./social/out/current/captions.json').monday)") ($WEEK to $LAST), rendered from the site's data by the Saturday job."
             echo
             node -e "
               const c = require('./social/out/current/captions.json');
@@ -215,7 +219,7 @@ jobs:
           echo "## Social clips — ${{ steps.render_check.outputs.week || 'not rendered' }}" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           if [ "${{ steps.decide.outputs.batch }}" != "true" ]; then
-            echo "ℹ️ ${{ steps.decide.outputs.first }} does not open a batch (batches start every third week from 2026-W45); nothing rendered. Next batch: run by hand with that week, or wait." >> $GITHUB_STEP_SUMMARY
+            echo "ℹ️ ${{ steps.decide.outputs.first }} does not open a batch (before 2027-W01 batches start every third week from 2026-W45); nothing rendered. Next batch: run by hand with that week, or wait." >> $GITHUB_STEP_SUMMARY
           elif [ -f social/out/current/captions.json ]; then
             echo "| week | day | audience | title | file |" >> $GITHUB_STEP_SUMMARY
             echo "|---|---|---|---|---|" >> $GITHUB_STEP_SUMMARY

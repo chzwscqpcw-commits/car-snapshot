@@ -15,7 +15,32 @@ This pipeline replaces that cadence with an automatic one; the account
 sheets there (`tiktok-account-setup.txt`, `instagram-account-setup.txt`)
 still hold the handle, bio text and profile image.
 
-## The routine: every third Sunday, about half an hour
+## From 2027-W01: one clip a day
+
+From Monday 4 January 2027 (2027-W01) a week is **seven clips**, one a day at
+18:00: brand on Monday, Thursday and Sunday; MOT on Tuesday and Friday;
+sellers on Wednesday and Saturday. `social/src/calendar.ts` holds the three
+rotation lists (`BRAND_TOPICS`, `MOT_TOPICS`, `SELLERS_TOPICS`, searched for
+and frozen; `calendar.test.ts` holds them to the rules in the file's comment:
+no topic twice running, no two days with the same look, the phone demo, 404
+game and big number spaced out, this-or-that on about half the MOT days). The
+weeks before it (2026-W45 to W53) keep their three clips and their lists.
+
+A batch is **one week** now: seven clips fit Buffer's ten-posts-per-channel
+free limit, so the Saturday 22:00 UTC job renders the coming week every week,
+the Sunday email (`/api/cron/social-clips`) arrives every week, and the
+Buffer step creates the 21 posts (seven clips, three channels). The routine
+below is the same with "week" for "batch"; its three-week description is the
+history of W45 to W53.
+
+**What limits the pace is content, not the calendar.** A topic's subjects (a
+model, a town, a statistic) come round again after about a year at one clip a
+day; the small lists sooner: `big-number` has 10 statistics (a repeat from
+about week 40), the phone demo 6 example cars, colours 2 variants,
+registrations 3, theft 5. Adding subjects (a model list, a statistic, a pair
+for the guessing game) is the way to give the series more room.
+
+## The routine: until 2026-W53: every third Sunday, about half an hour
 
 Diary: **Sunday 22 November 2026**, then every third Sunday (13 December,
 3 January 2027, 24 January, 14 February, 7 March, 28 March, …): the

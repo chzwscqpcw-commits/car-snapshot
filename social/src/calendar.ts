@@ -1,8 +1,9 @@
 /**
- * The weekly calendar: which three clips a given ISO week gets.
+ * The weekly calendar: which clips a given ISO week gets: three (Monday,
+ * Wednesday, Friday) up to 2026-W53, one a day (seven) from 2027-W01.
  *
  * Everything here is a pure function of the week, so re-rendering
- * "2026-W46" months later gives the same three clips, and the Thursday job
+ * "2026-W46" months later gives the same clips, and the Saturday job
  * and a local `npm run social:render -- --week 2026-W46` agree.
  *
  * Rotation. Each audience has a list of topics; the topic for a week is
@@ -37,37 +38,56 @@ const LEGACY_SELLERS: readonly SellersTopic[] = ["value-table", "worth-after", "
 const LEGACY_MOT: readonly MotTopic[] = ["fail-reasons", "pass-by-area", "pass-by-model"];
 
 /**
- * From 2027-W01 (the batch after the first nine weeks) the rotations carry
- * the newer formats: "tool-demo" (the phone mock) and "big-number" (one stat
- * in giant type) on Mondays, "value-number" (the same clip on a valuation
- * figure) on Wednesdays, "this-or-that" (the guessing game) on Fridays.
- * Each list starts at its first entry in 2027-W01, and the three lists have
- * different lengths on purpose, so the weeks they line up in keep changing.
- * What the lists guarantee, and calendar.test.ts holds them to over 60 weeks:
- *   - no topic follows itself in its slot, the wrap-around included;
- *   - a new format (tool-demo, big-number, this-or-that) is never in two
- *     weeks running, and a week has at most two clips of one look;
- *   - tool-demo, the same clip with different cars, comes at least eight
- *     weeks apart (the brand list is 16 long, with it at 0 and 8);
- *   - used-price-trend, whose figures stop early in 2025, comes once in
- *     twelve weeks (the sellers list is 12 long and has it once);
- *   - about a third of the first twelve weeks' clips are new formats.
+ * From 2027-W01 there is a clip every day. A week is seven slots, each an
+ * audience: Monday, Thursday and Sunday are brand clips, Tuesday and Friday
+ * MOT clips, Wednesday and Saturday sellers clips. Each audience walks its
+ * own list: the brand list takes three entries a week (24 long, so it comes
+ * round every eight weeks), the MOT list two (16, also eight weeks) and the
+ * sellers list two (32, sixteen weeks), so the weeks they line up in keep
+ * changing. The lists were searched for, then frozen; calendar.test.ts holds
+ * them to what the search kept, over a year of weeks:
+ *   - no topic follows itself in its audience's list, the wrap-around included;
+ *   - no two days running share a look (bars next to bars, say), and a week
+ *     has at most three clips of one look;
+ *   - tool-demo (the same clip with other cars) comes at least three weeks
+ *     apart, wrong-turn three, big-number two, and used-price-trend (whose
+ *     figures stop early in 2025) once in sixteen weeks;
+ *   - this-or-that, the guessing game, fills about half of the MOT days.
+ * Content is the limit, not the calendar: a topic's subjects (a model, a
+ * town, a statistic) run out and come round again after about a year at this
+ * pace, the small ones (colours, registrations, tool demo cars) sooner.
  */
 export const BRAND_TOPICS: readonly BrandTopic[] = [
-  "tool-demo", "theft", "how-many-left", "big-number", "colours", "registrations", "theft", "how-many-left",
-  "tool-demo", "colours", "wrong-turn", "big-number", "theft", "how-many-left", "registrations", "colours",
-];
-export const SELLERS_TOPICS: readonly SellersTopic[] = [
-  "worth-after", "value-number", "value-table", "worth-after", "used-price-trend", "value-number",
-  "worth-after", "value-table", "worth-after", "value-number", "worth-after", "value-table",
+  "tool-demo", "colours", "how-many-left", "registrations", "how-many-left", "big-number", "theft", "how-many-left",
+  "wrong-turn", "registrations", "theft", "how-many-left", "big-number", "how-many-left", "colours", "tool-demo",
+  "how-many-left", "theft", "how-many-left", "wrong-turn", "colours", "big-number", "registrations", "theft",
 ];
 export const MOT_TOPICS: readonly MotTopic[] = [
-  "fail-reasons", "pass-by-area", "this-or-that", "pass-by-model", "this-or-that", "fail-reasons",
-  "pass-by-area", "this-or-that", "pass-by-model", "fail-reasons", "this-or-that", "pass-by-area",
+  "fail-reasons", "this-or-that", "pass-by-area", "this-or-that", "fail-reasons", "this-or-that", "pass-by-model", "this-or-that",
+  "fail-reasons", "pass-by-area", "this-or-that", "pass-by-model", "this-or-that", "pass-by-area", "this-or-that", "pass-by-model",
+];
+export const SELLERS_TOPICS: readonly SellersTopic[] = [
+  "worth-after", "value-table", "worth-after", "value-table", "value-number", "value-table", "worth-after", "value-table",
+  "worth-after", "used-price-trend", "value-number", "worth-after", "value-table", "worth-after", "value-number", "worth-after",
+  "value-number", "value-table", "worth-after", "value-table", "worth-after", "value-number", "worth-after", "value-number",
+  "value-table", "worth-after", "value-number", "worth-after", "value-table", "worth-after", "value-table", "value-number",
 ];
 
-/** The first week that uses BRAND_TOPICS / SELLERS_TOPICS / MOT_TOPICS rather than the legacy lists. */
-export const ROTATION_CUTOVER = { year: 2027, week: 1 } as const;
+/** The days of a daily week, with the audience each carries and its offset from Monday. */
+export const DAILY_DAYS = [
+  { day: "Monday", audience: "brand", offset: 0 },
+  { day: "Tuesday", audience: "mot", offset: 1 },
+  { day: "Wednesday", audience: "sellers", offset: 2 },
+  { day: "Thursday", audience: "brand", offset: 3 },
+  { day: "Friday", audience: "mot", offset: 4 },
+  { day: "Saturday", audience: "sellers", offset: 5 },
+  { day: "Sunday", audience: "brand", offset: 6 },
+] as const;
+
+/** The first week with a clip every day. Before it a week has three (Monday, Wednesday, Friday). */
+export const DAILY_FROM = { year: 2027, week: 1 } as const;
+/** Kept for older callers: the week the rotations changed. */
+export const ROTATION_CUTOVER = DAILY_FROM;
 
 export interface IsoWeek {
   year: number;
@@ -76,8 +96,8 @@ export interface IsoWeek {
 
 export interface WeekSlot {
   audience: Audience;
-  /** Buffer day: Monday for brand, Wednesday for sellers, Friday for MOT. */
-  day: "Monday" | "Wednesday" | "Friday";
+  /** The posting day: Monday, Wednesday and Friday before 2027-W01, every day after. */
+  day: "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday" | "Saturday" | "Sunday";
   topic: Topic;
   /** How many times this topic has come up so far, this week included (0-based). */
   occurrence: number;
@@ -92,7 +112,7 @@ export interface WeekPlan {
   monday: string;
   /** Weeks since the series started (0 for the first week). */
   index: number;
-  slots: [WeekSlot, WeekSlot, WeekSlot];
+  slots: WeekSlot[];
 }
 
 const DAY_MS = 864e5;
@@ -153,14 +173,42 @@ export function isSeasonWeek(monday: Date): boolean {
   return (month === 2 || month === 8) && day <= 7;
 }
 
-/** The topics of a week, without occurrence counts. */
-function topicsFor(index: number, monday: Date): [BrandTopic, SellersTopic, MotTopic] {
+interface Planned {
+  audience: Audience;
+  day: WeekSlot["day"];
+  offset: number;
+  topic: Topic;
+}
+
+/** Whether a week is before the daily calendar (three clips, not seven). */
+function isLegacy(week: IsoWeek): boolean {
+  return weekDiff(week, DAILY_FROM) > 0;
+}
+
+/** The slots of a week, in day order, without occurrence counts. */
+function topicsFor(index: number, monday: Date): Planned[] {
   const n = Math.max(0, index);
-  const cutover = weekDiff(SERIES_START, ROTATION_CUTOVER);
-  const legacy = n < cutover;
-  const k = legacy ? n : n - cutover;
-  const [brand, sellers, mot] = legacy ? [LEGACY_BRAND, LEGACY_SELLERS, LEGACY_MOT] : [BRAND_TOPICS, SELLERS_TOPICS, MOT_TOPICS];
-  return [brand[k % brand.length], sellers[k % sellers.length], isSeasonWeek(monday) ? "season-due" : mot[k % mot.length]];
+  const cutover = weekDiff(SERIES_START, DAILY_FROM);
+  const season = isSeasonWeek(monday);
+  if (n < cutover) {
+    const [brand, sellers, mot] = [LEGACY_BRAND, LEGACY_SELLERS, LEGACY_MOT];
+    return [
+      { audience: "brand", day: "Monday", offset: 0, topic: brand[n % brand.length] },
+      { audience: "sellers", day: "Wednesday", offset: 2, topic: sellers[n % sellers.length] },
+      { audience: "mot", day: "Friday", offset: 4, topic: season ? "season-due" : mot[n % mot.length] },
+    ];
+  }
+  const k = n - cutover;
+  const next = { brand: 0, mot: 0, sellers: 0 };
+  const lists = { brand: BRAND_TOPICS, mot: MOT_TOPICS, sellers: SELLERS_TOPICS } as const;
+  return DAILY_DAYS.map((d) => {
+    const per = d.audience === "brand" ? 3 : 2;
+    const list = lists[d.audience];
+    const topic = list[(per * k + next[d.audience]++) % list.length];
+    // The registration waves: the week's first MOT day is "your MOT may be due".
+    const isFirstMot = d.audience === "mot" && next.mot === 1;
+    return { audience: d.audience, day: d.day, offset: d.offset, topic: season && isFirstMot ? "season-due" : topic };
+  });
 }
 
 /**
@@ -171,30 +219,28 @@ export function planWeek(week: IsoWeek): WeekPlan {
   const index = weekDiff(SERIES_START, week);
   if (index < 0) throw new Error(`${weekLabel(week)} is before the series start (${weekLabel(SERIES_START)})`);
   const seen = new Map<Topic, number>();
-  let topics: [BrandTopic, SellersTopic, MotTopic] = ["theft", "value-table", "fail-reasons"];
+  let slots: Array<Planned & { occurrence: number }> = [];
   for (let i = 0; i <= index; i++) {
     const monday = new Date(isoWeekMonday(SERIES_START).getTime() + i * 7 * DAY_MS);
-    topics = topicsFor(i, monday);
-    for (const t of topics) seen.set(t, (seen.get(t) ?? 0) + 1);
+    slots = topicsFor(i, monday).map((p) => {
+      const occurrence = seen.get(p.topic) ?? 0;
+      seen.set(p.topic, occurrence + 1);
+      return { ...p, occurrence };
+    });
   }
   const monday = isoWeekMonday(week);
-  const slot = (audience: Audience, day: WeekSlot["day"], offset: number, topic: Topic): WeekSlot => ({
-    audience,
-    day,
-    topic,
-    occurrence: (seen.get(topic) ?? 1) - 1,
-    date: isoDate(new Date(monday.getTime() + offset * DAY_MS)),
-  });
   return {
     week,
     label: weekLabel(week),
     monday: isoDate(monday),
     index,
-    slots: [
-      slot("brand", "Monday", 0, topics[0]),
-      slot("sellers", "Wednesday", 2, topics[1]),
-      slot("mot", "Friday", 4, topics[2]),
-    ],
+    slots: slots.map((p) => ({
+      audience: p.audience,
+      day: p.day,
+      topic: p.topic,
+      occurrence: p.occurrence,
+      date: isoDate(new Date(monday.getTime() + p.offset * DAY_MS)),
+    })),
   };
 }
 
@@ -215,20 +261,27 @@ export function nextWeek(w: IsoWeek, n = 1): IsoWeek {
 }
 
 /**
- * Batches. Buffer's free plan queues ten posts per channel, so the clips go
- * out three weeks at a time (nine posts), rendered on the Saturday before
- * the batch's first Monday and queued on the Sunday. Batches start at the
- * series' first week and every third week after it.
+ * Batches. Up to 2026-W53 Buffer's free plan queued ten posts per channel,
+ * so the clips went out three weeks at a time (nine posts), rendered on the
+ * Saturday before the batch's first Monday and queued on the Sunday. From
+ * 2027-W01 a week is seven clips, which fits ten, so a batch is one week:
+ * rendered every Saturday night for the Monday that follows.
  */
 export const BATCH_WEEKS = 3;
+
+/** Weeks in the batch that starts at this week. */
+export function batchLength(first: IsoWeek): number {
+  return isLegacy(first) ? BATCH_WEEKS : 1;
+}
 
 /** Whether this week opens a batch. */
 export function isBatchStart(week: IsoWeek): boolean {
   const i = weekDiff(SERIES_START, week);
-  return i >= 0 && i % BATCH_WEEKS === 0;
+  if (i < 0) return false;
+  return isLegacy(week) ? i % BATCH_WEEKS === 0 : true;
 }
 
 /** The weeks of the batch that starts at `first` (which need not be a batch start). */
-export function batchWeeks(first: IsoWeek, n = BATCH_WEEKS): IsoWeek[] {
+export function batchWeeks(first: IsoWeek, n = batchLength(first)): IsoWeek[] {
   return Array.from({ length: n }, (_, i) => nextWeek(first, i));
 }

@@ -7,7 +7,7 @@
  * Run: npm test (in social/).
  */
 import assert from "node:assert/strict";
-import { batchWeeks, isBatchStart, isoWeekOf, isoWeekMonday, nextWeek as next, parseWeekLabel, planWeek, upcomingWeek, weekDiff, weekLabel, weeksInYear } from "./calendar";
+import { batchWeeks, isBatchStart, isSeasonWeek, isoWeekOf, isoWeekMonday, nextWeek as next, parseWeekLabel, planWeek, upcomingWeek, weekDiff, weekLabel, weeksInYear } from "./calendar";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { captionsFile } from "./captions";
@@ -164,9 +164,10 @@ assert.equal(weekLabel(isoWeekOf(new Date("2026-12-28T12:00:00Z"))), "2026-W53")
 assert.equal(planWeek(parseWeekLabel("2026-W46")).monday, "2026-11-09");
 assert.equal(weekLabel(next(parseWeekLabel("2026-W53"))), "2027-W01");
 
-// Batches: three weeks from the series start, then every third week
+// Batches: three weeks from the series start while a week has three clips (to 2026-W53), then one week at a time (seven clips a week from 2027-W01).
 assert.ok(isBatchStart(parseWeekLabel("2026-W45")) && !isBatchStart(parseWeekLabel("2026-W46")) && !isBatchStart(parseWeekLabel("2026-W47")) && isBatchStart(parseWeekLabel("2026-W48")));
-assert.deepEqual(batchWeeks(parseWeekLabel("2026-W52")).map(weekLabel), ["2026-W52", "2026-W53", "2027-W01"]);
+assert.deepEqual(batchWeeks(parseWeekLabel("2026-W52")).map(weekLabel), ["2026-W52", "2026-W53", "2027-W01"], "a batch begun before the daily calendar is still three weeks");
+assert.deepEqual(batchWeeks(parseWeekLabel("2027-W01")).map(weekLabel), ["2027-W01"], "from 2027-W01 a batch is one week");
 const batch = captionsFile(batchWeeks(parseWeekLabel("2026-W48")).map((w) => buildWeek(w, false)));
 assert.deepEqual(batch.weeks, ["2026-W48", "2026-W49", "2026-W50"]);
 assert.equal(batch.week, "2026-W48");
@@ -183,11 +184,10 @@ assert.equal(parseWeekLabel("2026-W53").week, 53);
 assert.equal(isoWeekMonday(parseWeekLabel("2026-W53")).toISOString().slice(0, 10), "2026-12-28");
 assert.equal(isoWeekMonday(parseWeekLabel("2027-W01")).toISOString().slice(0, 10), "2027-01-04");
 assert.equal(weekDiff(parseWeekLabel("2026-W45"), parseWeekLabel("2027-W01")), 9);
-const starts = ["2026-W45", "2026-W48", "2026-W51", "2027-W01", "2027-W04"];
+const starts = ["2026-W45", "2026-W48", "2026-W51", "2027-W01", "2027-W02", "2027-W03", "2027-W04", "2027-W30"];
 for (const l of starts) assert.ok(isBatchStart(parseWeekLabel(l)), `${l} opens a batch`);
-for (const l of ["2026-W46", "2026-W47", "2026-W52", "2026-W53", "2027-W02", "2027-W03"]) assert.ok(!isBatchStart(parseWeekLabel(l)), `${l} does not`);
+for (const l of ["2026-W46", "2026-W47", "2026-W52", "2026-W53"]) assert.ok(!isBatchStart(parseWeekLabel(l)), `${l} does not`);
 assert.deepEqual(batchWeeks(parseWeekLabel("2026-W51")).map(weekLabel), ["2026-W51", "2026-W52", "2026-W53"]);
-assert.deepEqual(batchWeeks(parseWeekLabel("2027-W01")).map(weekLabel), ["2027-W01", "2027-W02", "2027-W03"]);
 // Which batch a Saturday render or a Sunday email is waiting for: the week that starts the next Monday.
 const saturday = (iso: string) => weekLabel(upcomingWeek(new Date(`${iso}T22:00:00Z`)));
 assert.equal(saturday("2026-11-21"), "2026-W48");
@@ -195,6 +195,7 @@ assert.equal(saturday("2026-12-12"), "2026-W51");
 assert.equal(saturday("2026-12-19"), "2026-W52");
 assert.equal(saturday("2026-12-26"), "2026-W53");
 assert.equal(saturday("2027-01-02"), "2027-W01", "the Saturday inside 2026-W53 looks ahead into the new year");
+assert.equal(saturday("2027-01-09"), "2027-W02", "from 2027-W01 every Saturday renders the week that follows");
 assert.equal(saturday("2027-01-23"), "2027-W04");
 // Release tags are social-<first week of the batch>, and the files carry their own week.
 const boundary = captionsFile(batchWeeks(parseWeekLabel("2026-W51")).map((w) => buildWeek(w, false)));
@@ -202,14 +203,20 @@ assert.equal(`social-${boundary.week}`, "social-2026-W51");
 assert.deepEqual(boundary.weeks, ["2026-W51", "2026-W52", "2026-W53"]);
 const newYear = captionsFile(batchWeeks(parseWeekLabel("2027-W01")).map((w) => buildWeek(w, false)));
 assert.equal(`social-${newYear.week}`, "social-2027-W01");
+assert.equal(newYear.clips.length, 7, "a daily week has seven clips");
 assert.equal(newYear.clips[0].file, "2027-W01-1-brand.mp4");
 assert.equal(newYear.clips[0].date, "2027-01-04");
+assert.deepEqual(newYear.clips.map((c) => c.day), ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]);
+assert.deepEqual(newYear.clips.map((c) => c.date), ["2027-01-04", "2027-01-05", "2027-01-06", "2027-01-07", "2027-01-08", "2027-01-09", "2027-01-10"]);
+assert.deepEqual(newYear.clips.map((c) => c.audience), ["brand", "mot", "sellers", "brand", "mot", "sellers", "brand"]);
+assert.ok(/one clip a day/.test(newYear.schedule));
 assert.equal(boundary.clips[6].date, "2026-12-28", "Monday of W53");
 assert.equal(boundary.clips[8].date, "2027-01-01", "Friday of W53 is in the next calendar year");
 // A batch that straddles the boundary: topics keep rotating, no week is skipped or doubled.
 const straddle = captionsFile(batchWeeks(parseWeekLabel("2026-W52")).map((w) => buildWeek(w, false)));
 assert.deepEqual(straddle.weeks, ["2026-W52", "2026-W53", "2027-W01"]);
-assert.equal(new Set(straddle.clips.map((c) => c.file)).size, 9);
+assert.equal(straddle.clips.length, 3 + 3 + 7);
+assert.equal(new Set(straddle.clips.map((c) => c.file)).size, 13);
 // `npm run social:plan` across the boundary
 const plan = execFileSync("npx", ["tsx", "src/cli/plan.ts", "--week", "2026-W51", "--weeks", "6"], { cwd: path.resolve(__dirname, ".."), encoding: "utf8" });
 assert.deepEqual(plan.trim().split("\n").map((l) => l.split(" ")[0]), ["2026-W51", "2026-W52", "2026-W53", "2027-W01", "2027-W02", "2027-W03"]);
@@ -228,33 +235,42 @@ const b = JSON.stringify(captionsFile(buildWeek(parseWeekLabel("2026-W45"))));
 assert.equal(buildWeek(parseWeekLabel("2026-W45")).plan.monday, "2026-11-02", "the series starts on Monday 2 November 2026");
 assert.equal(a, b, "the same week must build the same captions");
 
-// Rotation over 60 weeks: no consecutive-week topic repeats, no repeated subject within a topic
+// Rotation over 70 weeks (three to seven clips a week): no audience repeats a topic back to back, no
+// repeated subject within a topic's list, and from 2027-W01 a clip every day that never looks like the day before.
 const PLATE = /\b[A-Z]{2}\d{2}\s?[A-Z]{3}\b|\b[A-Z]\d{1,3}\s?[A-Z]{3}\b/;
 const SAMPLE_PLATES = /\b(AB19 CDE|CD21 EFG|GH17 JKL|MN15 PQR|ST20 UVW|XY14 ZAB|C123 XYZ)\b/;
 const PARTNERS = /carvertical|webuyanycar|wbac|bookmygarage|clickmechanic|warrantywise|fixter|awin|everflow/i;
+const WEEKS = 70;
 let w = parseWeekLabel("2026-W45");
-let prev: string[] = [];
+const lastByAudience = new Map<string, string>();
 const titlesByTopic = new Map<string, string[]>();
-let seasonWeeks = 0;
+const labels: string[] = [];
 const weekTopics: string[][] = [];
 const weekLooks: string[][] = [];
-const labels: string[] = [];
-for (let i = 0; i < 60; i++) {
+const weekAudiences: string[][] = [];
+let prevLook = "";
+let seasonWeeks = 0;
+for (let i = 0; i < WEEKS; i++) {
   const build = buildWeek(w, false);
-  const topics = build.clips.map((c) => c.slot.topic);
-  for (let k = 0; k < 3; k++) {
-    const t = topics[k];
-    assert.notEqual(t, prev[k], `${weekLabel(w)}: topic ${t} repeats the previous week in its slot`);
+  const label = weekLabel(w);
+  labels.push(label);
+  weekTopics.push(build.clips.map((c) => c.slot.topic));
+  weekLooks.push(build.clips.map((c) => c.picked.composition));
+  weekAudiences.push(build.clips.map((c) => c.slot.audience));
+  assert.ok(build.clips.length === (weekDiff(w, parseWeekLabel("2027-W01")) > 0 ? 3 : 7), `${label}: ${build.clips.length} clips`);
+  for (const c of build.clips) {
+    const t = c.slot.topic;
+    assert.notEqual(t, lastByAudience.get(c.slot.audience), `${label}: topic ${t} repeats the previous ${c.slot.audience} clip`);
+    lastByAudience.set(c.slot.audience, t);
     const list = titlesByTopic.get(t) ?? [];
-    list.push(build.clips[k].picked.title);
+    list.push(c.picked.title);
     titlesByTopic.set(t, list);
     if (t === "season-due") seasonWeeks++;
-  }
-  prev = topics;
-  weekTopics.push(topics);
-  weekLooks.push(build.clips.map((c) => c.picked.composition));
-  labels.push(weekLabel(w));
-  for (const c of build.clips) {
+    // Days in order, and no two days running with the same look (the daily weeks only: the old three-a-week had gaps between clips).
+    if (build.clips.length === 7) {
+      assert.notEqual(c.picked.composition, prevLook, `${c.id}: the same look as the day before`);
+      prevLook = c.picked.composition;
+    }
     const props = c.picked.props as { rows?: unknown[]; spotlight?: unknown };
     // Ranked-bar clips at the default position (numbered lists and tiles are taller than a row).
     if (["Theft", "Colours", "ValueTable", "PassByModel"].includes(c.picked.composition) && props.rows) {
@@ -275,35 +291,47 @@ for (let i = 0; i < 60; i++) {
   w = next(w);
 }
 
-// The shape of the plan from 2027-W01 (the weeks before it are pinned above).
+// The daily weeks (from 2027-W01).
 const from = labels.indexOf("2027-W01");
-const NEW_LOOKS = ["ToolDemo", "BigNumber", "ThisOrThat"];
-const newIn = (looks: string[]) => looks.filter((l) => NEW_LOOKS.includes(l));
-for (let i = from; i < 60; i++) {
-  // A week never has three clips of one look, nor three of the new formats.
-  assert.ok(new Set(weekLooks[i]).size > 1, `${labels[i]}: three clips of one look`);
-  assert.ok(newIn(weekLooks[i]).length <= 2, `${labels[i]}: three new formats in one week`);
-  // No new format two weeks running.
-  if (i > from) for (const l of newIn(weekLooks[i])) assert.ok(!weekLooks[i - 1].includes(l), `${labels[i]}: ${l} is in the previous week too`);
+const DAILY = Array.from({ length: WEEKS - from }, (_, i) => from + i);
+const DAILY_AUDIENCES = ["brand", "mot", "sellers", "brand", "mot", "sellers", "brand"];
+for (const i of DAILY) {
+  assert.deepEqual(weekAudiences[i], DAILY_AUDIENCES, `${labels[i]}: audiences by day`);
+  // A week never has more than three clips of one look, nor repeats a topic more than once.
+  for (const l of new Set(weekLooks[i])) assert.ok(weekLooks[i].filter((x) => x === l).length <= 3, `${labels[i]}: more than three ${l} clips`);
+  assert.ok(new Set(weekTopics[i]).size >= 6, `${labels[i]}: too many repeats of a topic in one week`);
 }
-// Used-price-trend (its data stops early in 2025) at most once in any twelve weeks, and no other topic more than a fixed share.
-for (let i = from; i + 12 <= 60; i++) {
-  const n = weekTopics.slice(i, i + 12).filter((t) => t[1] === "used-price-trend").length;
-  assert.ok(n <= 1, `used-price-trend ${n} times in the twelve weeks from ${labels[i]}`);
+// How far apart a topic's clips are, in weeks.
+const weeksOf = (topic: string) => DAILY.filter((i) => weekTopics[i].includes(topic));
+const apart = (topic: string, min: number) => {
+  const at = weeksOf(topic);
+  assert.ok(at.length >= 3, `${topic} comes up in the daily weeks`);
+  at.slice(1).forEach((x, j) => assert.ok(x - at[j] >= min, `${topic} in ${labels[at[j]]} and ${labels[x]}: under ${min} weeks apart`));
+};
+apart("tool-demo", 3);
+apart("wrong-turn", 3);
+apart("big-number", 2);
+// Used-price-trend (its data stops early in 2025) at most once in any sixteen weeks.
+for (let i = from; i + 16 <= WEEKS; i++) {
+  const n = weekTopics.slice(i, i + 16).flat().filter((t) => t === "used-price-trend").length;
+  assert.ok(n <= 1, `used-price-trend ${n} times in the sixteen weeks from ${labels[i]}`);
 }
-// Tool-demo: the same clip with other cars, eight weeks apart at the least.
-const demoAt = weekTopics.map((t, i) => (t[0] === "tool-demo" ? i : -1)).filter((i) => i >= from);
-assert.ok(demoAt.length >= 3, "tool-demo comes up in 60 weeks");
-demoAt.slice(1).forEach((at, j) => assert.ok(at - demoAt[j] >= 8, `tool-demo in ${labels[demoAt[j]]} and ${labels[at]}: under eight weeks apart`));
-// The first twelve weeks: new formats are about a third of the clips, and the Wednesday slot has one.
-const firstTwelve = weekLooks.slice(from, from + 12).flat();
-const share = firstTwelve.filter((l) => NEW_LOOKS.includes(l)).length / firstTwelve.length;
-assert.ok(share >= 0.28 && share <= 0.4, `new formats are ${Math.round(share * 100)}% of the first twelve weeks' clips`);
-assert.ok(weekTopics.slice(from, from + 12).some((t) => t[1] === "value-number"), "the sellers slot has a new format in the first twelve weeks");
-// The registration-wave clip is one week, not two (the same topic never runs in consecutive weeks of a slot).
-assert.deepEqual(labels.filter((_, i) => weekTopics[i][2] === "season-due"), ["2027-W09", "2027-W36"]);
+// The guessing game fills about half of the MOT days; the new formats (phone demo, big number, game) never take over a week.
+const motDays = DAILY.flatMap((i) => weekTopics[i].filter((_, d) => weekAudiences[i][d] === "mot"));
+const share = motDays.filter((t) => t === "this-or-that").length / motDays.length;
+assert.ok(share >= 0.35 && share <= 0.55, `this-or-that is ${Math.round(share * 100)}% of the MOT days`);
+for (const i of DAILY) {
+  const n = weekLooks[i].filter((l) => ["ToolDemo", "BigNumber", "ThisOrThat"].includes(l)).length;
+  assert.ok(n <= 4, `${labels[i]}: ${n} new-format clips in one week`);
+}
+// The seasonal MOT clip: the first Monday of March and September, in the week's first MOT slot, nowhere else.
+for (const i of DAILY) {
+  const season = weekTopics[i].filter((t) => t === "season-due").length;
+  assert.equal(season, isSeasonWeek(isoWeekMonday(parseWeekLabel(labels[i]))) ? 1 : 0, `${labels[i]}: season-due in the wrong weeks`);
+}
+assert.ok(labels.filter((_, i) => weekTopics[i].includes("season-due")).includes("2027-W09") && labels.filter((_, i) => weekTopics[i].includes("season-due")).includes("2027-W36"));
 assert.ok(seasonWeeks >= 2, "March and September weeks should get the seasonal MOT clip");
-for (const t of ["tool-demo", "big-number", "this-or-that"]) assert.ok((titlesByTopic.get(t)?.length ?? 0) >= 5, `${t} comes up too rarely in 60 weeks`);
+for (const t of ["tool-demo", "big-number", "this-or-that"]) assert.ok((titlesByTopic.get(t)?.length ?? 0) >= 5, `${t} comes up too rarely in ${WEEKS} weeks`);
 
 // Each topic walks its whole list of subjects before any repeats: the first
 // `distinct` titles of a topic are all different.
@@ -313,12 +341,12 @@ for (const [topic, titles] of titlesByTopic) {
   const first = titles.slice(0, distinct);
   assert.equal(new Set(first).size, distinct, `${topic} repeats a subject before its list is exhausted: ${first.join(" / ")}`);
   const minDistinct = ["season-due", "wrong-turn", "used-price-trend", "tool-demo"].includes(topic) ? 1 : ["value-table", "colours"].includes(topic) ? 2 : 3;
-  assert.ok(distinct >= minDistinct, `${topic} has only ${distinct} distinct clips in 60 weeks`);
+  assert.ok(distinct >= minDistinct, `${topic} has only ${distinct} distinct clips in ${WEEKS} weeks`);
 }
 
 // A week in early March gets the seasonal clip
 const march = buildWeek(parseWeekLabel("2027-W09"), false);
-assert.equal(march.clips[2].slot.topic, "season-due");
-assert.ok(march.clips[2].picked.title.includes("March"));
+assert.equal(march.clips[1].slot.topic, "season-due", "the first MOT day of the week");
+assert.ok(march.clips[1].picked.title.includes("March"));
 
-console.log("calendar + pickers: ok (60 weeks checked)");
+console.log("calendar + pickers: ok (70 weeks checked)");
