@@ -114,6 +114,13 @@ jobs:
           echo "weeks=$(echo "$OUT" | node -pe 'JSON.parse(require("fs").readFileSync(0,"utf8")).weeks.length')" >> $GITHUB_OUTPUT
           echo "clips=$(echo "$OUT" | node -pe 'JSON.parse(require("fs").readFileSync(0,"utf8")).clips')" >> $GITHUB_OUTPUT
 
+      # The voice step levels and speeds up each line with ffmpeg and measures it
+      # with ffprobe; the runner image has neither on its PATH (the first voiced
+      # run said "music only (spawnSync ffmpeg ENOENT)" for every clip).
+      - name: Install ffmpeg (voice-over)
+        if: steps.decide.outputs.batch == 'true'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
       - name: Render the batch
         id: render
         if: steps.decide.outputs.batch == 'true'
