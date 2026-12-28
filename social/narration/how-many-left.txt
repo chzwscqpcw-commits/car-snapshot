@@ -1,0 +1,4 @@
+# Narration for "how many are left": the one headline figure, said as words.
+# The SORN count and the closing line stay on screen: with them the lines ran
+# past the end of the clip, even sped up.
+56 | {name}: {licensed} still licensed.

@@ -1,0 +1,5 @@
+# Narration for "this or that". The countdown is left silent so viewers can
+# guess; the voice comes back with the reveal. {a}, {b} are the two models,
+# {winner} the one that fails first time more often.
+28 | {a} or {b}? Which fails its MOT first time more often?
+200 | {winner} fails more: {winnerFail} percent, against {loserFail} percent for the {loser}.
