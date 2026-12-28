@@ -33,10 +33,10 @@ const VOICE = process.env.SOCIAL_VOICE_NAME || "coral";
 /** How the voice should sound, for models that take a style instruction. */
 const STYLE =
   process.env.SOCIAL_VOICE_STYLE ||
-  "Speak as a young British woman: bright, upbeat and friendly, with lively energy, but softly spoken and relaxed, never loud or salesy. Clear, natural pacing.";
+  "Speak as a young British woman: conversational and vibrant, like chatting to a friend. A smooth, warm, velvety tone with a smile in the voice; lively but softly spoken and relaxed, never loud or salesy. Natural, unhurried pacing.";
 /** Loudness of each spoken line before mixing (LUFS). Bump LEVEL_TAG with it, so cached lines are made again. */
 const LUFS = -13;
-const LEVEL_TAG = "v2";
+const LEVEL_TAG = "v3";
 const FPS = 30;
 
 /** The narration file of each composition that has one. */
