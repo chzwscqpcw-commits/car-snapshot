@@ -57,7 +57,7 @@ export const BigNumber: React.FC<BigNumberProps> = (p) => {
             fontVariantNumeric: "tabular-nums",
             whiteSpace: "nowrap",
             opacity: intro,
-            transform: `scale(${1 + (land - 1) * 0.04 + 0.018 * swell(frame - COUNT.to, 90) * ease(frame, COUNT.to, COUNT.to + 20)})`,
+            transform: Math.abs(land - 1) < 0.001 ? "none" : `scale(${1 + (land - 1) * 0.04})`,
             textShadow: "0 0 90px rgba(34,211,238,0.35)",
           }}
         >

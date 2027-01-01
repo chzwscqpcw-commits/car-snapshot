@@ -13,20 +13,6 @@ export function swell(frame: number, period: number, phase = 0): number {
   return 0.5 - 0.5 * Math.cos(((frame - phase) / period) * Math.PI * 2);
 }
 
-/** A slow push-in and drift on whatever it wraps (the data area). */
-export const Drift: React.FC<{ children: React.ReactNode; to: number }> = ({ children, to }) => {
-  const frame = useCurrentFrame();
-  const t = interpolate(frame, [0, to], [0, 1], { extrapolateRight: "clamp" });
-  const scale = 1 + 0.035 * t;
-  const x = Math.sin(frame / 95) * 6;
-  const y = Math.cos(frame / 120) * 8 - t * 10;
-  return (
-    <div style={{ position: "absolute", inset: 0, transform: `translate(${x}px, ${y}px) scale(${scale})`, transformOrigin: "50% 62%" }}>
-      {children}
-    </div>
-  );
-};
-
 /**
  * A soft band of light that sweeps the whole canvas, top to bottom and from
  * beyond one edge to beyond the other, so it never starts or stops partway
