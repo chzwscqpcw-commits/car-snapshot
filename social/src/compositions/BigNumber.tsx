@@ -1,6 +1,5 @@
 import React from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
-import { swell } from "../brand/Ambient";
 import { ease, pop, rise } from "../brand/motion";
 import { SAFE, T, displayStyle } from "../brand/theme";
 import { fmtInt } from "../format";
