@@ -40,7 +40,6 @@ const Numbered: React.FC<{ rows: FailReasonsProps["rows"] }> = ({ rows }) => {
                 borderRadius: 18,
                 background: i === 0 ? T.plate : T.surface,
                 boxShadow: i === 0 ? `0 0 ${Math.round(30 * swell(frame, 64))}px rgba(245,197,24,0.4)` : undefined,
-                transform: `scale(${1 + 0.06 * lit})`,
                 color: i === 0 ? T.plateInk : T.accent,
                 fontFamily: FONT.mono,
                 fontSize: 44,
