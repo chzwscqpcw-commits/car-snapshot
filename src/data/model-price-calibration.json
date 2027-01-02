@@ -1,192 +1,186 @@
 {
-  "generatedAt": "2026-12-14",
+  "generatedAt": "2027-01-02",
   "windowDays": 120,
-  "events": 122297,
-  "observations": 2767,
+  "events": 109508,
+  "observations": 2775,
   "rule": "median per make/model/year, then per family, of ebayMedian / (deflator x curve x retention); >=4 obs over >=3 ages, >=3 listings each; applied only within minAge-2..maxAge+2",
   "families": {
     "ABARTH|595": {
-      "price": 36900,
-      "n": 7,
+      "price": 34500,
+      "n": 6,
       "minAge": 6,
-      "maxAge": 12
+      "maxAge": 11
     },
     "ALFA ROMEO|GIULIETTA": {
-      "price": 31900,
+      "price": 26800,
       "n": 4,
       "minAge": 8,
       "maxAge": 15
     },
     "AUDI|A1": {
-      "price": 33100,
-      "n": 18,
-      "minAge": 1,
+      "price": 31450,
+      "n": 16,
+      "minAge": 3,
       "maxAge": 16
     },
     "AUDI|A3": {
-      "price": 36800,
-      "n": 43,
+      "price": 38000,
+      "n": 47,
       "minAge": 2,
       "maxAge": 25
     },
     "AUDI|A4": {
-      "price": 26200,
+      "price": 26900,
       "n": 28,
       "minAge": 5,
-      "maxAge": 25
+      "maxAge": 24
     },
     "AUDI|A5": {
-      "price": 42050,
-      "n": 15,
+      "price": 36400,
+      "n": 16,
       "minAge": 7,
       "maxAge": 19
     },
     "AUDI|A6": {
-      "price": 39900,
+      "price": 42700,
       "n": 25,
       "minAge": 5,
       "maxAge": 22
     },
     "AUDI|A7": {
-      "price": 56100,
-      "n": 8,
+      "price": 54000,
+      "n": 11,
       "minAge": 7,
       "maxAge": 15
     },
     "AUDI|Q2": {
-      "price": 31350,
+      "price": 32100,
       "n": 9,
       "minAge": 2,
       "maxAge": 9
     },
     "AUDI|Q3": {
-      "price": 56400,
+      "price": 56450,
       "n": 14,
       "minAge": 4,
       "maxAge": 14
     },
     "AUDI|Q5": {
-      "price": 49600,
+      "price": 48350,
       "n": 12,
       "minAge": 4,
       "maxAge": 17
     },
     "AUDI|Q7": {
-      "price": 67400,
+      "price": 69000,
       "n": 12,
       "minAge": 5,
       "maxAge": 18
     },
     "AUDI|S3": {
-      "price": 65150,
-      "n": 4,
+      "price": 66500,
+      "n": 7,
       "minAge": 6,
       "maxAge": 17
     },
     "AUDI|TT": {
-      "price": 39250,
+      "price": 33600,
       "n": 22,
       "minAge": 6,
       "maxAge": 25
     },
     "BMW|1 SERIES": {
-      "price": 27050,
-      "n": 73,
+      "price": 27300,
+      "n": 72,
       "minAge": 2,
       "maxAge": 21
     },
     "BMW|2 SERIES": {
-      "price": 37800,
-      "n": 34,
+      "price": 38100,
+      "n": 35,
       "minAge": 5,
       "maxAge": 12
     },
     "BMW|3 SERIES": {
-      "price": 44550,
-      "n": 66,
+      "price": 44250,
+      "n": 72,
       "minAge": 4,
       "maxAge": 25
     },
     "BMW|4 SERIES": {
-      "price": 48000,
-      "n": 22,
+      "price": 47950,
+      "n": 23,
       "minAge": 6,
       "maxAge": 12
     },
     "BMW|5 SERIES": {
-      "price": 38450,
-      "n": 47,
+      "price": 35450,
+      "n": 46,
       "minAge": 3,
       "maxAge": 23
     },
     "BMW|6 SERIES": {
-      "price": 45000,
-      "n": 7,
+      "price": 47800,
+      "n": 8,
       "minAge": 7,
-      "maxAge": 12
-    },
-    "BMW|M3": {
-      "price": 224050,
-      "n": 4,
-      "minAge": 11,
-      "maxAge": 25
+      "maxAge": 14
     },
     "BMW|M4": {
-      "price": 105650,
+      "price": 105750,
       "n": 6,
       "minAge": 6,
       "maxAge": 11
     },
     "BMW|M5": {
-      "price": 98150,
-      "n": 5,
+      "price": 97700,
+      "n": 4,
       "minAge": 10,
       "maxAge": 20
     },
     "BMW|X1": {
-      "price": 37700,
+      "price": 36500,
       "n": 12,
       "minAge": 4,
       "maxAge": 16
     },
     "BMW|X3": {
-      "price": 41500,
-      "n": 17,
+      "price": 43850,
+      "n": 16,
       "minAge": 5,
       "maxAge": 19
     },
     "BMW|X5": {
-      "price": 77350,
+      "price": 82500,
       "n": 19,
       "minAge": 5,
-      "maxAge": 23
+      "maxAge": 22
     },
     "BMW|Z4": {
-      "price": 48700,
+      "price": 50150,
       "n": 10,
       "minAge": 10,
       "maxAge": 23
     },
     "CITROEN|C1": {
-      "price": 18950,
+      "price": 18300,
       "n": 14,
       "minAge": 7,
       "maxAge": 20
     },
     "CITROEN|C3": {
-      "price": 18450,
+      "price": 18300,
       "n": 23,
       "minAge": 4,
-      "maxAge": 21
+      "maxAge": 19
     },
     "CITROEN|C4": {
-      "price": 23050,
-      "n": 11,
+      "price": 23650,
+      "n": 12,
       "minAge": 7,
-      "maxAge": 17
+      "maxAge": 20
     },
     "CITROEN|DS3": {
-      "price": 17900,
+      "price": 18250,
       "n": 7,
       "minAge": 11,
       "maxAge": 16
@@ -198,26 +192,20 @@
       "maxAge": 13
     },
     "DACIA|SANDERO": {
-      "price": 16700,
-      "n": 8,
-      "minAge": 6,
-      "maxAge": 13
-    },
-    "DS|DS3": {
-      "price": 21350,
-      "n": 4,
-      "minAge": 8,
-      "maxAge": 11
+      "price": 11400,
+      "n": 5,
+      "minAge": 7,
+      "maxAge": 12
     },
     "FIAT|500": {
-      "price": 22100,
-      "n": 20,
+      "price": 21650,
+      "n": 21,
       "minAge": 3,
       "maxAge": 18
     },
     "FIAT|PANDA": {
-      "price": 22250,
-      "n": 14,
+      "price": 23450,
+      "n": 12,
       "minAge": 6,
       "maxAge": 21
     },
@@ -234,64 +222,58 @@
       "maxAge": 13
     },
     "FORD|C-MAX": {
-      "price": 21900,
+      "price": 21850,
       "n": 12,
       "minAge": 7,
       "maxAge": 18
     },
     "FORD|ECOSPORT": {
-      "price": 22350,
-      "n": 9,
+      "price": 24450,
+      "n": 8,
       "minAge": 4,
       "maxAge": 11
     },
     "FORD|FIESTA": {
-      "price": 20400,
-      "n": 53,
+      "price": 20300,
+      "n": 54,
       "minAge": 3,
       "maxAge": 24
     },
     "FORD|FOCUS": {
-      "price": 22650,
-      "n": 47,
+      "price": 21850,
+      "n": 56,
       "minAge": 1,
       "maxAge": 25
     },
-    "FORD|FUSION": {
-      "price": 16350,
-      "n": 5,
-      "minAge": 17,
-      "maxAge": 22
-    },
     "FORD|GALAXY": {
-      "price": 20450,
+      "price": 24850,
       "n": 7,
       "minAge": 8,
       "maxAge": 17
     },
     "FORD|GRAND C-MAX": {
-      "price": 22700,
+      "price": 28250,
       "n": 7,
       "minAge": 8,
       "maxAge": 15
     },
     "FORD|KA": {
       "price": 17000,
-      "n": 16,
+      "n": 14,
       "minAge": 8,
       "maxAge": 22
     },
     "FORD|KUGA": {
-      "price": 25150,
-      "n": 22,
+      "price": 25100,
+      "n": 24,
       "minAge": 4,
       "maxAge": 17
     },
     "FORD|MONDEO": {
-      "price": 23600,
-      "n": 20,
+      "price": 22100,
+      "n": 19,
       "minAge": 5,
-      "maxAge": 24
+      "maxAge": 23
     },
     "FORD|PUMA": {
       "price": 30900,
@@ -300,39 +282,33 @@
       "maxAge": 6
     },
     "FORD|RANGER": {
-      "price": 55900,
+      "price": 55950,
       "n": 5,
       "minAge": 4,
       "maxAge": 11
     },
     "FORD|S-MAX": {
-      "price": 24450,
+      "price": 24800,
       "n": 10,
       "minAge": 6,
       "maxAge": 17
     },
     "FORD|TRANSIT": {
-      "price": 25700,
+      "price": 25750,
       "n": 4,
       "minAge": 9,
       "maxAge": 14
     },
-    "HONDA|ACCORD": {
-      "price": 45700,
-      "n": 4,
-      "minAge": 17,
-      "maxAge": 21
-    },
     "HONDA|CIVIC": {
-      "price": 31700,
-      "n": 21,
+      "price": 31650,
+      "n": 24,
       "minAge": 6,
       "maxAge": 25
     },
     "HONDA|CR-V": {
-      "price": 26400,
-      "n": 19,
-      "minAge": 5,
+      "price": 26000,
+      "n": 17,
+      "minAge": 6,
       "maxAge": 24
     },
     "HONDA|JAZZ": {
@@ -349,14 +325,14 @@
     },
     "HYUNDAI|I20": {
       "price": 20500,
-      "n": 11,
-      "minAge": 7,
+      "n": 9,
+      "minAge": 5,
       "maxAge": 17
     },
     "HYUNDAI|I30": {
-      "price": 24650,
-      "n": 8,
-      "minAge": 8,
+      "price": 24200,
+      "n": 9,
+      "minAge": 7,
       "maxAge": 17
     },
     "HYUNDAI|IX35": {
@@ -365,56 +341,44 @@
       "minAge": 11,
       "maxAge": 15
     },
-    "HYUNDAI|SANTA FE": {
-      "price": 55400,
-      "n": 4,
-      "minAge": 8,
-      "maxAge": 15
-    },
     "HYUNDAI|TUCSON": {
       "price": 28750,
-      "n": 13,
+      "n": 14,
       "minAge": 5,
       "maxAge": 11
     },
     "JAGUAR|E-PACE": {
-      "price": 39800,
+      "price": 39850,
       "n": 4,
       "minAge": 6,
       "maxAge": 8
     },
     "JAGUAR|F-PACE": {
-      "price": 45850,
-      "n": 8,
+      "price": 45650,
+      "n": 9,
       "minAge": 2,
       "maxAge": 10
     },
     "JAGUAR|S-TYPE": {
-      "price": 27650,
+      "price": 27700,
       "n": 4,
       "minAge": 19,
       "maxAge": 23
     },
     "JAGUAR|XE": {
-      "price": 36000,
+      "price": 33350,
       "n": 8,
       "minAge": 6,
       "maxAge": 11
     },
     "JAGUAR|XF": {
-      "price": 27700,
+      "price": 25800,
       "n": 14,
       "minAge": 7,
       "maxAge": 18
     },
-    "JAGUAR|XJ": {
-      "price": 54500,
-      "n": 6,
-      "minAge": 14,
-      "maxAge": 21
-    },
     "KIA|CEED": {
-      "price": 17350,
+      "price": 18850,
       "n": 16,
       "minAge": 3,
       "maxAge": 17
@@ -426,61 +390,61 @@
       "maxAge": 10
     },
     "KIA|PICANTO": {
-      "price": 20050,
-      "n": 16,
+      "price": 20250,
+      "n": 15,
       "minAge": 5,
       "maxAge": 21
     },
     "KIA|RIO": {
-      "price": 20500,
-      "n": 9,
+      "price": 21900,
+      "n": 10,
       "minAge": 8,
       "maxAge": 17
     },
     "KIA|SPORTAGE": {
-      "price": 31200,
-      "n": 21,
+      "price": 27750,
+      "n": 23,
       "minAge": 4,
       "maxAge": 16
     },
     "LAND ROVER|DEFENDER": {
-      "price": 185700,
-      "n": 20,
+      "price": 180850,
+      "n": 22,
       "minAge": 3,
       "maxAge": 25
     },
     "LAND ROVER|DISCOVERY": {
-      "price": 55650,
-      "n": 27,
+      "price": 52400,
+      "n": 29,
       "minAge": 4,
       "maxAge": 25
     },
     "LAND ROVER|DISCOVERY SPORT": {
-      "price": 34550,
-      "n": 14,
-      "minAge": 5,
+      "price": 35450,
+      "n": 15,
+      "minAge": 4,
       "maxAge": 12
     },
     "LAND ROVER|FREELANDER": {
-      "price": 31350,
+      "price": 32750,
       "n": 12,
       "minAge": 12,
       "maxAge": 23
     },
     "LAND ROVER|RANGE ROVER": {
-      "price": 48450,
-      "n": 29,
+      "price": 50200,
+      "n": 28,
       "minAge": 4,
       "maxAge": 25
     },
     "LAND ROVER|RANGE ROVER EVOQUE": {
-      "price": 39550,
-      "n": 27,
+      "price": 40300,
+      "n": 31,
       "minAge": 4,
       "maxAge": 15
     },
     "LAND ROVER|RANGE ROVER SPORT": {
-      "price": 58850,
+      "price": 58900,
       "n": 21,
       "minAge": 4,
       "maxAge": 21
@@ -498,52 +462,46 @@
       "maxAge": 18
     },
     "MAZDA|2": {
-      "price": 35150,
-      "n": 13,
+      "price": 24650,
+      "n": 12,
       "minAge": 7,
       "maxAge": 21
     },
     "MAZDA|3": {
-      "price": 24250,
-      "n": 16,
-      "minAge": 4,
-      "maxAge": 22
+      "price": 24650,
+      "n": 13,
+      "minAge": 5,
+      "maxAge": 21
     },
     "MAZDA|5": {
-      "price": 29250,
-      "n": 5,
+      "price": 29300,
+      "n": 7,
       "minAge": 11,
       "maxAge": 18
     },
     "MAZDA|6": {
-      "price": 23800,
-      "n": 14,
+      "price": 23500,
+      "n": 13,
       "minAge": 6,
       "maxAge": 20
     },
     "MAZDA|CX-5": {
-      "price": 26950,
+      "price": 27000,
       "n": 10,
       "minAge": 6,
       "maxAge": 14
     },
     "MAZDA|MX-5": {
-      "price": 41450,
-      "n": 13,
+      "price": 37800,
+      "n": 11,
       "minAge": 7,
       "maxAge": 25
     },
     "MERCEDES-BENZ|A CLASS": {
-      "price": 41150,
-      "n": 32,
-      "minAge": 3,
+      "price": 42000,
+      "n": 35,
+      "minAge": 4,
       "maxAge": 20
-    },
-    "MERCEDES-BENZ|B CLASS": {
-      "price": 30450,
-      "n": 4,
-      "minAge": 9,
-      "maxAge": 13
     },
     "MERCEDES-BENZ|C CLASS": {
       "price": 38550,
@@ -552,169 +510,157 @@
       "maxAge": 25
     },
     "MERCEDES-BENZ|CLA": {
-      "price": 43900,
-      "n": 10,
-      "minAge": 3,
+      "price": 44400,
+      "n": 9,
+      "minAge": 4,
       "maxAge": 12
     },
     "MERCEDES-BENZ|CLK": {
-      "price": 33800,
-      "n": 6,
+      "price": 34500,
+      "n": 5,
       "minAge": 18,
-      "maxAge": 24
+      "maxAge": 22
     },
     "MERCEDES-BENZ|E CLASS": {
-      "price": 48400,
-      "n": 27,
+      "price": 48050,
+      "n": 26,
       "minAge": 5,
-      "maxAge": 24
+      "maxAge": 22
     },
     "MERCEDES-BENZ|G CLASS": {
-      "price": 55000,
-      "n": 6,
+      "price": 56150,
+      "n": 5,
       "minAge": 3,
       "maxAge": 11
     },
     "MERCEDES-BENZ|GLA": {
-      "price": 52800,
+      "price": 50600,
       "n": 6,
       "minAge": 6,
       "maxAge": 11
     },
     "MERCEDES-BENZ|GLC": {
-      "price": 66950,
+      "price": 67000,
       "n": 7,
       "minAge": 4,
       "maxAge": 10
     },
     "MERCEDES-BENZ|ML": {
-      "price": 64050,
+      "price": 64100,
       "n": 6,
       "minAge": 12,
       "maxAge": 21
     },
+    "MERCEDES-BENZ|S CLASS": {
+      "price": 52750,
+      "n": 5,
+      "minAge": 8,
+      "maxAge": 16
+    },
     "MERCEDES-BENZ|SLK": {
-      "price": 43000,
-      "n": 12,
-      "minAge": 11,
+      "price": 44100,
+      "n": 11,
+      "minAge": 14,
       "maxAge": 25
     },
     "MERCEDES-BENZ|V CLASS": {
-      "price": 65400,
+      "price": 65450,
       "n": 6,
       "minAge": 6,
       "maxAge": 11
     },
-    "MINI|CLUBMAN": {
-      "price": 34400,
-      "n": 4,
-      "minAge": 8,
-      "maxAge": 11
-    },
     "MINI|COOPER": {
-      "price": 30200,
-      "n": 40,
+      "price": 30300,
+      "n": 43,
       "minAge": 2,
       "maxAge": 21
     },
     "MINI|COUNTRYMAN": {
       "price": 28350,
-      "n": 13,
-      "minAge": 3,
+      "n": 11,
+      "minAge": 4,
       "maxAge": 16
     },
     "MINI|MINI": {
-      "price": 25700,
-      "n": 17,
+      "price": 25850,
+      "n": 18,
       "minAge": 8,
       "maxAge": 25
     },
     "MINI|ONE": {
-      "price": 19450,
+      "price": 18450,
       "n": 7,
       "minAge": 9,
       "maxAge": 18
     },
     "MITSUBISHI|OUTLANDER": {
-      "price": 38200,
-      "n": 9,
+      "price": 32050,
+      "n": 8,
       "minAge": 6,
       "maxAge": 14
     },
     "NISSAN|JUKE": {
-      "price": 25800,
-      "n": 18,
+      "price": 24400,
+      "n": 20,
       "minAge": 4,
       "maxAge": 16
     },
-    "NISSAN|LEAF": {
-      "price": 25150,
-      "n": 5,
-      "minAge": 6,
-      "maxAge": 13
-    },
     "NISSAN|MICRA": {
-      "price": 19500,
-      "n": 19,
-      "minAge": 6,
+      "price": 19650,
+      "n": 18,
+      "minAge": 7,
       "maxAge": 24
     },
     "NISSAN|NOTE": {
-      "price": 18500,
-      "n": 12,
+      "price": 18900,
+      "n": 11,
       "minAge": 9,
       "maxAge": 20
     },
     "NISSAN|QASHQAI": {
-      "price": 24800,
-      "n": 24,
+      "price": 24250,
+      "n": 26,
       "minAge": 4,
       "maxAge": 19
     },
     "NISSAN|X-TRAIL": {
-      "price": 34100,
-      "n": 12,
+      "price": 33600,
+      "n": 10,
       "minAge": 6,
-      "maxAge": 20
+      "maxAge": 17
     },
     "PEUGEOT|107": {
-      "price": 20550,
+      "price": 18300,
       "n": 9,
       "minAge": 13,
       "maxAge": 21
     },
     "PEUGEOT|108": {
-      "price": 23100,
+      "price": 24900,
       "n": 6,
       "minAge": 6,
       "maxAge": 12
     },
-    "PEUGEOT|206": {
-      "price": 24700,
-      "n": 7,
-      "minAge": 19,
-      "maxAge": 25
-    },
     "PEUGEOT|207": {
-      "price": 13800,
+      "price": 14400,
       "n": 8,
       "minAge": 13,
       "maxAge": 20
     },
     "PEUGEOT|208": {
-      "price": 26100,
-      "n": 22,
+      "price": 26150,
+      "n": 24,
       "minAge": 3,
       "maxAge": 14
     },
     "PEUGEOT|3008": {
-      "price": 27350,
+      "price": 25050,
       "n": 15,
       "minAge": 2,
       "maxAge": 17
     },
     "PEUGEOT|308": {
-      "price": 21000,
+      "price": 21700,
       "n": 13,
       "minAge": 6,
       "maxAge": 18
@@ -725,12 +671,6 @@
       "minAge": 7,
       "maxAge": 13
     },
-    "PEUGEOT|PARTNER": {
-      "price": 27950,
-      "n": 5,
-      "minAge": 6,
-      "maxAge": 18
-    },
     "PEUGEOT|RCZ": {
       "price": 29350,
       "n": 4,
@@ -738,25 +678,25 @@
       "maxAge": 16
     },
     "PORSCHE|911": {
-      "price": 302150,
+      "price": 210600,
       "n": 4,
-      "minAge": 18,
+      "minAge": 20,
       "maxAge": 24
     },
     "PORSCHE|BOXSTER": {
-      "price": 91600,
+      "price": 96150,
       "n": 7,
       "minAge": 19,
       "maxAge": 25
     },
     "PORSCHE|CAYENNE": {
-      "price": 63650,
+      "price": 63700,
       "n": 13,
       "minAge": 7,
       "maxAge": 21
     },
     "PORSCHE|MACAN": {
-      "price": 85350,
+      "price": 81000,
       "n": 10,
       "minAge": 2,
       "maxAge": 12
@@ -774,70 +714,64 @@
       "maxAge": 24
     },
     "RENAULT|KADJAR": {
-      "price": 28300,
-      "n": 9,
+      "price": 27300,
+      "n": 10,
       "minAge": 6,
       "maxAge": 11
     },
     "RENAULT|MEGANE": {
-      "price": 19100,
-      "n": 14,
+      "price": 18850,
+      "n": 15,
       "minAge": 9,
-      "maxAge": 24
+      "maxAge": 20
     },
     "RENAULT|TWINGO": {
-      "price": 22800,
-      "n": 7,
+      "price": 25750,
+      "n": 4,
       "minAge": 10,
-      "maxAge": 18
+      "maxAge": 15
     },
     "SAAB|9-3": {
-      "price": 24900,
+      "price": 32400,
       "n": 8,
       "minAge": 15,
       "maxAge": 23
     },
     "SEAT|ARONA": {
-      "price": 34050,
+      "price": 34100,
       "n": 4,
       "minAge": 5,
       "maxAge": 8
     },
     "SEAT|ATECA": {
-      "price": 48250,
-      "n": 5,
+      "price": 47250,
+      "n": 4,
       "minAge": 6,
-      "maxAge": 10
+      "maxAge": 9
     },
     "SEAT|IBIZA": {
-      "price": 27050,
-      "n": 24,
+      "price": 26850,
+      "n": 23,
       "minAge": 3,
       "maxAge": 20
     },
     "SEAT|LEON": {
-      "price": 28800,
-      "n": 22,
+      "price": 28150,
+      "n": 24,
       "minAge": 5,
       "maxAge": 20
     },
     "SKODA|CITIGO": {
-      "price": 23400,
+      "price": 23450,
       "n": 5,
       "minAge": 9,
       "maxAge": 13
     },
     "SKODA|FABIA": {
-      "price": 25350,
+      "price": 25100,
       "n": 20,
       "minAge": 5,
       "maxAge": 22
-    },
-    "SKODA|KAROQ": {
-      "price": 35400,
-      "n": 4,
-      "minAge": 3,
-      "maxAge": 8
     },
     "SKODA|KODIAQ": {
       "price": 51400,
@@ -846,38 +780,32 @@
       "maxAge": 9
     },
     "SKODA|OCTAVIA": {
-      "price": 28850,
+      "price": 29450,
       "n": 18,
       "minAge": 5,
       "maxAge": 21
     },
-    "SKODA|RAPID": {
-      "price": 21450,
-      "n": 4,
-      "minAge": 9,
-      "maxAge": 13
-    },
     "SKODA|SUPERB": {
-      "price": 26700,
-      "n": 15,
-      "minAge": 2,
+      "price": 27700,
+      "n": 13,
+      "minAge": 3,
       "maxAge": 17
     },
     "SKODA|YETI": {
-      "price": 35450,
+      "price": 35500,
       "n": 8,
       "minAge": 9,
       "maxAge": 16
     },
     "SMART|FORTWO": {
-      "price": 27850,
-      "n": 7,
+      "price": 29150,
+      "n": 8,
       "minAge": 9,
       "maxAge": 17
     },
     "SUBARU|IMPREZA": {
-      "price": 123350,
-      "n": 8,
+      "price": 108450,
+      "n": 7,
       "minAge": 19,
       "maxAge": 25
     },
@@ -888,31 +816,31 @@
       "maxAge": 19
     },
     "SUZUKI|VITARA": {
-      "price": 22350,
-      "n": 5,
+      "price": 24300,
+      "n": 4,
       "minAge": 7,
       "maxAge": 11
     },
     "TESLA|MODEL 3": {
-      "price": 37650,
+      "price": 37700,
       "n": 8,
       "minAge": 2,
       "maxAge": 7
     },
     "TOYOTA|AURIS": {
-      "price": 24800,
-      "n": 11,
-      "minAge": 8,
+      "price": 26450,
+      "n": 9,
+      "minAge": 11,
       "maxAge": 19
     },
     "TOYOTA|AVENSIS": {
-      "price": 23450,
+      "price": 23500,
       "n": 6,
       "minAge": 12,
       "maxAge": 18
     },
     "TOYOTA|AYGO": {
-      "price": 19600,
+      "price": 20050,
       "n": 19,
       "minAge": 4,
       "maxAge": 21
@@ -924,68 +852,68 @@
       "maxAge": 9
     },
     "TOYOTA|COROLLA": {
-      "price": 23100,
-      "n": 6,
-      "minAge": 20,
+      "price": 31000,
+      "n": 8,
+      "minAge": 5,
       "maxAge": 25
     },
     "TOYOTA|PRIUS": {
-      "price": 35850,
-      "n": 17,
+      "price": 34700,
+      "n": 16,
       "minAge": 5,
       "maxAge": 21
     },
     "TOYOTA|RAV-4": {
-      "price": 30600,
+      "price": 37800,
       "n": 5,
       "minAge": 15,
       "maxAge": 22
     },
     "TOYOTA|RAV4": {
-      "price": 28550,
-      "n": 6,
+      "price": 30000,
+      "n": 7,
       "minAge": 10,
       "maxAge": 24
     },
     "TOYOTA|YARIS": {
-      "price": 31900,
-      "n": 33,
+      "price": 32200,
+      "n": 32,
       "minAge": 2,
-      "maxAge": 25
+      "maxAge": 24
     },
     "VAUXHALL|ADAM": {
-      "price": 23050,
+      "price": 20150,
       "n": 6,
       "minAge": 8,
       "maxAge": 13
     },
     "VAUXHALL|ASTRA": {
-      "price": 19900,
-      "n": 27,
+      "price": 18300,
+      "n": 28,
       "minAge": 5,
       "maxAge": 25
     },
     "VAUXHALL|CORSA": {
-      "price": 19550,
-      "n": 71,
+      "price": 19850,
+      "n": 78,
       "minAge": 2,
       "maxAge": 24
     },
     "VAUXHALL|CROSSLAND": {
-      "price": 18850,
-      "n": 5,
+      "price": 17650,
+      "n": 6,
       "minAge": 5,
       "maxAge": 9
     },
     "VAUXHALL|GRANDLAND": {
-      "price": 27850,
+      "price": 24100,
       "n": 5,
       "minAge": 6,
       "maxAge": 8
     },
     "VAUXHALL|INSIGNIA": {
-      "price": 19800,
-      "n": 15,
+      "price": 19650,
+      "n": 16,
       "minAge": 6,
       "maxAge": 17
     },
@@ -996,79 +924,85 @@
       "maxAge": 18
     },
     "VAUXHALL|MOKKA": {
-      "price": 24200,
+      "price": 25900,
       "n": 11,
       "minAge": 2,
       "maxAge": 13
     },
     "VAUXHALL|ZAFIRA": {
-      "price": 19350,
+      "price": 18400,
       "n": 13,
       "minAge": 9,
       "maxAge": 20
     },
     "VOLKSWAGEN|CADDY": {
-      "price": 34200,
+      "price": 34250,
       "n": 7,
       "minAge": 6,
       "maxAge": 14
     },
     "VOLKSWAGEN|CC": {
-      "price": 25900,
-      "n": 6,
+      "price": 26550,
+      "n": 5,
       "minAge": 11,
-      "maxAge": 15
+      "maxAge": 14
     },
     "VOLKSWAGEN|GOLF": {
-      "price": 42300,
-      "n": 65,
+      "price": 43150,
+      "n": 77,
       "minAge": 2,
       "maxAge": 25
     },
     "VOLKSWAGEN|PASSAT": {
-      "price": 24400,
-      "n": 23,
-      "minAge": 5,
+      "price": 26300,
+      "n": 24,
+      "minAge": 6,
       "maxAge": 22
     },
     "VOLKSWAGEN|POLO": {
-      "price": 27450,
-      "n": 40,
+      "price": 27650,
+      "n": 43,
       "minAge": 2,
       "maxAge": 25
     },
     "VOLKSWAGEN|SCIROCCO": {
-      "price": 33650,
+      "price": 35250,
       "n": 13,
       "minAge": 8,
       "maxAge": 18
     },
+    "VOLKSWAGEN|SHARAN": {
+      "price": 23800,
+      "n": 4,
+      "minAge": 8,
+      "maxAge": 12
+    },
     "VOLKSWAGEN|TIGUAN": {
-      "price": 47900,
+      "price": 45150,
       "n": 31,
       "minAge": 4,
       "maxAge": 18
     },
     "VOLKSWAGEN|TOUAREG": {
-      "price": 64050,
+      "price": 72350,
       "n": 9,
       "minAge": 7,
       "maxAge": 17
     },
     "VOLKSWAGEN|TOURAN": {
-      "price": 29250,
-      "n": 8,
+      "price": 34550,
+      "n": 7,
       "minAge": 10,
       "maxAge": 19
     },
     "VOLKSWAGEN|TRANSPORTER": {
-      "price": 86900,
+      "price": 86950,
       "n": 10,
       "minAge": 7,
       "maxAge": 21
     },
     "VOLKSWAGEN|UP": {
-      "price": 27550,
+      "price": 24300,
       "n": 10,
       "minAge": 4,
       "maxAge": 14
@@ -1080,37 +1014,31 @@
       "maxAge": 18
     },
     "VOLVO|V40": {
-      "price": 31200,
+      "price": 26500,
       "n": 8,
       "minAge": 7,
       "maxAge": 14
     },
     "VOLVO|V60": {
-      "price": 39550,
+      "price": 39600,
       "n": 7,
       "minAge": 7,
       "maxAge": 14
     },
-    "VOLVO|V70": {
-      "price": 30350,
-      "n": 6,
-      "minAge": 17,
-      "maxAge": 25
-    },
     "VOLVO|XC40": {
-      "price": 56150,
+      "price": 56200,
       "n": 6,
       "minAge": 4,
       "maxAge": 7
     },
     "VOLVO|XC60": {
-      "price": 50550,
+      "price": 49950,
       "n": 14,
       "minAge": 6,
       "maxAge": 17
     },
     "VOLVO|XC90": {
-      "price": 41650,
+      "price": 41700,
       "n": 13,
       "minAge": 6,
       "maxAge": 21
